@@ -33,7 +33,7 @@ Pour importer les écrans dans Figma (plugin html.to.design), la liste des URL p
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
 | 03 | Compléter son profil | `#profil-init` | Proposé après la réception du badge, jamais avant : photo, structure, présentation, mots-clés, localisation, visibilité. |
-| 04 | Se positionner | `#positionnement` | Proposé après la réception du badge : badges de positionnement auto-déclarés (intéressé·e, explore, pratique, soutiens) par pratique du pod. Aucune évaluation. |
+| 04 | Se positionner | `#positionnement` | Proposé après la réception du badge : auto-déclaration par pratique du pod (intéressé·e, explore, pratique, soutiens). Ce ne sont pas des badges : aucune évaluation, rien n'est exporté en Open Badges. |
 
 ### Recevoir un premier badge (parcours court)
 
@@ -130,7 +130,7 @@ Pour importer les écrans dans Figma (plugin html.to.design), la liste des URL p
 | 33 | Créer un badge : mode rapide | `#badge-rapide` | Mode par défaut pour l'animation : nom, catégorie, critères, publier. Réglages par défaut (revendication libre, 1 pair habilité, preuve facultative) modifiables ensuite ; lien vers l'assistant complet. Sert aussi à dupliquer un badge existant. |
 | 34 | Créer un badge · 1. Identité | `#creer-badge` | Nom, catégorie (Engagement, Rôles, Pratiques, Projets), description, critères et lien facultatif vers la documentation des critères sur une plateforme externe (YesWiki…), exporté en criteria.id. Aperçu en direct à droite, présent à chaque étape. |
 | 35 | Créer un badge · 2. Visuel | `#cb-visuel` | Visuel généré (pictogramme, textes de l'anneau) ou image importée. L'aperçu se met à jour en direct. |
-| 36 | Créer un badge · 3. Positionnements | `#cb-positionnements` | Activer ou non les badges de positionnement associés (intéressé·e, explore, pratique, soutiens). Auto-déclarés, sans revue. |
+| 36 | Créer un badge · 3. Positionnements | `#cb-positionnements` | Proposer ou non aux membres de se positionner sur cette pratique (intéressé·e, explore, pratique, soutiens). Auto-déclaration, sans revue : un positionnement n'est pas un badge et n'est pas exporté en Open Badges. |
 | 37 | Créer un badge · 4. Accès à la revendication | `#cb-acces` | Libre, sur invitation, ou réservé aux détenteurs d'un badge prérequis. |
 | 38 | Créer un badge · 5. Revue | `#cb-revue` | Aucune revue, revue par des pairs habilités, ou par les détenteurs d'un badge précis, avec le nombre de validations requis. |
 | 39 | Créer un badge · 6. Preuves | `#cb-preuves` | Preuve par lien obligatoire, facultative ou non demandée ; nombre minimal de liens ; consignes affichées au demandeur. |
