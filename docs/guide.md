@@ -14,7 +14,7 @@ Une communauté se réunit dans un **pod**, se reconnaît par des **badges** vé
 |---|---|---|
 | Pod | Une mission, des badges, des membres, des règles, une carte. Quatre catégories de départ : Engagement, Rôles, Pratiques, Projets. Un pod peut appartenir à plusieurs MetaPods, sans arborescence unique. | `#pod`, `#metapods` |
 | Badge | Critères, conditions d'accès, revue éventuelle. Délivré, vérifiable, exportable. Les badges de rôle donnent des droits (créer, inviter, examiner). | `#badge` |
-| Positionnement | Auto-déclaré, sans évaluation : intéressé·e, j'explore, je pratique, je soutiens. Proposé après le premier badge. | `#positionnement` |
+| Positionnement | Auto-déclaré, sans évaluation : intéressé·e, j'explore, je pratique, je soutiens. Les membres peuvent se positionner sans revendiquer de badge : ce n'est pas un badge partiel. Proposé après le premier badge. | `#positionnement` |
 | Revendication et revue | Accès : libre, sur invitation, badge prérequis. Revue : aucune, pairs habilités, détenteurs d'un badge précis. Preuve : obligatoire, facultative, non demandée. | `#revendiquer`, `#revues`, `#revue` |
 | Endossement | Après la délivrance, un témoignage, par un membre ou non. Distinct de la validation, qui a lieu avant. | `#badge-public`, `#endosser` |
 | Open Badges 3.0 | Credential signé ; portefeuille externe, URL publique, LinkedIn. Le titulaire documente son badge (récit, preuves, visibilité par élément). | `#partage`, `#documenter` |
