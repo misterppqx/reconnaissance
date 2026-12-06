@@ -222,7 +222,7 @@ const METAS=[['MetaPod territorial','Grand Ouest',12],['MetaPod thématique','So
 
 /* ---------- état ---------- */
 const NB=()=>({n:'Haies et bocage',cat:'pratiques',desc:'Planter, entretenir et valoriser des haies champêtres.',crit:'Avoir participé à une plantation\nSuivre la reprise la première année',vis:'gen',ic:'tree',top:'HAIES',bot:'BOCAGE',img:'',pos:true,lv:[true,true,true,true],acc:'libre',pre:'couverts',rev:'pairs',revN:1,revB:'animateur',ev:'obligatoire',evMin:1,evHint:'Ajoutez une photo de la haie plantée et, si possible, le plan de plantation.',rights:[]});
-const init=()=>({logged:false,joined:false,role:'membre',user:{name:'Camille Martin',email:'camille.martin@exemple.fr',org:'Lycée agricole de Bel-Air',bio:''},positions:{},podTab:'badges',badge:'couverts',claims:[{id:'c0',b:'membre',status:'delivre',date:'5 déc. 2026'}],evid:['https://exemple.fr/journal-de-parcelle'],wiz:0,pod2:{name:'',mission:''},invTab:'perso',csv:false,sent:false,review:'r1',reviews:[{id:'r1',who:'Hugo T.',b:'couverts',when:'il y a 2 h',status:'todo'},{id:'r2',who:'Léa V.',b:'compost',when:'hier',status:'todo'},{id:'r3',who:'Jonas B.',b:'sols',when:'3 déc.',status:'done'}],nb:NB(),nbEdit:null,libF:'all',declined:false,notif:3});
+const init=()=>({logged:false,joined:false,role:'membre',user:{name:'Camille Martin',email:'camille.martin@exemple.fr',org:'Lycée agricole de Bel-Air',bio:''},positions:{},podTab:'badges',badge:'couverts',claims:[{id:'c0',b:'membre',status:'delivre',date:'5 déc. 2026'}],evid:['https://exemple.fr/journal-de-parcelle'],wiz:0,pod2:{name:'',mission:''},invTab:'perso',csv:false,sent:false,review:'r1',reviews:[{id:'r1',who:'Hugo T.',b:'couverts',when:'il y a 2 h',status:'todo'},{id:'r2',who:'Léa V.',b:'compost',when:'hier',status:'todo'},{id:'r3',who:'Jonas B.',b:'sols',when:'3 déc.',status:'done'}],nb:NB(),nbEdit:null,libF:'all',declined:false,pubView:'owner',notif:3});
 let S=init();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -486,9 +486,9 @@ def('partage','Portefeuille et partage','Partager et exporter un badge','Export 
 }</pre></details>
   </div></div></section>`});
 
-def('badge-public','Portefeuille et partage','Page publique du badge','Page accessible sans compte par URL : vérification, critères, preuves, validations et endossements (deux actes distincts).',[['Endosser ce badge','endosser'],['Découvrir le pod','invitation']],()=>{
+def('badge-public','Portefeuille et partage','Page publique du badge','Page accessible sans compte par URL : vérification, critères, preuves, validations et endossements (deux actes distincts). Deux vues : titulaire (peut demander un endossement, jamais s\'endosser) et visiteur (peut endosser).',[['Endosser ce badge','endosser'],['Découvrir le pod','invitation']],()=>{
  const b=bd(S.badge&&held(S.badge)?S.badge:'membre');
- return `<section class="card"><div class="row" style="justify-content:space-between;margin-bottom:18px"><span class="chip g">${ic('shield',14)} Badge vérifié · signature valide</span><span class="tiny muted">orcapods.org/b/7f3a-${b.id}</span></div>
+ return `<div class="row" style="margin-bottom:12px"><span class="small muted">Voir la page comme :</span><div class="sw"><button class="${S.pubView==='owner'?'on':''}" data-act="pubview" data-v="owner">${esc(S.user.name)} (titulaire)</button><button class="${S.pubView!=='owner'?'on':''}" data-act="pubview" data-v="visitor">Un·e visiteur·se</button></div></div><section class="card"><div class="row" style="justify-content:space-between;margin-bottom:18px"><span class="chip g">${ic('shield',14)} Badge vérifié · signature valide</span><span class="tiny muted">orcapods.org/b/7f3a-${b.id}</span></div>
  <div class="grid2" style="align-items:start;grid-template-columns:auto minmax(0,1fr)"><div class="badgewrap glow" style="width:min(220px,100%)">${badge(b,210)}</div>
  <div class="stack"><h1>${esc(b.n)}</h1><div class="row">${av(S.user.name,'#1d4a86',40)}<p><b>${esc(S.user.name)}</b><br><span class="small muted">délivré par ${POD.name} · ORCA</span></p></div>
   <p>${esc(b.d)}</p>
@@ -497,9 +497,9 @@ def('badge-public','Portefeuille et partage','Page publique du badge','Page acce
    <div class="card sm"><h3 style="margin-bottom:8px">Endossements</h3><p class="small">${ic('heart',14)} Amina K. : « Un travail précieux pour tout le réseau. »</p></div>
    <div class="card sm"><h3 style="margin-bottom:8px">Preuves</h3>${S.evid.map(u=>`<a class="small" href="${esc(u)}" style="display:block;overflow-wrap:anywhere">${esc(u)}</a>`).join('')}</div></div>
   <p class="note">Valider, c'est confirmer les critères. Endosser, c'est apporter un regard extérieur. Ce sont deux actes distincts.</p>
-  <div class="row"><button class="btn p" data-go="endosser">${ic('heart')} Endosser ce badge</button><button class="btn" data-go="invitation">Découvrir le pod</button></div></div></div></section>`});
+  ${S.pubView==='owner'?`<p class="note info">${ic('lock',14)} Vous êtes titulaire de ce badge : vous ne pouvez pas l'endosser vous-même. Demandez à une personne qui a vu votre travail de le faire.</p><div class="row"><button class="btn p" data-act="modal" data-m="endorsereq">${ic('heart')} Demander un endossement</button><button class="btn" data-act="copy" data-txt="https://orcapods.org/b/7f3a-${b.id}">${ic('copy')} Copier le lien</button></div>`:`<div class="row"><button class="btn p" data-go="endosser">${ic('heart')} Endosser ce badge</button><button class="btn" data-go="invitation">Découvrir le pod</button></div>`}</div></div></section>`});
 
-def('endosser','Portefeuille et partage','Endosser un badge','Une personne, membre ou non, ajoute son témoignage après la délivrance. Pas de validation.',[['Publier l\'endossement','badge-public'],['Annuler','badge-public']],()=>`
+def('endosser','Portefeuille et partage','Endosser un badge','Une personne, membre ou non, ajoute son témoignage après la délivrance. Pas de validation. Interdit au titulaire du badge (message de blocage).',[['Publier l\'endossement','badge-public'],['Annuler','badge-public']],()=>S.pubView==='owner'?`${back('badge-public')}<section class="card" style="max-width:620px;margin:0 auto;text-align:center"><div style="width:72px;height:72px;border-radius:50%;background:var(--gold-soft);display:grid;place-items:center;margin:0 auto 16px;color:var(--gold-d)">${ic('lock',32)}</div><h1 style="margin-bottom:10px">Vous ne pouvez pas endosser votre propre badge</h1><p class="muted" style="margin-bottom:22px">Un endossement est un regard extérieur. Invitez une personne qui a vu votre travail à témoigner.</p><div class="row" style="justify-content:center"><button class="btn p" data-act="modal" data-m="endorsereq">Demander un endossement</button><button class="btn" data-go="badge-public">Retour au badge</button></div></section>`:`
  ${back('badge-public')}<section class="card" style="max-width:680px;margin:0 auto">
   <div class="eyebrow">Endossement</div><h1 style="margin:10px 0 10px">Témoigner pour ${esc(S.user.name)}</h1>
   <p class="muted" style="margin-bottom:22px">Votre endossement s'ajoute au badge sans le modifier. Il est signé avec votre nom et votre structure.</p>
@@ -776,6 +776,7 @@ const A={
  closedrawer(){$('#drawer').classList.remove('open');$('#devbtn').setAttribute('aria-expanded','false')},
  photo(el){const f=el.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.src=r.result;img.alt='';img.style.cssText='width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #e0a82e';$('#ph').replaceChildren(img)};r.readAsDataURL(f)},
  newnb(){S.nb=NB();S.nbEdit=null;go('creer-badge')},
+ pubview(el){S.pubView=el.dataset.v;render(true)},
  libf(el){S.libF=el.dataset.f;render(true)},
  nbic(el){S.nb.ic=el.dataset.ic;render(true)},
  nbimg(el){const f=el.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.nb.img=r.result;S.nb.vis='img';render(true)};r.readAsDataURL(f)},
