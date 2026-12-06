@@ -15,6 +15,8 @@ Ouvrir `index.html` dans un navigateur. Il n'y a ni dépendance ni build : un se
 
 Les noms, les chiffres et les badges de pratique sont des données d'exemple.
 
+Un guide de présentation (plateforme, parcours par rôle, notes pour le développeur et l'UX designer) est dans [`docs/guide.md`](docs/guide.md).
+
 ## Écrans (52)
 
 ### Recevoir un premier badge (parcours court)
