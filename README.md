@@ -15,7 +15,7 @@ Ouvrir `index.html` dans un navigateur. Il n'y a ni dépendance ni build : un se
 
 Les noms, les chiffres et les badges de pratique sont des données d'exemple.
 
-## Écrans (45)
+## Écrans (51)
 
 ### Recevoir un premier badge (parcours court)
 
@@ -51,7 +51,7 @@ Les noms, les chiffres et les badges de pratique sont des données d'exemple.
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
 | 10 | Fiche badge | `#badge` | Description, critères, conditions d'accès (libre / invitation / badge préalable) et de revue (aucune / pairs / évaluateurs reconnus), droits conférés pour les rôles, détenteurs. |
-| 11 | Revendiquer un badge | `#revendiquer` | Récit, preuves reliées par URL (pas de stockage imposé), choix des pairs habilités pour la revue. |
+| 11 | Revendiquer un badge | `#revendiquer` | Un seul écran : récit, preuves (lien, texte, fichier ou audio), choix des pairs habilités, envoi. États d'erreur : lien invalide, fichier trop lourd, enregistrement non terminé, erreur réseau (brouillon conservé, Réessayer). |
 | 12 | Suivi de la revendication | `#revendication-envoyee` | Statut en direct : envoyée, en revue (n / N validations), délivrée. Un bouton de démo simule la validation. |
 
 ### Portefeuille et partage
@@ -60,8 +60,8 @@ Les noms, les chiffres et les badges de pratique sont des données d'exemple.
 |---|---|---|---|
 | 13 | Mon profil et mes badges | `#mes-badges` | Profil public ou restreint, badges obtenus, en revue et positionnements. Chaque badge ouvre son écran de partage. |
 | 14 | Partager et exporter un badge | `#partage` | Export Open Badges 3.0 vers un portefeuille externe, URL publique, partage LinkedIn, demande d'endossement. |
-| 15 | Page publique du badge | `#badge-public` | Page accessible sans compte par URL : vérification, critères, preuves, validations et endossements (deux actes distincts). Deux vues : titulaire (peut demander un endossement, jamais s'endosser) et visiteur (peut endosser). |
-| 16 | Endosser un badge | `#endosser` | Une personne, membre ou non, ajoute son témoignage après la délivrance. Pas de validation. Interdit au titulaire du badge (message de blocage). |
+| 15 | Page publique du badge (visiteur : 1/2) | `#badge-public` | Page accessible sans compte par URL : vérification, critères, preuves, validations et endossements (deux actes distincts). Deux vues : titulaire (peut demander un endossement, jamais s'endosser) et visiteur (peut endosser). |
+| 16 | Endosser un badge (visiteur : 2/2) | `#endosser` | Sans compte, en 2 écrans : page publique puis ce formulaire (nom, e-mail de confirmation, lien, témoignage) ; retour sur la page publique avec l'endossement affiché. Une personne, membre ou non, ajoute son témoignage après la délivrance. Pas de validation. Interdit au titulaire du badge (message de blocage). |
 
 ### Espace membre
 
@@ -109,7 +109,7 @@ Les noms, les chiffres et les badges de pratique sont des données d'exemple.
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
 | 28 | File des revues | `#revues` | Revendications que l'utilisateur est habilité·e à examiner grâce à ses badges. À examiner / Traitées. |
-| 29 | Examiner une revendication | `#revue` | Récit, preuves, critères à cocher, décision : valider, demander un complément, ne pas valider (commentaire obligatoire). Endosser reste un acte séparé. |
+| 29 | Examiner une revendication | `#revue` | Tout sur un écran : récit et preuves à gauche, critères à cocher et décision à droite. Après la décision, confirmation sur place et demande suivante chargée sans changer d'écran. Commentaire obligatoire si on ne valide pas. |
 
 ### Animation (rôle requis)
 
@@ -122,35 +122,46 @@ Les noms, les chiffres et les badges de pratique sont des données d'exemple.
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
 | 31 | Bibliothèque des badges du pod | `#badges-bibliotheque` | Tous les badges du pod par catégorie, avec statut (publié, brouillon, archivé), accès, revue, détenteurs. Le bouton « Créer un badge » n'apparaît qu'avec un badge donnant le droit de créer. |
-| 32 | Créer un badge · 1. Identité | `#creer-badge` | Nom, catégorie (Engagement, Rôles, Pratiques, Projets), description et critères. Aperçu en direct à droite, présent à chaque étape. |
-| 33 | Créer un badge · 2. Visuel | `#cb-visuel` | Visuel généré (pictogramme, textes de l'anneau) ou image importée. L'aperçu se met à jour en direct. |
-| 34 | Créer un badge · 3. Positionnements | `#cb-positionnements` | Activer ou non les badges de positionnement associés (intéressé·e, explore, pratique, soutiens). Auto-déclarés, sans revue. |
-| 35 | Créer un badge · 4. Accès à la revendication | `#cb-acces` | Libre, sur invitation, ou réservé aux détenteurs d'un badge prérequis. |
-| 36 | Créer un badge · 5. Revue | `#cb-revue` | Aucune revue, revue par des pairs habilités, ou par les détenteurs d'un badge précis, avec le nombre de validations requis. |
-| 37 | Créer un badge · 6. Preuves | `#cb-preuves` | Preuve par lien obligatoire, facultative ou non demandée ; nombre minimal de liens ; consignes affichées au demandeur. |
-| 38 | Créer un badge · 7. Droits liés | `#cb-droits` | Seulement pour un badge de la catégorie Rôles : créer des badges, inviter, examiner. Étape sautée pour les autres catégories. |
-| 39 | Créer un badge · 8. Récapitulatif et publication | `#cb-recap` | Résumé de chaque étape (modifiable), aperçu du credential Open Badges 3.0, enregistrement en brouillon ou publication. |
-| 40 | Gérer un badge publié | `#badge-gere` | Après publication : modifier, archiver ou restaurer, inviter des personnes à revendiquer, voir les détenteurs et les revendications en cours. |
+| 32 | Créer un badge : mode rapide | `#badge-rapide` | Mode par défaut pour l'animation : nom, catégorie, critères, publier. Réglages par défaut (revendication libre, 1 pair habilité, preuve facultative) modifiables ensuite ; lien vers l'assistant complet. Sert aussi à dupliquer un badge existant. |
+| 33 | Créer un badge · 1. Identité | `#creer-badge` | Nom, catégorie (Engagement, Rôles, Pratiques, Projets), description et critères. Aperçu en direct à droite, présent à chaque étape. |
+| 34 | Créer un badge · 2. Visuel | `#cb-visuel` | Visuel généré (pictogramme, textes de l'anneau) ou image importée. L'aperçu se met à jour en direct. |
+| 35 | Créer un badge · 3. Positionnements | `#cb-positionnements` | Activer ou non les badges de positionnement associés (intéressé·e, explore, pratique, soutiens). Auto-déclarés, sans revue. |
+| 36 | Créer un badge · 4. Accès à la revendication | `#cb-acces` | Libre, sur invitation, ou réservé aux détenteurs d'un badge prérequis. |
+| 37 | Créer un badge · 5. Revue | `#cb-revue` | Aucune revue, revue par des pairs habilités, ou par les détenteurs d'un badge précis, avec le nombre de validations requis. |
+| 38 | Créer un badge · 6. Preuves | `#cb-preuves` | Preuve par lien obligatoire, facultative ou non demandée ; nombre minimal de liens ; consignes affichées au demandeur. |
+| 39 | Créer un badge · 7. Droits liés | `#cb-droits` | Seulement pour un badge de la catégorie Rôles : créer des badges, inviter, examiner. Étape sautée pour les autres catégories. |
+| 40 | Créer un badge · 8. Récapitulatif et publication | `#cb-recap` | Résumé de chaque étape (modifiable), aperçu du credential Open Badges 3.0, enregistrement en brouillon ou publication. |
+| 41 | Gérer un badge publié | `#badge-gere` | Après publication : modifier, archiver ou restaurer, inviter des personnes à revendiquer, voir les détenteurs et les revendications en cours. |
 
 ### Animation (rôle requis)
 
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
-| 41 | Inviter des membres | `#inviter` | Invitation personnelle (avec badge à revendiquer facultatif) ou campagne CSV jusqu'à 500 destinataires par lot. |
-| 42 | Campagne CSV : vérifier et envoyer | `#campagne` | Aperçu de l'import : lignes valides, doublons, adresses invalides ; message ; envoi puis suivi (envoyées, ouvertes, rejoint). |
-| 43 | Membres et rôles | `#membres` | Liste des membres, rôles détenus, attribution d'un rôle par invitation à revendiquer un badge de rôle. |
+| 42 | Inviter des membres | `#inviter` | Invitation personnelle (avec badge à revendiquer facultatif) ou campagne CSV jusqu'à 500 destinataires par lot. |
+| 43 | Campagne CSV : vérifier et envoyer | `#campagne` | Aperçu de l'import : lignes valides, doublons, adresses invalides ; message ; envoi puis suivi (envoyées, ouvertes, rejoint). |
+| 44 | Membres et rôles | `#membres` | Liste des membres, rôles détenus, attribution d'un rôle par invitation à revendiquer un badge de rôle. |
 
 ### Espace membre
 
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
-| 44 | MetaPods | `#metapods` | Un pod peut appartenir à plusieurs MetaPods (territorial, thématique, réseau de pratique) : aucune arborescence unique. |
+| 45 | MetaPods | `#metapods` | Un pod peut appartenir à plusieurs MetaPods (territorial, thématique, réseau de pratique) : aucune arborescence unique. |
+
+### États d'erreur
+
+| # | Écran | Adresse | Rôle |
+|---|---|---|---|
+| 46 | Invitation expirée | `#err-invitation` | Le lien d'invitation a dépassé sa date de validité (ou a été révoqué par l'animation). On propose de demander une nouvelle invitation, sans perdre le contexte du pod. |
+| 47 | Lien magique expiré | `#err-lien` | Le lien de connexion n'est valable que 15 minutes et une seule fois. Un bouton renvoie un nouveau lien à la même adresse. |
+| 48 | Page introuvable | `#introuvable` | Affiché pour toute adresse inconnue (lien mal copié, page supprimée). Essayez une adresse invalide comme #xyz. |
+| 49 | Badge révoqué (page publique) | `#badge-revoque` | Ce que voit un visiteur qui ouvre le lien public d'un badge révoqué : la révocation est affichée clairement (date, motif court) et le badge ne vérifie plus. |
+| 50 | Catalogue des états d'erreur | `#erreurs` | Tous les cas d'erreur prévus, avec l'écran ou le message correspondant. Les erreurs de formulaire s'affichent sous le champ concerné, avec un texte qui dit comment corriger. |
 
 ### Index
 
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
-| 45 | Index des écrans | `#index` | Vue d'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations. |
+| 51 | Index des écrans | `#index` | Vue d'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations. |
 
 ## Licence
 
