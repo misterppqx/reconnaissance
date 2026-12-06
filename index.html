@@ -222,7 +222,7 @@ const METAS=[['MetaPod territorial','Grand Ouest',12],['MetaPod thématique','So
 
 /* ---------- état ---------- */
 const NB=()=>({n:'Haies et bocage',cat:'pratiques',desc:'Planter, entretenir et valoriser des haies champêtres.',crit:'Avoir participé à une plantation\nSuivre la reprise la première année',vis:'gen',ic:'tree',top:'HAIES',bot:'BOCAGE',img:'',pos:true,lv:[true,true,true,true],acc:'libre',pre:'couverts',rev:'pairs',revN:1,revB:'animateur',ev:'obligatoire',evMin:1,evHint:'Ajoutez une photo de la haie plantée et, si possible, le plan de plantation.',rights:[]});
-const init=()=>({logged:false,joined:false,role:'membre',user:{name:'Camille Martin',email:'camille.martin@exemple.fr',org:'Lycée agricole de Bel-Air',bio:''},positions:{},podTab:'badges',badge:'couverts',claims:[{id:'c0',b:'membre',status:'delivre',date:'5 déc. 2026'}],evid:['https://exemple.fr/journal-de-parcelle'],wiz:0,pod2:{name:'',mission:''},invTab:'perso',csv:false,sent:false,review:'r1',reviews:[{id:'r1',who:'Hugo T.',b:'couverts',when:'il y a 2 h',status:'todo'},{id:'r2',who:'Léa V.',b:'compost',when:'hier',status:'todo'},{id:'r3',who:'Jonas B.',b:'sols',when:'3 déc.',status:'done'}],nb:NB(),nbEdit:null,libF:'all',declined:false,pubView:'owner',notif:3});
+const init=()=>({logged:false,joined:false,role:'membre',user:{name:'Camille Martin',email:'camille.martin@exemple.fr',org:'Lycée agricole de Bel-Air',bio:''},positions:{},podTab:'badges',badge:'couverts',claims:[{id:'c0',b:'membre',status:'delivre',date:'5 déc. 2026'}],evid:['https://exemple.fr/journal-de-parcelle'],wiz:0,pod2:{name:'',mission:''},invTab:'perso',csv:false,sent:false,review:'r1',reviews:[{id:'r1',who:'Hugo T.',b:'couverts',when:'il y a 2 h',status:'todo'},{id:'r2',who:'Léa V.',b:'compost',when:'hier',status:'todo'},{id:'r3',who:'Jonas B.',b:'sols',when:'3 déc.',status:'done'}],nb:NB(),nbEdit:null,libF:'all',declined:false,map:{on:true,max:'commune',seuil:3,pub:false},mapF:'pod',mapSel:null,loc:{com:-1,prec:'commune',consent:false,pods:true,hide:[],date:''},pubView:'owner',notif:3});
 let S=init();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -345,6 +345,7 @@ def('profil-init','Onboarding','Compléter son profil','Étape 2 : nom affiché,
    <label class="f">Nom affiché <input name="name" value="${esc(S.user.name)}"></label>
    <label class="f">Structure ou territoire <input name="org" value="${esc(S.user.org)}"></label>
    <label class="f">En quelques mots <textarea name="bio" placeholder="Ce que je fais, ce qui m'intéresse dans les transitions…">${esc(S.user.bio)}</textarea></label>
+   <div class="opt" style="display:grid;gap:10px;cursor:default"><b>Ma localisation <span class="hint">(facultatif)</span></b><label class="f" style="font-weight:500">Commune <input list="communes0" name="com" placeholder="Ex. Rennes" autocomplete="off"><datalist id="communes0">${COM.map(x=>`<option value="${esc(x[0])}">`).join('')}</datalist></label><label class="check"><input type="checkbox" name="consent"> Apparaître sur la carte des membres du pod (à la commune)</label><span class="hint">Jamais votre adresse. Réglages détaillés dans Paramètres › Ma localisation.</span></div>
    <fieldset style="border:0;padding:0;margin:0" class="stack"><legend style="font-weight:700;margin-bottom:10px">Qui voit mon profil&nbsp;?</legend>
     <label class="opt"><input type="radio" name="vis" checked><span><b>Membres de mes pods</b><span class="small muted">Par défaut</span></span></label>
     <label class="opt"><input type="radio" name="vis"><span><b>Public</b><span class="small muted">Profil accessible par une URL, utile pour partager ses badges</span></span></label></fieldset>
@@ -401,12 +402,13 @@ def('pod','Espace membre','Page du pod','Onglets Badges (4 catégories de dépar
  if(t==='badges')body=CATS.map(([k,l,s])=>`<div class="cat"><h3>${l} <small>${s}</small></h3><div class="bgrid">${B.filter(b=>b.cat===k&&(b.status||'publie')==='publie').map(bcard).join('')}${anim?`<button class="bcard" data-act="newnb" style="border-style:dashed;align-content:center;min-height:200px"><span style="font-size:28px;color:var(--navy)">+</span><b>Nouveau badge</b></button>`:''}</div></div>`).join('');
  if(t==='membres')body=`<div class="row" style="justify-content:space-between;margin:14px 0"><input class="in" placeholder="Rechercher un membre" style="max-width:320px" aria-label="Rechercher un membre">${anim?`<button class="btn" data-go="membres">Gérer les rôles</button>`:''}</div><div class="list">${PEOPLE.map(p=>`<div class="li">${av(p[0],p[1],40)}<span class="grow"><b>${p[0]}</b><br><span class="small muted">${p[2]}</span></span><span class="chip">${3+p[0].length%5} badges</span></div>`).join('')}<div class="li">${av(S.user.name,'#1d4a86',40)}<span class="grow"><b>${esc(S.user.name)} (vous)</b><br><span class="small muted">${anim?'Animateur·rice':'Membre'}</span></span><span class="chip">${S.claims.length+Object.keys(S.positions).length} badges</span></div></div><p class="small muted" style="margin-top:10px">et ${POD.members-PEOPLE.length-1} autres membres</p>`;
  if(t==='mission')body=`<div class="grid2" style="align-items:start;margin-top:16px"><div class="raison"><span class="tag">Raison d'être</span><h2>${POD.name}</h2><div class="bar"></div>${POD.mission.map(p=>`<p>${p}</p>`).join('')}</div><div class="stack"><h3>Règles de participation</h3><div class="list">${POD.rules.map(r=>`<div class="li">${ic('check')}<span class="grow">${r}</span></div>`).join('')}</div>${anim?`<button class="btn" data-act="toast" data-msg="Édition de la mission (même formulaire que l'étape 2 de création)">Modifier la mission</button>`:''}</div></div>`;
+ if(t==='carte')body=mapView('pod')+`<p style="margin-top:12px"><button class="link" data-act="mapf" data-f="pod" data-goto="1">Ouvrir la carte en grand, avec filtres par badge</button></p>`;
  if(t==='activite')body=`<div class="card sm" style="margin-top:16px">${feed(5)}</div>`;
  return `<section class="hero"><div><div class="eyebrow">Pod de reconnaissance</div><h1 style="margin:10px 0 12px">${POD.name}</h1><p style="max-width:560px">${POD.mission[0]}</p>
   <div class="row" style="margin-top:18px">${METAS.map(m=>`<button class="tag" style="cursor:pointer;color:#fff" data-go="metapods">${m[1]}</button>`).join('')}</div>
   <div class="row" style="margin-top:20px">${anim?`<button class="btn gold" data-go="inviter">${ic('mail')} Inviter</button><button class="btn" data-act="newnb">Créer un badge</button><button class="btn" data-go="badges-bibliotheque">Gérer les badges</button>`:`<button class="btn gold" data-act="toast" data-msg="Inviter nécessite le badge Ambassadeur·rice ou Animateur·rice">${ic('mail')} Inviter</button><button class="btn" data-go="badges-bibliotheque">Tous les badges</button>`}</div></div>
   <div class="badgewrap">${badge(bd('membre'),170)}</div></section>
- <div class="tabs" role="tablist">${[['badges','Badges'],['membres','Membres · '+POD.members],['mission','Mission & règles'],['activite','Activité']].map(([k,l])=>`<button role="tab" aria-selected="${t===k}" class="${t===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
+ <div class="tabs" role="tablist">${[['badges','Badges'],['membres','Membres · '+POD.members],['mission','Mission & règles'],['carte','Carte'],['activite','Activité']].map(([k,l])=>`<button role="tab" aria-selected="${t===k}" class="${t===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
  <div class="slide">${body}</div>`});
 
 def('badge','Revendication','Fiche badge','Description, critères, conditions d\'accès (libre / invitation / badge préalable) et de revue (aucune / pairs / évaluateurs reconnus), droits conférés pour les rôles, détenteurs.',[['Revendiquer','revendiquer'],['Prérequis manquant','fiche du badge préalable'],['Voir mon badge (si obtenu)','partage'],['Retour','pod']],()=>{
@@ -424,7 +426,7 @@ def('badge','Revendication','Fiche badge','Description, critères, conditions d\
    <div class="row">${chipAcc(b)}${chipRev(b)}</div>
    <h3 style="margin-top:8px">Critères</h3><div class="list">${b.crit.map(x=>`<div class="li">${ic('check')}<span class="grow">${esc(x)}</span></div>`).join('')}</div>
    ${b.rights?`<h3 style="margin-top:8px">Droits conférés</h3><div class="row">${b.rights.map(r=>`<span class="chip b">${ic('key',14)}${esc(r)}</span>`).join('')}</div><p class="small muted">La reconnaissance d'une responsabilité produit une capacité nouvelle dans le collectif.</p>`:''}
-   <h3 style="margin-top:8px">Détenteurs</h3><div class="row"><span style="display:flex">${PEOPLE.slice(0,5).map((p,i)=>`<span style="margin-left:${i?-10:0}px">${av(p[0],p[1],36)}</span>`).join('')}</span><span class="small muted">${b.holders} membres</span></div>
+   <h3 style="margin-top:8px">Détenteurs</h3><div class="row"><button class="btn" style="min-height:40px" data-act="mapf" data-f="${b.id}" data-goto="1">${ic('globe',16)} Voir sur la carte</button></div><div class="row"><span style="display:flex">${PEOPLE.slice(0,5).map((p,i)=>`<span style="margin-left:${i?-10:0}px">${av(p[0],p[1],36)}</span>`).join('')}</span><span class="small muted">${b.holders} membres</span></div>
   </div></div></section>`});
 
 def('revendiquer','Revendication','Revendiquer un badge','Récit, preuves reliées par URL (pas de stockage imposé), choix des pairs habilités pour la revue.',[['Envoyer','revendication-envoyee'],['Annuler','badge']],()=>{
@@ -511,14 +513,77 @@ def('endosser','Portefeuille et partage','Endosser un badge','Une personne, memb
    <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-go="badge-public">Annuler</button><button class="btn p" type="submit">Publier l'endossement</button></div>
   </form></section>`);
 
+/* ---------- carte : données d'exemple ---------- */
+const COM=[['Rennes',48.11,-1.68,'35','Ille-et-Vilaine','Bretagne'],['Nantes',47.22,-1.55,'44','Loire-Atlantique','Pays de la Loire'],['Angers',47.47,-0.55,'49','Maine-et-Loire','Pays de la Loire'],['Vannes',47.66,-2.76,'56','Morbihan','Bretagne'],['Quimper',48.0,-4.1,'29','Finistère','Bretagne'],['Saint-Brieuc',48.51,-2.76,'22','Côtes-d\'Armor','Bretagne'],['Laval',48.07,-0.77,'53','Mayenne','Pays de la Loire'],['Le Mans',48.0,0.2,'72','Sarthe','Pays de la Loire'],['Caen',49.18,-0.37,'14','Calvados','Normandie'],['Tours',47.39,0.69,'37','Indre-et-Loire','Centre-Val de Loire'],['Poitiers',46.58,0.34,'86','Vienne','Nouvelle-Aquitaine'],['Lorient',47.75,-3.37,'56','Morbihan','Bretagne'],['Redon',47.65,-2.08,'35','Ille-et-Vilaine','Bretagne'],['Bordeaux',44.84,-0.58,'33','Gironde','Nouvelle-Aquitaine'],['Toulouse',43.6,1.44,'31','Haute-Garonne','Occitanie'],['Lyon',45.76,4.84,'69','Rhône','Auvergne-Rhône-Alpes'],['Clermont-Ferrand',45.78,3.08,'63','Puy-de-Dôme','Auvergne-Rhône-Alpes']];
+const DEPC={'35':[48.15,-1.65],'44':[47.35,-1.7],'49':[47.4,-0.55],'56':[47.85,-2.85],'29':[48.25,-4.05],'22':[48.4,-2.85],'53':[48.15,-0.65],'72':[47.95,0.2],'14':[49.1,-0.35],'37':[47.25,0.7],'86':[46.55,0.45],'33':[44.85,-0.6],'31':[43.35,1.2],'69':[45.85,4.65],'63':[45.7,3.1]};
+const REGC={'Bretagne':[48.2,-2.9],'Pays de la Loire':[47.5,-0.8],'Normandie':[49.1,0.1],'Centre-Val de Loire':[47.5,1.7],'Nouvelle-Aquitaine':[45.2,0.2],'Occitanie':[43.7,2.1],'Auvergne-Rhône-Alpes':[45.5,4.5]};
+const FR=[[51.08,2.55],[50.95,1.85],[50.4,1.6],[49.95,1.3],[49.7,0.2],[49.45,0.1],[49.3,-0.4],[49.4,-1.2],[49.65,-1.9],[49.2,-1.6],[48.65,-1.55],[48.65,-2.3],[48.85,-3.0],[48.7,-4.0],[48.6,-4.7],[48.3,-4.6],[48.0,-4.6],[47.8,-4.3],[47.7,-3.3],[47.5,-2.7],[47.25,-2.2],[46.8,-2.1],[46.4,-1.5],[45.9,-1.2],[45.6,-1.2],[45.0,-1.2],[44.5,-1.25],[43.6,-1.45],[43.35,-1.75],[43.05,-1.3],[42.8,0.0],[42.7,1.5],[42.45,2.6],[42.45,3.15],[43.0,3.05],[43.3,3.5],[43.5,4.0],[43.4,4.8],[43.3,5.4],[43.1,5.9],[43.2,6.6],[43.55,7.0],[43.75,7.5],[44.1,7.65],[44.4,6.9],[45.1,6.7],[45.45,7.1],[45.9,6.8],[46.3,6.15],[46.15,6.0],[46.6,6.3],[47.0,6.9],[47.5,7.0],[47.6,7.55],[48.0,7.6],[48.6,7.8],[48.95,8.2],[49.15,6.9],[49.5,6.4],[49.55,5.8],[50.1,4.8],[49.95,4.2],[50.3,4.1],[50.75,3.2]];
+const FN=['Amina','Lucas','Claire','Jonas','Sofia','Hugo','Léa','Marc','Inès','Théo','Nora','Paul','Elsa','Yanis','Maëlle','Louis'];
+const MEM=Array.from({length:47},(_,i)=>{const w=[0,0,0,0,0,0,1,1,1,1,1,2,2,2,3,3,3,4,4,5,5,6,6,7,7,8,9,10,11,11,12,12,12,12,13,14,15,16,0,1,3,4,6,11,12,2,7];return {name:i<PEOPLE.length?PEOPLE[i][0]:FN[i%16]+' '+String.fromCharCode(65+(i*7)%26)+'.',c:w[i],vis:i%7!==6,bs:B.map((b,k)=>b.id==='membre'||((i*7+k*5)%47)<b.holders?b.id:null).filter(Boolean)}});
+const PREC=['commune','departement','region'],PRECL={commune:'Commune',departement:'Département',region:'Région'};
+const coarser=(a,b)=>PREC[Math.max(PREC.indexOf(a),PREC.indexOf(b))];
+function mapPoints(f){
+ const M=S.map,ppl=MEM.filter(m=>m.vis&&(f==='pod'||m.bs.includes(f))).map(m=>({name:m.name,c:m.c,prec:M.max}));
+ if(S.loc.consent&&S.loc.pods&&S.loc.com>=0&&(f==='pod'||(held(f)&&!S.loc.hide.includes(f))))ppl.push({name:S.user.name+' (vous)',c:S.loc.com,prec:coarser(S.loc.prec,M.max),me:1});
+ const G={};
+ ppl.forEach(p=>{const c=COM[p.c];const k=p.prec==='commune'?'c'+p.c:p.prec==='departement'?'d'+c[3]:'r'+c[5];
+  const ll=p.prec==='commune'?[c[1],c[2]]:p.prec==='departement'?DEPC[c[3]]:REGC[c[5]];
+  const lbl=p.prec==='commune'?c[0]:p.prec==='departement'?c[4]+' ('+c[3]+')':c[5];
+  (G[k]=G[k]||{k,ll,lbl,lvl:p.prec,ppl:[]}).ppl.push(p)});
+ return Object.values(G);
+}
+function mapView(f){
+ const M=S.map,W=600,H=540,ky=H/9.4,kx=ky*0.69,px=([la,lo])=>[(lo+5.2)*kx+6,(51.4-la)*ky];
+ const pts=mapPoints(f),tot=f==='pod'?MEM.length+1:MEM.filter(m=>m.bs.includes(f)).length+(held(f)?1:0),shown=pts.reduce((a,g)=>a+g.ppl.length,0);
+ const sel=pts.find(g=>g.k===S.mapSel);
+ if(!M.on)return `<div class="note" style="margin-top:16px">La carte est désactivée pour ce pod.${S.role==='anim'?' Vous pouvez l\'activer dans les réglages ci-dessous.':''}</div>${S.role==='anim'?mapAdmin():''}`;
+ return `<div class="grid2" style="align-items:start;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:16px">
+ <div class="card sm" style="padding:12px;background:#eef3f8"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Carte de France des membres visibles">
+  <path d="M${FR.map(p=>px(p).map(v=>v.toFixed(1)).join(' ')).join('L')}Z" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="1.5"/>
+  <ellipse cx="${px([42.15,9.1])[0]}" cy="${px([42.15,9.1])[1]}" rx="9" ry="20" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="1.5"/>
+  ${pts.map(g=>{const [x,y]=px(g.ll),n=g.ppl.length,anon=n<M.seuil,r=anon?22:9+Math.sqrt(n)*6,me=g.ppl.some(p=>p.me);
+   return `<g data-act="mappt" data-k="${g.k}" tabindex="0" role="button" aria-label="${esc(anon?'Zone regroupée':g.lbl)} : ${n} membre${n>1?'s':''}" style="cursor:pointer">${anon?`<circle cx="${x}" cy="${y}" r="${r}" fill="#1d4a86" fill-opacity=".12" stroke="#1d4a86" stroke-dasharray="3 3"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${me?'#e0a82e':'#1d4a86'}" fill-opacity=".9" stroke="#fff" stroke-width="2"${S.mapSel===g.k?' style="stroke:#e0a82e;stroke-width:4"':''}/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Figtree,sans-serif">${n}</text>`}</g>`}).join('')}
+ </svg></div>
+ <div class="stack">
+  <div class="card sm stack" style="gap:6px"><b>${shown} membre${shown>1?'s':''} sur la carte</b><span class="small muted">sur ${tot} ${f==='pod'?'membres':'détenteurs'} · les autres n'ont pas choisi d'apparaître</span>
+   <span class="small muted">Précision maximale : ${PRECL[M.max]} · zones de moins de ${M.seuil} personnes regroupées · carte ${M.pub?'publique':'réservée aux membres'}</span></div>
+  ${sel?`<div class="card sm stack slide"><h3>${sel.ppl.length<M.seuil?'Zone regroupée':esc(sel.lbl)}</h3>${sel.ppl.length<M.seuil?`<p class="small muted">Moins de ${M.seuil} personnes : ni lieu précis ni nom affichés, pour éviter de les identifier.</p>`:`<div class="list">${sel.ppl.map(p=>`<div class="li small">${av(p.name,p.me?'#e0a82e':'#1d4a86',28)}<span class="grow">${esc(p.name)}</span></div>`).join('')}</div>`}</div>`:`<p class="small muted">Cliquez sur un point pour voir qui s'y trouve.</p>`}
+  ${!S.loc.consent||S.loc.com<0?`<div class="note info">Vous n'apparaissez pas sur la carte. <button class="link" data-go="ma-localisation">Ajouter ma localisation</button></div>`:`<button class="link" data-go="ma-localisation" style="justify-self:start">Ma localisation et ma visibilité</button>`}
+ </div></div>${S.role==='anim'?mapAdmin():''}`}
+function mapAdmin(){const M=S.map;return `<section class="card sm stack" style="margin-top:18px"><h3>${ic('key',16)} Réglages de la carte (animation)</h3>
+ <label class="check"><input type="checkbox" data-map="on" ${M.on?'checked':''}> Afficher la carte des membres dans ce pod</label>
+ <div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
+  <label class="f">Précision maximale <select data-map="max">${PREC.map(p=>`<option value="${p}" ${M.max===p?'selected':''}>${PRECL[p]}</option>`).join('')}</select></label>
+  <label class="f">Seuil d'anonymat <select data-map="seuil">${[2,3,4,5].map(n=>`<option value="${n}" ${M.seuil==n?'selected':''}>Regrouper sous ${n} personnes</option>`).join('')}</select></label>
+  <label class="f">Qui voit la carte <select data-map="pub"><option value="0" ${M.pub?'':'selected'}>Membres du pod</option><option value="1" ${M.pub?'selected':''}>Tout le monde (public)</option></select></label></div>
+ <p class="tiny muted">Un membre peut toujours choisir une précision plus large que celle du pod, jamais plus fine.</p></section>`}
+
+def('carte','Espace membre','Carte des membres','Carte du pod ou des détenteurs d\'un badge. Points regroupés par commune, département ou région selon la précision la plus large entre le choix du membre et celui du pod ; zones sous le seuil d\'anonymat sans nom. Réglages pour l\'animation.',[['Filtre pod / badge','même écran'],['Un point','détail de la zone'],['Ajouter ma localisation','ma-localisation'],['Réglages (rôle)','même écran']],()=>{const f=S.mapF||'pod';
+ return `${back('pod','Retour au pod')}<div class="row" style="justify-content:space-between;margin:6px 0 8px"><h1>Carte des membres</h1></div>
+ <div class="row" role="group" aria-label="Filtrer la carte"><button class="chip ${f==='pod'?'b':''}" style="cursor:pointer;min-height:36px" data-act="mapf" data-f="pod">Tout le pod</button>${B.filter(b=>(b.status||'publie')==='publie'&&b.id!=='membre').map(b=>`<button class="chip ${f===b.id?'b':''}" style="cursor:pointer;min-height:36px" data-act="mapf" data-f="${b.id}">${esc(b.n)}</button>`).join('')}</div>
+ ${mapView(f)}`});
+
+def('ma-localisation','Espace membre','Ma localisation','Commune choisie dans une liste (jamais d\'adresse), précision affichée (commune, département, région), consentement explicite décoché par défaut, visibilité par pod et par badge, retrait à tout moment.',[['Enregistrer','carte + toast'],['Retirer ma localisation','même écran, données effacées']],()=>{const L=S.loc,c=COM[L.com];
+ return `${back('parametres','Paramètres')}<section class="card" style="max-width:760px;margin:0 auto"><div class="eyebrow">Facultatif</div><h1 style="margin:10px 0 10px">Ma localisation</h1>
+ <p class="muted" style="margin-bottom:22px">Pour apparaître sur la carte de vos pods. Nous n'enregistrons jamais votre adresse : seulement votre commune et ses coordonnées de centre-ville.</p>
+ <form class="stack" data-form="loc">
+  <label class="f">Commune <input list="communes" name="com" value="${c?esc(c[0]):''}" placeholder="Commencez à taper…" autocomplete="off"><datalist id="communes">${COM.map(x=>`<option value="${esc(x[0])}">${x[3]} · ${esc(x[4])}</option>`).join('')}</datalist><span class="hint">${c?`${esc(c[4])} (${c[3]}) · ${esc(c[5])} · centre : ${c[1].toFixed(2)}, ${c[2].toFixed(2)}`:'Recherche via l\'API Adresse de la Géoplateforme dans la version réelle.'}</span></label>
+  <fieldset style="border:0;padding:0;margin:0" class="stack"><legend style="font-weight:700;margin-bottom:8px">Précision affichée</legend><div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))">${PREC.map(p=>`<label><input type="radio" name="prec" value="${p}" ${L.prec===p?'checked':''}><span>${PRECL[p]}</span></label>`).join('')}</div><span class="hint">Si le pod impose une précision plus large, c'est elle qui s'applique.</span></fieldset>
+  <label class="opt"><input type="checkbox" name="consent" ${L.consent?'checked':''}><span><b>J'accepte d'apparaître sur la carte</b><span class="small muted">${L.date?'Accepté le '+L.date+'. ':''}Vous pouvez retirer ce consentement à tout moment ; vos données de localisation sont supprimées si vous quittez le pod.</span></span></label>
+  <fieldset style="border:0;padding:0;margin:0" class="stack"><legend style="font-weight:700;margin-bottom:8px">Dans quels pods&nbsp;?</legend><label class="check"><input type="checkbox" name="pods" ${L.pods?'checked':''}> ${POD.name}</label></fieldset>
+  <fieldset style="border:0;padding:0;margin:0" class="stack"><legend style="font-weight:700;margin-bottom:8px">Masquer certains badges de la carte</legend>${S.claims.filter(x=>x.status==='delivre').map(x=>`<label class="check"><input type="checkbox" name="hide" value="${x.b}" ${L.hide.includes(x.b)?'checked':''}> ${esc(bd(x.b).n)}</label>`).join('')}<span class="hint">Par défaut, vous apparaissez sur la carte de chaque badge que vous détenez.</span></fieldset>
+  <div class="row" style="justify-content:space-between"><button class="btn danger" type="button" data-act="clearloc">Retirer ma localisation</button><button class="btn p" type="submit">Enregistrer</button></div>
+ </form></section>`});
+
 def('notifications','Espace membre','Notifications','Invitations, décisions de revue, endossements, nouvelles demandes d\'examen.',[['Chaque ligne','écran concerné'],['Préférences','parametres']],()=>{S.notif=0;
  const N=[['revendication-envoyee','shield','Votre revendication « Couverts végétaux » est en revue','il y a 5 min',1],['badge-public','heart','Amina K. a endossé votre badge Membre','il y a 2 h',1],['revues','check','2 revendications attendent votre examen','hier',1],['badge','mail','Amina K. vous invite à revendiquer « Couverts végétaux »','hier',0],['metapods','globe','Le pod a rejoint le MetaPod Sols vivants','2 déc.',0]];
  return `<div class="row" style="justify-content:space-between;margin:8px 0 18px"><h1>Notifications</h1><button class="btn" data-go="parametres">Préférences</button></div><div class="list">${N.map(n=>`<button class="li click" style="border:0;border-top:1px solid var(--line);background:${n[4]?'#f6f9fd':'#fff'};text-align:left;width:100%" data-go="${n[0]}" data-badge="couverts">${ic(n[1])}<span class="grow">${n[4]?'<b>':''}${n[2]}${n[4]?'</b>':''}<br><span class="tiny muted">${n[3]}</span></span>${ic('arrow',16)}</button>`).join('')}</div>`});
 
-def('parametres','Espace membre','Paramètres et données','Profil, langue, notifications, export des données (RGPD), quitter un pod, supprimer son compte.',[['Quitter le pod','modale de confirmation'],['Exporter mes données','toast'],['Supprimer mon compte','modale']],()=>`
+def('parametres','Espace membre','Paramètres et données','Profil, langue, notifications, localisation, export des données (RGPD), quitter un pod, supprimer son compte.',[['Quitter le pod','modale de confirmation'],['Exporter mes données','toast'],['Supprimer mon compte','modale']],()=>`
  <h1 style="margin:8px 0 22px">Paramètres</h1><div class="stack">
  <section class="card sm stack"><h3>Profil</h3><label class="f">Nom affiché <input value="${esc(S.user.name)}"></label><label class="f">Langue <select><option>Français</option><option>English</option><option>Español</option></select></label></section>
  <section class="card sm stack"><h3>Notifications par e-mail</h3>${['Décisions sur mes revendications','Endossements reçus','Demandes d\'examen','Résumé hebdomadaire du pod'].map((x,i)=>`<label class="check"><input type="checkbox" ${i<3?'checked':''}> ${x}</label>`).join('')}</section>
+ <section class="card sm stack"><h3>Ma localisation</h3><p class="small muted">${S.loc.consent&&S.loc.com>=0?`Visible sur la carte : ${esc(COM[S.loc.com][0])} · précision ${PRECL[S.loc.prec].toLowerCase()}`:'Vous n\'apparaissez sur aucune carte.'}</p><button class="btn" style="justify-self:start" data-go="ma-localisation">${ic('globe')} Gérer ma localisation</button></section>
  <section class="card sm stack"><h3>Mes données</h3><p class="small muted">Hébergement en Europe. Vos badges restent à vous, même si vous quittez un pod.</p><div class="row"><button class="btn" data-act="toast" data-msg="Archive de vos données en préparation, envoi par e-mail">Exporter mes données</button></div></section>
  <section class="card sm stack"><h3>Mes pods</h3><div class="li" style="padding:0">${badge(bd('membre'),48)}<span class="grow"><b>${POD.name}</b></span><button class="btn danger" data-act="modal" data-m="leave">Quitter le pod</button></div></section>
  <section class="card sm stack"><h3>Compte</h3><button class="btn danger" style="justify-self:start" data-act="modal" data-m="delete">Supprimer mon compte</button></section></div>`);
@@ -701,20 +766,20 @@ def('metapods','Espace membre','MetaPods','Un pod peut appartenir à plusieurs M
 
 def('index','Index','Index des écrans','Vue d\'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations.',[],()=>{
  const groups=[...new Set(Object.values(SC).map(s=>s.g))].filter(g=>g!=='Index');
- const P=[['Invité·e qui rejoint',['invitation','connexion','verif-email','profil-init','positionnement','bienvenue','pod']],['Invité·e qui décline',['invitation','refus']],['Revendiquer un badge',['pod','badge','revendiquer','revendication-envoyee','partage']],['Partager et faire endosser',['partage','badge-public','endosser']],['Examiner (rôle)',['revues','revue','revues']],['Créer un badge (rôle)',['badges-bibliotheque','creer-badge','cb-visuel','cb-positionnements','cb-acces','cb-revue','cb-preuves','cb-droits','cb-recap','badge-gere']],['Animer un pod (rôle)',['creer-pod','inviter','campagne','membres']]];
+ const P=[['Invité·e qui rejoint',['invitation','connexion','verif-email','profil-init','positionnement','bienvenue','pod']],['Invité·e qui décline',['invitation','refus']],['Revendiquer un badge',['pod','badge','revendiquer','revendication-envoyee','partage']],['Partager et faire endosser',['partage','badge-public','endosser']],['Examiner (rôle)',['revues','revue','revues']],['Créer un badge (rôle)',['badges-bibliotheque','creer-badge','cb-visuel','cb-positionnements','cb-acces','cb-revue','cb-preuves','cb-droits','cb-recap','badge-gere']],['Carte des membres',['profil-init','ma-localisation','carte','badge','carte']],['Animer un pod (rôle)',['creer-pod','inviter','campagne','membres']]];
  return `<h1 style="margin:8px 0 8px">Index des écrans</h1><p class="muted" style="max-width:680px;margin-bottom:22px">${Object.keys(SC).length-1} écrans, reliés par les boutons du prototype. Chaque écran a sa propre adresse (#identifiant). Le tiroir « Écrans » en bas à gauche montre la cinématique de l'écran courant et permet de simuler un rôle.</p>
  <section class="card sm stack" style="margin-bottom:28px"><h3>Parcours principaux</h3>${P.map(([l,ids])=>`<div class="flowrow"><b style="min-width:200px">${l}</b>${ids.map((id,i)=>(i?'<span class="muted" aria-hidden="true">›</span>':'')+`<button class="chip b" data-go="${id}">${esc(SC[id].t)}</button>`).join('')}</div>`).join('')}</section>
  ${groups.map(g=>`<h3 style="margin:24px 0 12px">${g}</h3><div class="grid3">${Object.values(SC).filter(s=>s.g===g).map(s=>`<button class="icard" data-go="${s.id}"><span class="row" style="justify-content:space-between"><span class="n">${String(Object.keys(SC).indexOf(s.id)+1).padStart(2,'0')}</span><span class="idc">#${s.id}</span></span><b>${esc(s.t)}</b><span class="small muted">${esc(s.d)}</span>${s.a.length?`<span class="tiny"><b>Actions :</b> ${s.a.map(a=>esc(a[0])+' → '+esc(a[1])).join(' · ')}</span>`:''}</button>`).join('')}</div>`).join('')}`});
 
 /* ---------- rendu ---------- */
-const AUTH=['badges-bibliotheque','cb-visuel','cb-positionnements','cb-acces','cb-revue','cb-preuves','cb-droits','cb-recap','badge-gere','accueil','pod','badge','revendiquer','revendication-envoyee','mes-badges','partage','notifications','parametres','revues','revue','creer-pod','creer-badge','inviter','campagne','membres','metapods','bienvenue','profil-init','positionnement'];
+const AUTH=['carte','ma-localisation','badges-bibliotheque','cb-visuel','cb-positionnements','cb-acces','cb-revue','cb-preuves','cb-droits','cb-recap','badge-gere','accueil','pod','badge','revendiquer','revendication-envoyee','mes-badges','partage','notifications','parametres','revues','revue','creer-pod','creer-badge','inviter','campagne','membres','metapods','bienvenue','profil-init','positionnement'];
 function cur(){const h=location.hash.slice(1);return SC[h]?h:'invitation'}
 function header(id){
  const L=S.logged&&!['invitation','refus','connexion','verif-email','profil-init','positionnement','index'].includes(id);
  const N=[['accueil','Mon espace','home'],['pod','Le pod','users'],['mes-badges','Mes badges','award']];
  if(S.role==='anim')N.push(['revues','Revues','check']);
  $('#top').innerHTML=`<button class="logo" data-go="${S.logged?'accueil':'invitation'}"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#1d4a86"/><circle cx="18" cy="18" r="12.5" fill="none" stroke="#e0a82e" stroke-width="2.4"/><path d="M12.5 18.5l4 4 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Reconnaissance</b><small>Plateforme de reconnaissance ouverte</small></span></button>
- ${L?`<nav class="nav" aria-label="Navigation principale">${N.map(([k,l,i])=>`<button class="${id===k||(k==='pod'&&['badge','revendiquer','membres','metapods','inviter','campagne','badges-bibliotheque','badge-gere',...CB].includes(id))?'on':''}" data-go="${k}">${ic(i,17)} ${l}${k==='revues'?` <span class="cnt">${S.reviews.filter(r=>r.status==='todo').length}</span>`:''}</button>`).join('')}</nav>`:''}
+ ${L?`<nav class="nav" aria-label="Navigation principale">${N.map(([k,l,i])=>`<button class="${id===k||(k==='pod'&&['badge','revendiquer','membres','metapods','inviter','campagne','badges-bibliotheque','badge-gere','carte',...CB].includes(id))?'on':''}" data-go="${k}">${ic(i,17)} ${l}${k==='revues'?` <span class="cnt">${S.reviews.filter(r=>r.status==='todo').length}</span>`:''}</button>`).join('')}</nav>`:''}
  <div class="tools">${L?`<button class="lang" style="padding:9px 12px" data-go="notifications" aria-label="Notifications">${ic('bell')}${S.notif?`<span class="cnt">${S.notif}</span>`:''}</button><button class="avbtn" data-go="mes-badges" aria-label="Mon profil">${av(S.user.name,'#1d4a86',44)}</button>`:`<button class="lang" data-act="modal" data-m="lang">${ic('globe',16)} Langue : <b>Français</b></button>`}<button class="a11y" aria-label="Accessibilité" data-act="modal" data-m="a11y">${ic('a11y',26)}</button></div>`;
 }
 function render(keep){
@@ -777,6 +842,9 @@ const A={
  photo(el){const f=el.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.src=r.result;img.alt='';img.style.cssText='width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #e0a82e';$('#ph').replaceChildren(img)};r.readAsDataURL(f)},
  newnb(){S.nb=NB();S.nbEdit=null;go('creer-badge')},
  pubview(el){S.pubView=el.dataset.v;render(true)},
+ mapf(el){S.mapF=el.dataset.f;S.mapSel=null;if(el.dataset.goto)go('carte');else render(true)},
+ mappt(el){S.mapSel=S.mapSel===el.dataset.k?null:el.dataset.k;render(true)},
+ clearloc(){S.loc={com:-1,prec:'commune',consent:false,pods:true,hide:[],date:''};toast('Localisation supprimée');render(true)},
  libf(el){S.libF=el.dataset.f;render(true)},
  nbic(el){S.nb.ic=el.dataset.ic;render(true)},
  nbimg(el){const f=el.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.nb.img=r.result;S.nb.vis='img';render(true)};r.readAsDataURL(f)},
@@ -791,13 +859,16 @@ const F={
  decline(f){toast('Réponse envoyée à Philippe P.');f.reset()},
  signup(f){S.user.email=f.email.value;S.user.name=f.name.value||S.user.name;go('verif-email')},
  code(){S.logged=true;go('profil-init')},
- profile(f){S.user.name=f.name.value||S.user.name;S.user.org=f.org.value;S.user.bio=f.bio.value;go('positionnement')},
+ profile(f){const ci=COM.findIndex(x=>x[0].toLowerCase()===f.com.value.trim().toLowerCase());if(ci>=0){S.loc.com=ci;S.loc.consent=f.consent.checked;if(S.loc.consent)S.loc.date=new Date().toLocaleDateString('fr-FR')}S.user.name=f.name.value||S.user.name;S.user.org=f.org.value;S.user.bio=f.bio.value;go('positionnement')},
  pos(f){S.positions={};PRACT.forEach((_,i)=>{const v=f.querySelector(`input[name=p${i}]:checked`);if(v)S.positions[i]=+v.value});S.joined=true;go('bienvenue')},
  claim(){syncEvid();S.evid=S.evid.filter(Boolean);const b=bd(S.badge);S.claims=S.claims.filter(c=>c.b!==b.id);S.claims.push({id:'c'+Date.now(),b:b.id,status:b.rev?'revue':'delivre',date:'Aujourd\'hui'});toast(b.rev?'Revendication envoyée':'Badge délivré');go(b.rev?'revendication-envoyee':'partage')},
  endorse(){toast('Endossement publié, merci !');go('badge-public')},
  endreq(){closeModal();toast('Demande d\'endossement envoyée')},
  review(f){const d=f.querySelector('input[name=dec]:checked').value;if(d!=='ok'&&!f.com.value.trim()){f.com.focus();f.com.setCustomValidity('Un commentaire est nécessaire');f.com.reportValidity();return}const r=S.reviews.find(x=>x.id===S.review);r.status='done';r.dec=d;toast(d==='ok'?'Validation enregistrée':d==='more'?'Complément demandé':'Décision envoyée avec votre commentaire');go('revues')},
  invclaim(){closeModal();toast('Invitations à revendiquer envoyées')},
+ loc(f){const ci=COM.findIndex(x=>x[0].toLowerCase()===f.com.value.trim().toLowerCase());if(f.com.value.trim()&&ci<0){f.com.setCustomValidity('Choisissez une commune de la liste');f.com.reportValidity();return}
+  const was=S.loc.consent;S.loc.com=ci;S.loc.prec=f.querySelector('input[name=prec]:checked').value;S.loc.consent=f.consent.checked&&ci>=0;S.loc.pods=f.pods.checked;S.loc.hide=[...f.querySelectorAll('input[name=hide]:checked')].map(x=>x.value);
+  if(S.loc.consent&&!was)S.loc.date=new Date().toLocaleDateString('fr-FR');toast(S.loc.consent?'Localisation enregistrée':'Enregistré : vous n\'apparaissez pas sur la carte');S.mapF='pod';go('carte')},
  invite(f){toast('Invitation envoyée');f.reset()}
 };
 document.addEventListener('click',e=>{
@@ -811,6 +882,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.act&&A[el.dataset.act])A[el.dataset.act](el);
  if(el.dataset.nb&&(el.type==='radio'||el.tagName==='SELECT')){S.nb[el.dataset.nb]=el.value;render(true)}
+ if(el.dataset.map){const k=el.dataset.map;S.map[k]=k==='on'?el.checked:k==='seuil'?+el.value:k==='pub'?el.value==='1':el.value;render(true)}
  if(el.dataset.nbc){S.nb[el.dataset.nbc]=el.checked;render(true)}
  if(el.dataset.nbl){S.nb.lv[+el.dataset.nbl]=el.checked;sideUp()}
  if(el.dataset.nbr){const r=el.dataset.nbr;S.nb.rights=el.checked?[...new Set([...S.nb.rights,r])]:S.nb.rights.filter(x=>x!==r);sideUp()}});
@@ -821,7 +893,7 @@ document.addEventListener('input',e=>{const el=e.target;
  if(el.dataset.code&&el.value){el.nextElementSibling?.focus()}
  if(el.name==='com')el.setCustomValidity('')});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(F[f.dataset.form])F[f.dataset.form](f)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();A.closedrawer()}});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-act]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A[g.dataset.act](g);return}if(e.key==='Escape'){closeModal();A.closedrawer()}});
 $('#devbtn').addEventListener('click',()=>{const d=$('#drawer');d.classList.toggle('open');$('#devbtn').setAttribute('aria-expanded',d.classList.contains('open'))});
 window.addEventListener('hashchange',render);
 render();

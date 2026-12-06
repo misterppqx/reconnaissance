@@ -15,7 +15,7 @@ Ouvrir `index.html` dans un navigateur. Il n'y a ni dépendance ni build : un se
 
 Les noms, les chiffres et les badges de pratique sont des données d'exemple.
 
-## Écrans (36)
+## Écrans (38)
 
 ### Accueil d'un·e invité·e
 
@@ -55,63 +55,65 @@ Les noms, les chiffres et les badges de pratique sont des données d'exemple.
 |---|---|---|---|
 | 13 | Mon profil et mes badges | `#mes-badges` | Profil public ou restreint, badges obtenus, en revue et positionnements. Chaque badge ouvre son écran de partage. |
 | 14 | Partager et exporter un badge | `#partage` | Export Open Badges 3.0 vers un portefeuille externe, URL publique, partage LinkedIn, demande d'endossement. |
-| 15 | Page publique du badge | `#badge-public` | Page accessible sans compte par URL : vérification, critères, preuves, validations et endossements (deux actes distincts). |
-| 16 | Endosser un badge | `#endosser` | Une personne, membre ou non, ajoute son témoignage après la délivrance. Pas de validation. |
+| 15 | Page publique du badge | `#badge-public` | Page accessible sans compte par URL : vérification, critères, preuves, validations et endossements (deux actes distincts). Deux vues : titulaire (peut demander un endossement, jamais s'endosser) et visiteur (peut endosser). |
+| 16 | Endosser un badge | `#endosser` | Une personne, membre ou non, ajoute son témoignage après la délivrance. Pas de validation. Interdit au titulaire du badge (message de blocage). |
 
 ### Espace membre
 
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
-| 17 | Notifications | `#notifications` | Invitations, décisions de revue, endossements, nouvelles demandes d'examen. |
-| 18 | Paramètres et données | `#parametres` | Profil, langue, notifications, export des données (RGPD), quitter un pod, supprimer son compte. |
+| 17 | Carte des membres | `#carte` | Carte du pod ou des détenteurs d'un badge. Points regroupés par commune, département ou région selon la précision la plus large entre le choix du membre et celui du pod ; zones sous le seuil d'anonymat sans nom. Réglages pour l'animation. |
+| 18 | Ma localisation | `#ma-localisation` | Commune choisie dans une liste (jamais d'adresse), précision affichée (commune, département, région), consentement explicite décoché par défaut, visibilité par pod et par badge, retrait à tout moment. |
+| 19 | Notifications | `#notifications` | Invitations, décisions de revue, endossements, nouvelles demandes d'examen. |
+| 20 | Paramètres et données | `#parametres` | Profil, langue, notifications, localisation, export des données (RGPD), quitter un pod, supprimer son compte. |
 
 ### Revue (rôle requis)
 
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
-| 19 | File des revues | `#revues` | Revendications que l'utilisateur est habilité·e à examiner grâce à ses badges. À examiner / Traitées. |
-| 20 | Examiner une revendication | `#revue` | Récit, preuves, critères à cocher, décision : valider, demander un complément, ne pas valider (commentaire obligatoire). Endosser reste un acte séparé. |
+| 21 | File des revues | `#revues` | Revendications que l'utilisateur est habilité·e à examiner grâce à ses badges. À examiner / Traitées. |
+| 22 | Examiner une revendication | `#revue` | Récit, preuves, critères à cocher, décision : valider, demander un complément, ne pas valider (commentaire obligatoire). Endosser reste un acte séparé. |
 
 ### Animation (rôle requis)
 
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
-| 21 | Créer un pod | `#creer-pod` | Assistant en 6 étapes, « un pod fonctionnel en moins d'une heure » : nom, mission, 4 catégories, positionnement, rôles, invitations. |
+| 23 | Créer un pod | `#creer-pod` | Assistant en 6 étapes, « un pod fonctionnel en moins d'une heure » : nom, mission, 4 catégories, positionnement, rôles, invitations. |
 
 ### Créer et gérer un badge (rôle requis)
 
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
-| 22 | Bibliothèque des badges du pod | `#badges-bibliotheque` | Tous les badges du pod par catégorie, avec statut (publié, brouillon, archivé), accès, revue, détenteurs. Le bouton « Créer un badge » n'apparaît qu'avec un badge donnant le droit de créer. |
-| 23 | Créer un badge · 1. Identité | `#creer-badge` | Nom, catégorie (Engagement, Rôles, Pratiques, Projets), description et critères. Aperçu en direct à droite, présent à chaque étape. |
-| 24 | Créer un badge · 2. Visuel | `#cb-visuel` | Visuel généré (pictogramme, textes de l'anneau) ou image importée. L'aperçu se met à jour en direct. |
-| 25 | Créer un badge · 3. Positionnements | `#cb-positionnements` | Activer ou non les badges de positionnement associés (intéressé·e, explore, pratique, soutiens). Auto-déclarés, sans revue. |
-| 26 | Créer un badge · 4. Accès à la revendication | `#cb-acces` | Libre, sur invitation, ou réservé aux détenteurs d'un badge prérequis. |
-| 27 | Créer un badge · 5. Revue | `#cb-revue` | Aucune revue, revue par des pairs habilités, ou par les détenteurs d'un badge précis, avec le nombre de validations requis. |
-| 28 | Créer un badge · 6. Preuves | `#cb-preuves` | Preuve par lien obligatoire, facultative ou non demandée ; nombre minimal de liens ; consignes affichées au demandeur. |
-| 29 | Créer un badge · 7. Droits liés | `#cb-droits` | Seulement pour un badge de la catégorie Rôles : créer des badges, inviter, examiner. Étape sautée pour les autres catégories. |
-| 30 | Créer un badge · 8. Récapitulatif et publication | `#cb-recap` | Résumé de chaque étape (modifiable), aperçu du credential Open Badges 3.0, enregistrement en brouillon ou publication. |
-| 31 | Gérer un badge publié | `#badge-gere` | Après publication : modifier, archiver ou restaurer, inviter des personnes à revendiquer, voir les détenteurs et les revendications en cours. |
+| 24 | Bibliothèque des badges du pod | `#badges-bibliotheque` | Tous les badges du pod par catégorie, avec statut (publié, brouillon, archivé), accès, revue, détenteurs. Le bouton « Créer un badge » n'apparaît qu'avec un badge donnant le droit de créer. |
+| 25 | Créer un badge · 1. Identité | `#creer-badge` | Nom, catégorie (Engagement, Rôles, Pratiques, Projets), description et critères. Aperçu en direct à droite, présent à chaque étape. |
+| 26 | Créer un badge · 2. Visuel | `#cb-visuel` | Visuel généré (pictogramme, textes de l'anneau) ou image importée. L'aperçu se met à jour en direct. |
+| 27 | Créer un badge · 3. Positionnements | `#cb-positionnements` | Activer ou non les badges de positionnement associés (intéressé·e, explore, pratique, soutiens). Auto-déclarés, sans revue. |
+| 28 | Créer un badge · 4. Accès à la revendication | `#cb-acces` | Libre, sur invitation, ou réservé aux détenteurs d'un badge prérequis. |
+| 29 | Créer un badge · 5. Revue | `#cb-revue` | Aucune revue, revue par des pairs habilités, ou par les détenteurs d'un badge précis, avec le nombre de validations requis. |
+| 30 | Créer un badge · 6. Preuves | `#cb-preuves` | Preuve par lien obligatoire, facultative ou non demandée ; nombre minimal de liens ; consignes affichées au demandeur. |
+| 31 | Créer un badge · 7. Droits liés | `#cb-droits` | Seulement pour un badge de la catégorie Rôles : créer des badges, inviter, examiner. Étape sautée pour les autres catégories. |
+| 32 | Créer un badge · 8. Récapitulatif et publication | `#cb-recap` | Résumé de chaque étape (modifiable), aperçu du credential Open Badges 3.0, enregistrement en brouillon ou publication. |
+| 33 | Gérer un badge publié | `#badge-gere` | Après publication : modifier, archiver ou restaurer, inviter des personnes à revendiquer, voir les détenteurs et les revendications en cours. |
 
 ### Animation (rôle requis)
 
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
-| 32 | Inviter des membres | `#inviter` | Invitation personnelle (avec badge à revendiquer facultatif) ou campagne CSV jusqu'à 500 destinataires par lot. |
-| 33 | Campagne CSV : vérifier et envoyer | `#campagne` | Aperçu de l'import : lignes valides, doublons, adresses invalides ; message ; envoi puis suivi (envoyées, ouvertes, rejoint). |
-| 34 | Membres et rôles | `#membres` | Liste des membres, rôles détenus, attribution d'un rôle par invitation à revendiquer un badge de rôle. |
+| 34 | Inviter des membres | `#inviter` | Invitation personnelle (avec badge à revendiquer facultatif) ou campagne CSV jusqu'à 500 destinataires par lot. |
+| 35 | Campagne CSV : vérifier et envoyer | `#campagne` | Aperçu de l'import : lignes valides, doublons, adresses invalides ; message ; envoi puis suivi (envoyées, ouvertes, rejoint). |
+| 36 | Membres et rôles | `#membres` | Liste des membres, rôles détenus, attribution d'un rôle par invitation à revendiquer un badge de rôle. |
 
 ### Espace membre
 
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
-| 35 | MetaPods | `#metapods` | Un pod peut appartenir à plusieurs MetaPods (territorial, thématique, réseau de pratique) : aucune arborescence unique. |
+| 37 | MetaPods | `#metapods` | Un pod peut appartenir à plusieurs MetaPods (territorial, thématique, réseau de pratique) : aucune arborescence unique. |
 
 ### Index
 
 | # | Écran | Adresse | Rôle |
 |---|---|---|---|
-| 36 | Index des écrans | `#index` | Vue d'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations. |
+| 38 | Index des écrans | `#index` | Vue d'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations. |
 
 ## Licence
 
