@@ -1,0 +1,55 @@
+n,ecran,titre,groupe,role,url
+01,invitation,1. Invitation,Recevoir un premier badge (parcours court),Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#invitation?role=invite&capture=1
+02,refus,Invitation déclinée,Recevoir un premier badge (parcours court),Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#refus?role=invite&capture=1
+03,profil-init,Compléter son profil,Après le badge (facultatif),Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#profil-init?role=invite&capture=1
+04,positionnement,Se positionner,Après le badge (facultatif),Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#positionnement?role=invite&capture=1
+05,connexion,2. E-mail et consentement,Recevoir un premier badge (parcours court),Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#connexion?role=invite&capture=1
+06,verif-email,3. Lien magique ou code,Recevoir un premier badge (parcours court),Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#verif-email?role=invite&capture=1
+07,bienvenue,Badge reçu,Recevoir un premier badge (parcours court),Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#bienvenue?role=invite&capture=1
+08,accueil,Mon espace,Espace membre,Membre (Camille),https://misterppqx.github.io/reconnaissance/#accueil?role=membre&capture=1
+09,pod,Page du pod,Espace membre,Membre (Camille),https://misterppqx.github.io/reconnaissance/#pod?role=membre&capture=1
+10,badge,Fiche badge,Revendication,Membre (Camille),https://misterppqx.github.io/reconnaissance/#badge?role=membre&badge=couverts&capture=1
+11,revendiquer,Revendiquer un badge,Revendication,Membre (Camille),https://misterppqx.github.io/reconnaissance/#revendiquer?role=membre&badge=couverts&capture=1
+12,revendication-envoyee,Suivi de la revendication,Revendication,Membre (Camille),https://misterppqx.github.io/reconnaissance/#revendication-envoyee?role=membre&badge=couverts&claim=1&capture=1
+13,mes-badges,Mon profil et mes badges,Portefeuille et partage,Membre (Camille),https://misterppqx.github.io/reconnaissance/#mes-badges?role=membre&capture=1
+14,partage,Partager et exporter un badge,Portefeuille et partage,Membre (Camille),https://misterppqx.github.io/reconnaissance/#partage?role=membre&badge=membre&capture=1
+15,documenter,Documenter mon badge,Portefeuille et partage,Membre (Camille),https://misterppqx.github.io/reconnaissance/#documenter?role=membre&badge=membre&capture=1
+16,badge-public,Page publique du badge (visiteur : 1/2),Portefeuille et partage,Visiteur·se sans compte (Claude),https://misterppqx.github.io/reconnaissance/#badge-public?role=visiteur&badge=membre&capture=1
+17,endosser,Endosser un badge (visiteur : 2/2),Portefeuille et partage,Visiteur·se sans compte (Claude),https://misterppqx.github.io/reconnaissance/#endosser?role=visiteur&badge=membre&capture=1
+18,carte,Carte des membres,Espace membre,Membre (Camille),https://misterppqx.github.io/reconnaissance/#carte?role=membre&capture=1
+19,ma-localisation,Ma localisation,Espace membre,Membre (Camille),https://misterppqx.github.io/reconnaissance/#ma-localisation?role=membre&capture=1
+20,mes-mots-cles,Choisir mes mots-clés,Se relier par mots-clés,Membre (Camille),https://misterppqx.github.io/reconnaissance/#mes-mots-cles?role=membre&capture=1
+21,mot-cle,Membres qui partagent un mot-clé,Se relier par mots-clés,Membre (Camille),https://misterppqx.github.io/reconnaissance/#mot-cle?role=membre&capture=1
+22,mots-cles-gestion,Gérer les mots-clés du pod (rôle requis),Se relier par mots-clés,Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#mots-cles-gestion?role=anim&capture=1
+23,evenement-qr,Badge d'événement : QR code,Animation (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#evenement-qr?role=anim&capture=1
+24,evenement,Badge d'événement : participant·e,Recevoir un premier badge (parcours court),Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#evenement?role=invite&capture=1
+25,evenement-recu,Badge d'événement reçu,Recevoir un premier badge (parcours court),Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#evenement-recu?role=invite&capture=1
+26,glossaire,Glossaire,Aide,Membre (Camille),https://misterppqx.github.io/reconnaissance/#glossaire?role=membre&capture=1
+27,notifications,Notifications,Espace membre,Membre (Camille),https://misterppqx.github.io/reconnaissance/#notifications?role=membre&capture=1
+28,parametres,Paramètres et données,Espace membre,Membre (Camille),https://misterppqx.github.io/reconnaissance/#parametres?role=membre&capture=1
+29,revues,File des revues,Revue (rôle requis),Évaluateur·rice (Dominique),https://misterppqx.github.io/reconnaissance/#revues?role=eval&capture=1
+30,revue,Examiner une revendication,Revue (rôle requis),Évaluateur·rice (Dominique),https://misterppqx.github.io/reconnaissance/#revue?role=eval&capture=1
+31,creer-pod,Créer un pod,Animation (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#creer-pod?role=anim&capture=1
+32,badges-bibliotheque,Bibliothèque des badges du pod,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#badges-bibliotheque?role=anim&capture=1
+33,badge-rapide,Créer un badge : mode rapide,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#badge-rapide?role=anim&capture=1
+34,creer-badge,Créer un badge · 1. Identité,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#creer-badge?role=anim&capture=1
+35,cb-visuel,Créer un badge · 2. Visuel,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#cb-visuel?role=anim&capture=1
+36,cb-positionnements,Créer un badge · 3. Positionnements,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#cb-positionnements?role=anim&capture=1
+37,cb-acces,Créer un badge · 4. Accès à la revendication,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#cb-acces?role=anim&capture=1
+38,cb-revue,Créer un badge · 5. Revue,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#cb-revue?role=anim&capture=1
+39,cb-preuves,Créer un badge · 6. Preuves,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#cb-preuves?role=anim&capture=1
+40,cb-droits,Créer un badge · 7. Droits liés,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#cb-droits?role=anim&capture=1
+41,cb-recap,Créer un badge · 8. Récapitulatif et publication,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#cb-recap?role=anim&capture=1
+42,badge-gere,Gérer un badge publié,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#badge-gere?role=anim&capture=1
+43,inviter,Inviter des membres,Animation (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#inviter?role=anim&capture=1
+44,campagne,Campagne CSV : vérifier et envoyer,Animation (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#campagne?role=anim&capture=1
+45,membres,Membres et rôles,Animation (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#membres?role=anim&capture=1
+46,metapods,MetaPods,Espace membre,Membre (Camille),https://misterppqx.github.io/reconnaissance/#metapods?role=membre&capture=1
+47,err-invitation,Invitation expirée,États d'erreur,Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#err-invitation?role=invite&capture=1
+48,err-lien,Lien magique expiré,États d'erreur,Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#err-lien?role=invite&capture=1
+49,introuvable,Page introuvable,États d'erreur,Membre (Camille),https://misterppqx.github.io/reconnaissance/#introuvable?role=membre&capture=1
+50,badge-revoque,Badge révoqué (page publique),États d'erreur,Visiteur·se sans compte (Claude),https://misterppqx.github.io/reconnaissance/#badge-revoque?role=visiteur&capture=1
+51,erreurs,Catalogue des états d'erreur,États d'erreur,Membre (Camille),https://misterppqx.github.io/reconnaissance/#erreurs?role=membre&capture=1
+V1,pod,Page du pod (vue animation),Espace membre,Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#pod?role=anim&capture=1
+V2,badge-public,Page publique du badge (vue titulaire),Portefeuille et partage,Membre (Camille),https://misterppqx.github.io/reconnaissance/#badge-public?role=membre&badge=membre&capture=1
+V3,endosser,Endosser : blocage de son propre badge,Portefeuille et partage,Membre (Camille),https://misterppqx.github.io/reconnaissance/#endosser?role=membre&badge=membre&capture=1
