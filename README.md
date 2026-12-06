@@ -17,6 +17,8 @@ Les noms, les chiffres et les badges de pratique sont des données d'exemple.
 
 Un guide de présentation (plateforme, parcours par rôle, notes pour le développeur et l'UX designer) est dans [`docs/guide.md`](docs/guide.md).
 
+Pour importer les écrans dans Figma (plugin html.to.design), la liste des URL par écran et la procédure sont dans [`docs/figma-urls.md`](docs/figma-urls.md) (version tableur : [`docs/figma-urls.csv`](docs/figma-urls.csv)).
+
 ## Écrans (52)
 
 ### Recevoir un premier badge (parcours court)

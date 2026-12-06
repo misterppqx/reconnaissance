@@ -157,6 +157,8 @@ footer button{background:none;border:0;color:var(--ink);cursor:pointer;padding:6
 .toast{background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:15px;display:flex;gap:10px;align-items:center;box-shadow:0 14px 30px #0004;animation:tin .3s}
 @keyframes tin{from{opacity:0;transform:translateY(-10px)}}
 /* dev drawer */
+body.capture #devbtn,body.capture #drawer,body.capture #toasts{display:none!important}
+body.capture *,body.capture *::before,body.capture *::after{animation:none!important;transition:none!important}
 #devbtn{position:fixed;left:16px;bottom:16px;z-index:30;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 16px 10px 12px;font-weight:700;display:flex;gap:10px;align-items:center;cursor:pointer;min-height:48px;box-shadow:0 10px 30px #0003;font-size:14px}
 #devbtn span{background:#ffffff22;border-radius:99px;padding:2px 9px;font-size:14px;font-weight:600}
 #drawer{position:fixed;top:0;bottom:0;left:0;width:min(400px,92vw);background:#fff;z-index:50;box-shadow:20px 0 60px #0f2a5040;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
@@ -569,7 +571,7 @@ def('badge-public','Portefeuille et partage','Page publique du badge (visiteur :
 
 def('endosser','Portefeuille et partage','Endosser un badge (visiteur : 2/2)','Sans compte, en 2 écrans : page publique puis ce formulaire (nom, e-mail de confirmation, lien, témoignage) ; retour sur la page publique avec l\'endossement affiché. Une personne, membre ou non, ajoute son témoignage après la délivrance. Pas de validation. Interdit au titulaire du badge (message de blocage).',[['Publier l\'endossement','badge-public'],['Annuler','badge-public']],()=>S.pubView==='owner'?`${back('badge-public')}<section class="card" style="max-width:620px;margin:0 auto;text-align:center"><div style="width:72px;height:72px;border-radius:50%;background:var(--gold-soft);display:grid;place-items:center;margin:0 auto 16px;color:var(--gold-d)">${ic('lock',32)}</div><h1 style="margin-bottom:10px">Vous ne pouvez pas endosser votre propre badge</h1><p class="muted" style="margin-bottom:22px">Un endossement est un regard extérieur. Invitez une personne qui a vu votre travail à témoigner.</p><div class="row" style="justify-content:center"><button class="btn p" data-act="modal" data-m="endorsereq">Demander un endossement</button><button class="btn" data-go="badge-public">Retour au badge</button></div></section>`:`
  ${back('badge-public')}<section class="card" style="max-width:680px;margin:0 auto">
-  <div class="eyebrow">${g('endosser','Endossement')}</div><h1 style="margin:10px 0 10px">Témoigner pour ${esc(S.user.name)}</h1>
+  <div class="eyebrow">${g('endosser','Endossement')}</div><h1 style="margin:10px 0 10px">Témoigner pour ${esc(HOLDER.name)}</h1>
   <p class="muted" style="margin-bottom:22px">Pas besoin de compte. Votre endossement s'ajoute au badge sans le modifier ; il est signé avec votre nom et votre structure.</p>
   <form class="stack" data-form="endorse">
    <label class="f">Votre nom <input name="n" required value="${esc(PERS.visiteur.name)}" autocomplete="name"></label>
@@ -944,7 +946,14 @@ def('index','Index','Index des écrans','Vue d\'ensemble pour le développeur : 
 
 /* ---------- rendu ---------- */
 const AUTH=['documenter','badge-rapide','erreurs','evenement-qr','mes-mots-cles','mot-cle','mots-cles-gestion','carte','ma-localisation','badges-bibliotheque','cb-visuel','cb-positionnements','cb-acces','cb-revue','cb-preuves','cb-droits','cb-recap','badge-gere','accueil','pod','badge','revendiquer','revendication-envoyee','mes-badges','partage','notifications','parametres','revues','revue','creer-pod','creer-badge','inviter','campagne','membres','metapods','bienvenue','profil-init','positionnement'];
-function cur(){const h=location.hash.slice(1);return SC[h]?h:h?'introuvable':'invitation'}
+function hashParts(){const [h,q]=location.hash.slice(1).split('?');return {h,p:new URLSearchParams(q||'')}}
+function cur(){const {h}=hashParts();return SC[h]?h:h?'introuvable':'invitation'}
+/* Paramètres d'URL pour l'export (Figma) : #ecran?role=anim&badge=couverts&capture=1 */
+function applyParams(){const {p}=hashParts(),r=p.get('role');
+ if(r&&PERS[r]){S.role=r;S.user={...PERS[r]};S.pubView=r==='membre'?'owner':'visitor';if(r==='invite'){S.logged=false;S.joined=false}else if(r==='visiteur'){S.logged=false}else{S.logged=true;S.joined=true}}
+ const b=p.get('badge');if(b&&B.some(x=>x.id===b))S.badge=b;
+ if(p.get('claim')==='1'&&!S.claims.some(c=>c.b===S.badge&&c.status!=='delivre'))S.claims.push({id:'cdemo',b:S.badge,status:'revue',date:'5 déc. 2026'});
+ if(p.get('capture')==='1')document.body.classList.add('capture')}
 function header(id){
  const L=S.logged&&!['invitation','refus','connexion','verif-email','profil-init','positionnement','index'].includes(id);
  const N=[['accueil','Mon espace','home'],['pod','Le pod','users'],['mes-badges','Mes badges','award']];
@@ -1117,8 +1126,8 @@ document.addEventListener('input',e=>{const el=e.target;
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(F[f.dataset.form])F[f.dataset.form](f)});
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-act]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A[g.dataset.act](g);return}if(e.key==='Escape'){const o=document.querySelector('.gl[aria-expanded=true]');hideTip();if(o)o.focus();closeModal();A.closedrawer()}});
 $('#devbtn').addEventListener('click',()=>{const d=$('#drawer');d.classList.toggle('open');$('#devbtn').setAttribute('aria-expanded',d.classList.contains('open'))});
-window.addEventListener('hashchange',()=>render());
-render();
+window.addEventListener('hashchange',()=>{applyParams();render()});
+applyParams();render();
 }
 </script>
 </body>
