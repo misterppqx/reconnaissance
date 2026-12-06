@@ -12,13 +12,15 @@
    PICTURE: le badge rond or/bleu nuit, généré en SVG pour chaque reconnaissance.
    COLOUR and TYPE: crème, bleu nuit #1d4a86, or #e0a82e ; Figtree 800 pour les titres, Figtree pour le texte.
    LAYOUT: en-tête fixe, carte centrale de 1000 px, pied EUPL ; un tiroir « Écrans » pour le développeur. */
-:root{color-scheme:light;--bg:#f6f0e4;--card:#fff;--ink:#12213d;--muted:#56617a;--navy:#1d4a86;--navy-d:#143563;--navy-dd:#0f2a50;--gold:#e0a82e;--gold-d:#b9821a;--gold-soft:#f3e5c4;--line:#e7e0d2;--soft:#faf7f0;--green:#227a4d;--green-soft:#e3f2e8;--red:#b3261e;--red-soft:#fbe9e7;--amber-soft:#fff2d6}
+:root{color-scheme:light;--bg:#f6f0e4;--card:#fff;--ink:#12213d;--muted:#56617a;--navy:#1d4a86;--navy-d:#143563;--navy-dd:#0f2a50;--gold:#e0a82e;--gold-d:#845a00;--gold-soft:#f3e5c4;--line:#e7e0d2;--soft:#faf7f0;--green:#227a4d;--green-soft:#e3f2e8;--red:#b3261e;--red-soft:#fbe9e7;--amber-soft:#fff2d6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 a{color:var(--navy)}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:3px solid #12305a;outline-offset:2px;box-shadow:0 0 0 5px #fff}
+.hero :focus-visible,.raison :focus-visible,#devbtn:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px #12305a}
+h1:focus,h2:focus{outline:none}
 h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
 h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;color:var(--ink)}
 h2{font-size:clamp(22px,2.6vw,28px);font-weight:800}
@@ -28,11 +30,11 @@ p{margin:0}
 /* header */
 .top{display:flex;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap}
 .logo{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left}
-.logo b{display:block;font-size:17px}.logo small{display:block;font-size:12px;color:var(--muted)}
+.logo b{display:block;font-size:17px}.logo small{display:block;font-size:14px;color:var(--muted)}
 .nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 .nav button{border:0;background:none;padding:10px 12px;border-radius:12px;font-weight:600;color:var(--muted);cursor:pointer;min-height:44px;display:flex;gap:6px;align-items:center}
 .nav button:hover{background:#fff8}.nav button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px #0001}
-.cnt{background:var(--gold);color:#3b2700;border-radius:99px;font-size:12px;padding:0 7px;font-weight:800}
+.cnt{background:var(--gold);color:#3b2700;border-radius:99px;font-size:14px;padding:0 7px;font-weight:800}
 .tools{display:flex;gap:10px;align-items:center;margin-left:auto}
 .nav+.tools{margin-left:0}
 .lang{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);min-height:44px;cursor:pointer}
@@ -43,14 +45,14 @@ p{margin:0}
 /* cards */
 .card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,44px);box-shadow:0 20px 50px -30px #6b552a40}
 .card.sm{border-radius:20px;padding:22px}
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.muted{color:var(--muted)}.small{font-size:14px}.tiny{font-size:13px}
+.eyebrow{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}.small{font-size:14px}.tiny{font-size:14px}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .stack{display:grid;gap:16px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .pill{display:inline-flex;gap:10px;align-items:center;background:var(--gold-soft);border-radius:99px;padding:6px 18px 6px 14px;font-size:14px;color:#5b4310;flex-wrap:wrap}
-.chip{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;background:var(--soft);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:3px 10px;font-size:14px;font-weight:600;background:var(--soft);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .chip.g{background:var(--green-soft);border-color:#c4e3cf;color:var(--green)}
 .chip.y{background:var(--amber-soft);border-color:#f0d9a2;color:#7a5306}
 .chip.b{background:#e8eff9;border-color:#c9d8ee;color:var(--navy)}
@@ -70,15 +72,15 @@ p{margin:0}
 .raison h2{color:#fff;margin:16px 0 14px}
 .raison .bar{width:56px;height:4px;background:var(--gold);border-radius:4px;margin-bottom:18px}
 .raison p{color:#e6edf8;margin-bottom:14px;position:relative;z-index:1}
-.tag{display:inline-block;border:1px solid #ffffff60;background:#ffffff1a;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
+.tag{display:inline-block;border:1px solid #ffffff60;background:#ffffff1a;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
 .meta{display:flex;gap:22px;font-size:14px;color:#dbe5f4;flex-wrap:wrap;margin-top:22px}
 .meta span{display:flex;gap:6px;align-items:center}
 /* forms */
 label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 .f input:not([type=checkbox]):not([type=radio]),.f select,.f textarea,input.in{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
 .f textarea{min-height:110px;resize:vertical}
-.f input:focus,.f textarea:focus,.f select:focus,input.in:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 4px #1d4a861f}
-.hint{font-weight:400;font-size:13px;color:var(--muted)}
+.f input:focus-visible,.f textarea:focus-visible,.f select:focus-visible,input.in:focus-visible{border-color:var(--navy);outline:3px solid #12305a;outline-offset:2px}
+.hint{font-weight:400;font-size:14px;color:var(--muted)}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
 .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--navy);flex:none}
 .opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fff}
@@ -88,13 +90,13 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .seg label{cursor:pointer}
 .seg input{position:absolute;opacity:0}
-.seg span{display:grid;place-items:center;text-align:center;min-height:52px;padding:6px;border:1.5px solid var(--line);border-radius:12px;font-size:13px;font-weight:600;background:#fff;line-height:1.2}
+.seg span{display:grid;place-items:center;text-align:center;min-height:52px;padding:6px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;font-weight:600;background:#fff;line-height:1.2}
 .seg input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
-.seg input:focus-visible+span{outline:3px solid var(--gold)}
+.seg input:focus-visible+span{outline:3px solid #12305a;outline-offset:2px}
 /* steps */
 .steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .steps span{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--muted)}
-.steps i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:#fff;font-size:13px}
+.steps i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:#fff;font-size:14px}
 .steps .on{color:var(--ink)}.steps .on i{background:var(--navy);color:#fff;border-color:var(--navy)}
 .steps .done i{background:var(--green);border-color:var(--green);color:#fff}
 .steps b{width:24px;height:2px;background:var(--line);align-self:center}
@@ -125,16 +127,19 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 .tl.ok i{background:var(--green);border-color:var(--green);color:#fff}
 .tl.now i{border-color:var(--gold);background:var(--amber-soft)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gl{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline dotted 2px;text-underline-offset:4px;cursor:help}
+#tip{position:absolute;z-index:45;max-width:320px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;font-size:15px;box-shadow:0 14px 30px #0004}
+#tip a,#tip button{color:#fff}
 .note{background:var(--soft);border:1px dashed #d9ccb0;border-radius:14px;padding:12px 16px;font-size:14px;color:var(--muted)}
 .note.info{background:#eef3fa;border:1px solid #d3e0f1;color:#2b4467}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font-size:13px;color:var(--muted);font-weight:700}
+th{font-size:14px;color:var(--muted);font-weight:700}
 .scroll{overflow-x:auto}
-pre{background:#0f2a50;color:#dbe7f7;border-radius:14px;padding:16px;font-size:13px;overflow-x:auto;margin:0}
+pre{background:#0f2a50;color:#dbe7f7;border-radius:14px;padding:16px;font-size:14px;overflow-x:auto;margin:0}
 .code{display:flex;gap:6px;justify-content:center}
 .code input{width:48px;height:56px;text-align:center;font-size:22px;font-weight:800;border:1.5px solid var(--line);border-radius:12px}
-footer{text-align:center;font-size:14px;color:var(--muted);padding:36px 0 90px}
+footer{text-align:center;font-size:15px;color:var(--muted);padding:36px 0 90px}
 footer button{background:none;border:0;color:var(--ink);cursor:pointer;padding:6px;font-size:14px}
 /* transitions */
 #app>.screen{animation:enter .38s cubic-bezier(.2,.7,.2,1)}
@@ -153,7 +158,7 @@ footer button{background:none;border:0;color:var(--ink);cursor:pointer;padding:6
 @keyframes tin{from{opacity:0;transform:translateY(-10px)}}
 /* dev drawer */
 #devbtn{position:fixed;left:16px;bottom:16px;z-index:30;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 16px 10px 12px;font-weight:700;display:flex;gap:10px;align-items:center;cursor:pointer;min-height:48px;box-shadow:0 10px 30px #0003;font-size:14px}
-#devbtn span{background:#ffffff22;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+#devbtn span{background:#ffffff22;border-radius:99px;padding:2px 9px;font-size:14px;font-weight:600}
 #drawer{position:fixed;top:0;bottom:0;left:0;width:min(400px,92vw);background:#fff;z-index:50;box-shadow:20px 0 60px #0f2a5040;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 #drawer.open{transform:none}
 #drawer header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -161,39 +166,42 @@ footer button{background:none;border:0;color:var(--ink);cursor:pointer;padding:6
 .dl{display:grid;gap:2px}
 .dl button{text-align:left;border:0;background:none;padding:8px 10px;border-radius:10px;cursor:pointer;display:flex;gap:10px;font-size:14px;min-height:40px;align-items:center}
 .dl button:hover{background:var(--soft)}.dl button.on{background:#e8eff9;color:var(--navy);font-weight:700}
-.dl code,.idc{font-size:12px;color:var(--muted);background:var(--soft);border-radius:6px;padding:1px 6px;margin-left:auto}
+.dl code,.idc{font-size:14px;color:var(--muted);background:var(--soft);border-radius:6px;padding:1px 6px;margin-left:auto}
 .cine{background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:8px;font-size:14px}
 .cine div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.cine button{border:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px;cursor:pointer;font-size:13px;color:var(--navy);font-weight:700}
+.cine button{border:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px;cursor:pointer;font-size:14px;color:var(--navy);font-weight:700}
 .icard{border:1px solid var(--line);border-radius:18px;background:#fff;padding:18px;display:grid;gap:8px;align-content:start;cursor:pointer;text-align:left;transition:transform .15s,box-shadow .15s}
 .icard:hover{transform:translateY(-2px);box-shadow:0 12px 26px -16px #12305a66}
-.icard .n{font-weight:800;color:var(--gold-d);font-size:13px}
+.icard .n{font-weight:800;color:var(--gold-d);font-size:14px}
 .flowrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
 .flowrow .chip{cursor:pointer}
 .sw{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
-.sw button{border:0;background:#fff;padding:8px 12px;cursor:pointer;font-weight:600;font-size:14px;min-height:40px}
+.sw button{border:0;background:#fff;padding:8px 12px;cursor:pointer;font-weight:600;font-size:14px;min-height:44px}
 .sw button.on{background:var(--navy);color:#fff}
 .prog{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
 .prog i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .6s}
 .venn{position:relative;height:300px;max-width:520px;margin:0 auto}
 .venn .c{position:absolute;border-radius:50%;display:grid;place-items:start center;padding-top:22px;font-weight:700;font-size:14px;text-align:center}
-@media(max-width:600px){table.stk thead{display:none}table.stk tr{display:grid;padding:10px 4px;border-bottom:1px solid var(--line)}table.stk td{display:flow-root;border:0;padding:3px 8px 3px 8.5em;text-align:left!important}table.stk td::before{content:attr(data-l);float:left;width:8em;margin-left:-8em;font-size:13px;color:var(--muted);font-weight:700}table.stk td:first-child{padding-left:8px}table.stk td:first-child::before,table.stk td:last-child::before{display:none}table.stk td:last-child{padding-left:8px}}
-@media(max-width:760px){.grid2,.hero{grid-template-columns:minmax(0,1fr)!important}.grid2>*{justify-self:stretch}.grid2>.badgewrap,.grid2>div>.badgewrap{justify-self:center}.hero .badgewrap{justify-self:center}.nav{order:3;width:100%;margin-left:0}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}#devbtn b{display:none}.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav button{flex:none}.top{gap:10px}.pill{border-radius:18px}}
+@media(max-width:600px){table.stk thead{display:none}table.stk tr{display:grid;padding:10px 4px;border-bottom:1px solid var(--line)}table.stk td{display:flow-root;border:0;padding:3px 8px 3px 8.5em;text-align:left!important}table.stk td::before{content:attr(data-l);float:left;width:8em;margin-left:-8em;font-size:14px;color:var(--muted);font-weight:700}table.stk td:first-child{padding-left:8px}table.stk td:first-child::before,table.stk td:last-child::before{display:none}table.stk td:last-child{padding-left:8px}}
+@media(max-width:760px){button.chip,.link,.dl button,.cine button,.sw button,.tabs button,footer button,.gl,.steps button,button.tag{min-height:44px!important}a.small{display:flex!important;align-items:center;min-height:44px}.btn{min-height:48px!important}
+.grid2,.hero{grid-template-columns:minmax(0,1fr)!important}.grid2>*{justify-self:stretch}.grid2>.badgewrap,.grid2>div>.badgewrap{justify-self:center}.hero .badgewrap{justify-self:center}.nav{order:3;width:100%;margin-left:0}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}#devbtn b{display:none}.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav button{flex:none}.top{gap:10px}.pill{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top" id="top"></header>
-  <main id="app" aria-live="polite"></main>
+  <main id="app"></main>
   <footer>
-    <button>À propos</button> · <button>Code source</button> · <button>Licence EUPL</button> · <button>Politique de confidentialité</button> · <button>Conditions d'utilisation</button> · <button>Contact</button>
+    <button data-go="glossaire">Glossaire</button> · <button>À propos</button> · <button>Code source</button> · <button>Licence EUPL</button> · <button>Politique de confidentialité</button> · <button>Conditions d'utilisation</button> · <button>Contact</button>
     <div class="tiny" style="margin-top:10px">Prototype cliquable · données d'exemple</div>
   </footer>
 </div>
 <button id="devbtn" aria-controls="drawer" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><b>Écrans</b><span id="devcur"></span></button>
 <aside id="drawer" aria-label="Index des écrans"></aside>
 <div id="toasts" role="status"></div>
+<div id="tip" role="dialog" aria-label="Définition" hidden></div>
+<div id="sr" class="sr" aria-live="polite"></div>
 <div id="modal"></div>
 <script>
 {
@@ -224,7 +232,8 @@ const METAS=[['MetaPod territorial','Grand Ouest',12],['MetaPod thématique','So
 /* ---------- état ---------- */
 const KW0=()=>[['sols','Sols vivants','interet'],['agrofo','Agroforesterie','interet'],['semences','Semences paysannes','interet'],['elevage','Élevage','interet'],['maraichage','Maraîchage','interet'],['eau','Gestion de l\'eau','interet'],['biodiv','Biodiversité','interet'],['circuits','Circuits courts','interet'],['pedago','Pédagogie','qualite'],['anim','Animation de groupe','qualite'],['expe','Expérimentation','qualite'],['mentorat','Mentorat','qualite'],['ecoute','Écoute','qualite'],['doc','Documentation','qualite']].map(([id,l,t])=>({id,l,t}));
 const NB=()=>({n:'Haies et bocage',cat:'pratiques',desc:'Planter, entretenir et valoriser des haies champêtres.',crit:'Avoir participé à une plantation\nSuivre la reprise la première année',vis:'gen',ic:'tree',top:'HAIES',bot:'BOCAGE',img:'',pos:true,lv:[true,true,true,true],acc:'libre',pre:'couverts',rev:'pairs',revN:1,revB:'animateur',ev:'obligatoire',evMin:1,evHint:'Ajoutez une photo de la haie plantée et, si possible, le plan de plantation.',rights:[]});
-const init=()=>({logged:false,joined:false,role:'membre',user:{name:'Camille Martin',email:'camille.martin@exemple.fr',org:'Lycée agricole de Bel-Air',bio:''},positions:{},podTab:'badges',badge:'couverts',claims:[{id:'c0',b:'membre',status:'delivre',date:'5 déc. 2026'}],evid:['https://exemple.fr/journal-de-parcelle'],wiz:0,pod2:{name:'',mission:''},invTab:'perso',csv:false,sent:false,review:'r1',reviews:[{id:'r1',who:'Hugo T.',b:'couverts',when:'il y a 2 h',status:'todo'},{id:'r2',who:'Léa V.',b:'compost',when:'hier',status:'todo'},{id:'r3',who:'Jonas B.',b:'sols',when:'3 déc.',status:'done'}],nb:NB(),nbEdit:null,libF:'all',declined:false,done:{},kw:KW0(),myKw:[],kwMax:5,kwSel:'sols',map:{on:true,max:'commune',seuil:3,pub:false},mapF:'pod',mapSel:null,loc:{com:-1,prec:'commune',consent:false,pods:true,hide:[],date:''},pubView:'owner',notif:3});
+const canRev=()=>S.role==='eval'||S.role==='anim';
+const init=()=>({logged:false,joined:false,role:'membre',user:{name:'Camille Martin',email:'camille.martin@exemple.fr',org:'Lycée agricole de Bel-Air',bio:''},positions:{},podTab:'badges',badge:'couverts',claims:[{id:'c0',b:'membre',status:'delivre',date:'5 déc. 2026'}],evid:[{t:'lien',v:'https://exemple.fr/journal-de-parcelle'}],ends:[],simErr:false,revMsg:null,wiz:0,pod2:{name:'',mission:''},invTab:'perso',csv:false,sent:false,review:'r1',reviews:[{id:'r1',who:'Hugo T.',b:'couverts',when:'il y a 2 h',status:'todo'},{id:'r2',who:'Léa V.',b:'compost',when:'hier',status:'todo'},{id:'r3',who:'Jonas B.',b:'sols',when:'3 déc.',status:'done'}],nb:NB(),nbEdit:null,libF:'all',declined:false,done:{},kw:KW0(),myKw:[],kwMax:5,kwSel:'sols',map:{on:true,max:'commune',seuil:3,pub:false},mapF:'pod',mapSel:null,loc:{com:-1,prec:'commune',consent:false,pods:true,hide:[],date:''},pubView:'owner',notif:3});
 let S=init();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -262,7 +271,7 @@ function badge(b,size=200,opt={}){
  <circle cx="120" cy="120" r="40" fill="#ffffff1c"/><g transform="translate(91 91) scale(2.4)">${IC[b.ic]||IC.star}</g></svg>`;
 }
 const U={
- mail:'<path d="M3 6h18v12H3z M3 7l9 6 9-6"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3 3 0 0 1 0 6M18 14c2 .7 3 3 3 6"/>',award:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',check:'<path d="M5 12l5 5 9-10"/>',link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',file:'<path d="M6 3h8l4 4v14H6z M14 3v4h4"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',star:'<path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.8-5.1-2.9-5.1 2.9 1.1-5.8-4.3-4 5.8-.7z"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',a11y:'<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8l7 1.5L19 8M12 9.5V14l-3.5 7M12 14l3.5 7"/>'
+ mail:'<path d="M3 6h18v12H3z M3 7l9 6 9-6"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3 3 0 0 1 0 6M18 14c2 .7 3 3 3 6"/>',award:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',check:'<path d="M5 12l5 5 9-10"/>',link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',file:'<path d="M6 3h8l4 4v14H6z M14 3v4h4"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',star:'<path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.8-5.1-2.9-5.1 2.9 1.1-5.8-4.3-4 5.8-.7z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',a11y:'<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8l7 1.5L19 8M12 9.5V14l-3.5 7M12 14l3.5 7"/>'
 };
 const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${U[n]||''}</svg>`;
 
@@ -285,10 +294,10 @@ def('invitation','Recevoir un premier badge (parcours court)','1. Invitation','�
   <div class="grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)">
    <div style="display:grid;justify-items:center;gap:16px;text-align:center">
     <div class="badgewrap">${badge(bd('membre'),240)}</div>
-    <p><b>Badge Membre</b><br><span class="small muted">Vérifiable, à vous pour toujours, partageable sur LinkedIn ou dans un portefeuille de badges.</span></p>
+    <p><b>Badge Membre</b><br><span class="small muted">${g('verifiable','Vérifiable')}, à vous pour toujours, partageable sur LinkedIn ou dans un portefeuille de badges.</span></p>
    </div>
    <div class="stack" style="gap:18px">
-    <div class="eyebrow">Pod de reconnaissance</div>
+    <div class="eyebrow">${g('pod')} de reconnaissance</div>
     <h1>Rejoignez ${POD.name}</h1>
     <p style="font-size:18px">${POD.mission[1]}</p>
     <details class="small"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Raison d'être du pod</summary><p class="muted">${POD.mission[0]}</p></details>
@@ -336,7 +345,7 @@ def('positionnement','Après le badge (facultatif)','Se positionner','Proposé a
   ${back('bienvenue','Retour')}<div class="eyebrow">Facultatif</div>
   <h1 style="margin:8px 0 10px">Où vous situez-vous&nbsp;?</h1>
   <p class="muted" style="margin-bottom:8px">Choisissez pour chaque pratique ce qui vous ressemble aujourd'hui. Vous pourrez évoluer à tout moment.</p>
-  <p class="note info" style="margin:14px 0 22px">Se positionner n'est pas une certification : ces badges sont auto-déclarés et ne demandent aucune revue.</p>
+  <p class="note info" style="margin:14px 0 22px">${g('positionnement','Se positionner')} n'est pas une certification : ces badges sont auto-déclarés et ne demandent aucune revue.</p>
   <form class="stack" data-form="pos">
    ${PRACT.map((p,i)=>`<fieldset style="border:1px solid var(--line);border-radius:16px;padding:16px;margin:0"><legend style="font-weight:700;padding:0 6px">${p}</legend>
     <div class="seg">${POS.map((l,j)=>`<label><input type="radio" name="p${i}" value="${j}" ${S.positions[i]===j?'checked':''}><span>${l}</span></label>`).join('')}</div></fieldset>`).join('')}
@@ -402,7 +411,7 @@ def('accueil','Espace membre','Mon espace','Tableau de bord personnel : mes pods
    <button class="btn" data-go="metapods">Explorer les MetaPods</button></section>
   <section class="card sm stack"><h3>À faire</h3>
    ${pend.map(c=>`<button class="li click" style="border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left" data-go="revendication-envoyee">${ic('shield')}<span class="grow"><b>${esc(bd(c.b).n)}</b><br><span class="small muted">Revendication en revue</span></span><span class="chip y">En revue</span></button>`).join('')}
-   ${S.role==='anim'?`<button class="li click" style="border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left" data-go="revues">${ic('check')}<span class="grow"><b>${S.reviews.filter(r=>r.status==='todo').length} revendications à examiner</b><br><span class="small muted">Grâce à votre badge Animateur·rice</span></span>${ic('arrow')}</button>`:''}
+   ${canRev()?`<button class="li click" style="border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left" data-go="revues">${ic('check')}<span class="grow"><b>${S.reviews.filter(r=>r.status==='todo').length} revendications à examiner</b><br><span class="small muted">Grâce à votre badge ${S.role==='anim'?'Animateur·rice':'Évaluateur·rice'}</span></span>${ic('arrow')}</button>`:''}
    <button class="li click" style="border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left" data-go="badge" data-badge="couverts">${ic('mail')}<span class="grow"><b>Amina K. vous invite à revendiquer</b><br><span class="small muted">Couverts végétaux</span></span>${ic('arrow')}</button>
   </section>
   <section class="card sm stack"><h3>Activité du pod</h3>${feed(4)}</section>
@@ -418,7 +427,7 @@ def('pod','Espace membre','Page du pod','Onglets Badges (4 catégories de dépar
  if(t==='mission')body=`<div class="grid2" style="align-items:start;margin-top:16px"><div class="raison"><span class="tag">Raison d'être</span><h2>${POD.name}</h2><div class="bar"></div>${POD.mission.map(p=>`<p>${p}</p>`).join('')}</div><div class="stack"><h3>Règles de participation</h3><div class="list">${POD.rules.map(r=>`<div class="li">${ic('check')}<span class="grow">${r}</span></div>`).join('')}</div>${anim?`<button class="btn" data-act="toast" data-msg="Édition de la mission (même formulaire que l'étape 2 de création)">Modifier la mission</button>`:''}</div></div>`;
  if(t==='carte')body=mapView('pod')+`<p style="margin-top:12px"><button class="link" data-act="mapf" data-f="pod" data-goto="1">Ouvrir la carte en grand, avec filtres par badge</button></p>`;
  if(t==='activite')body=`<div class="card sm" style="margin-top:16px">${feed(5)}</div>`;
- return `<section class="hero"><div><div class="eyebrow">Pod de reconnaissance</div><h1 style="margin:10px 0 12px">${POD.name}</h1><p style="max-width:560px">${POD.mission[0]}</p>
+ return `<section class="hero"><div><div class="eyebrow">${g('pod')} de reconnaissance</div><h1 style="margin:10px 0 12px">${POD.name}</h1><p style="max-width:560px">${POD.mission[0]}</p>
   <div class="row" style="margin-top:18px">${METAS.map(m=>`<button class="tag" style="cursor:pointer;color:#fff" data-go="metapods">${m[1]}</button>`).join('')}</div>
   <div class="row" style="margin-top:20px">${anim?`<button class="btn gold" data-go="inviter">${ic('mail')} Inviter</button><button class="btn" data-act="newnb">Créer un badge</button><button class="btn" data-go="badges-bibliotheque">Gérer les badges</button>`:`<button class="btn gold" data-act="toast" data-msg="Inviter nécessite le badge Ambassadeur·rice ou Animateur·rice">${ic('mail')} Inviter</button><button class="btn" data-go="badges-bibliotheque">Tous les badges</button>`}</div></div>
   <div class="badgewrap">${badge(bd('membre'),170)}</div></section>
@@ -439,23 +448,30 @@ def('badge','Revendication','Fiche badge','Description, critères, conditions d\
   <div class="stack"><div class="eyebrow">${cat} · ${POD.name}</div><h1>${esc(b.n)}</h1><p style="font-size:18px">${esc(b.d)}</p>
    <div class="row">${chipAcc(b)}${chipRev(b)}</div>
    <h3 style="margin-top:8px">Critères</h3><div class="list">${b.crit.map(x=>`<div class="li">${ic('check')}<span class="grow">${esc(x)}</span></div>`).join('')}</div>
-   ${b.rights?`<h3 style="margin-top:8px">Droits conférés</h3><div class="row">${b.rights.map(r=>`<span class="chip b">${ic('key',14)}${esc(r)}</span>`).join('')}</div><p class="small muted">La reconnaissance d'une responsabilité produit une capacité nouvelle dans le collectif.</p>`:''}
+   ${b.rights?`<h3 style="margin-top:8px">Droits conférés par ce ${g('role','badge de rôle')}</h3><div class="row">${b.rights.map(r=>`<span class="chip b">${ic('key',14)}${esc(r)}</span>`).join('')}</div><p class="small muted">La reconnaissance d'une responsabilité produit une capacité nouvelle dans le collectif.</p>`:''}
    <h3 style="margin-top:8px">Détenteurs</h3><div class="row"><button class="btn" style="min-height:40px" data-act="mapf" data-f="${b.id}" data-goto="1">${ic('globe',16)} Voir sur la carte</button></div><div class="row"><span style="display:flex">${PEOPLE.slice(0,5).map((p,i)=>`<span style="margin-left:${i?-10:0}px">${av(p[0],p[1],36)}</span>`).join('')}</span><span class="small muted">${b.holders} membres</span></div>
   </div></div></section>`});
 
-def('revendiquer','Revendication','Revendiquer un badge','Récit, preuves reliées par URL (pas de stockage imposé), choix des pairs habilités pour la revue.',[['Envoyer','revendication-envoyee'],['Annuler','badge']],()=>{
+def('revendiquer','Revendication','Revendiquer un badge','Un seul écran : récit, preuves (lien, texte, fichier ou audio), choix des pairs habilités, envoi. États d\'erreur : lien invalide, fichier trop lourd, enregistrement non terminé, erreur réseau (brouillon conservé, Réessayer).',[['Envoyer','revendication-envoyee'],['Erreur de preuve','même écran, message sous la preuve'],['Erreur réseau (simulable dans le tiroir)','même écran, Réessayer'],['Annuler','badge']],()=>{
  const b=bd(S.badge);
  return `${back('badge','Retour à la fiche')}<section class="card" style="max-width:820px;margin:0 auto">
-  <div class="row" style="flex-wrap:nowrap;margin-bottom:22px">${badge(b,84)}<div><div class="eyebrow">Revendication</div><h1 style="font-size:clamp(26px,3.6vw,36px)">${esc(b.n)}</h1></div></div>
+  <div class="row" style="flex-wrap:nowrap;margin-bottom:22px">${badge(b,84)}<div><div class="eyebrow">${g('revendiquer','Revendication')}</div><h1 style="font-size:clamp(26px,3.6vw,36px)">${esc(b.n)}</h1></div></div>
   <form class="stack" data-form="claim">
    <label class="f">Racontez ce que vous avez fait <textarea required placeholder="Contexte, ce que j'ai fait, ce que j'ai appris…">Sur la parcelle des Hauts, j'ai semé un mélange phacélie-féverole-avoine après la moisson, puis suivi le couvert jusqu'à sa destruction en février.</textarea><span class="hint">Reliez votre récit aux critères : ${b.crit.map(esc).join(' · ')}</span></label>
-   <div class="stack" style="gap:8px"><b>Preuves <span class="hint">(liens vers vos documents, photos, vidéos : ils restent où ils sont)</span></b>
-    ${S.evid.map((u,i)=>`<div class="row" style="flex-wrap:nowrap"><span style="color:var(--muted)">${ic('link')}</span><input class="in" value="${esc(u)}" data-evid="${i}" aria-label="Lien de preuve ${i+1}"><button class="btn" type="button" style="min-width:48px;padding:0" data-act="delevid" data-i="${i}" aria-label="Retirer ce lien">${ic('x')}</button></div>`).join('')}
-    <button class="btn" type="button" data-act="addevid" style="justify-self:start">+ Ajouter un lien</button></div>
+   <div class="stack" style="gap:10px"><b>${g('preuve','Preuves')} <span class="hint">(un lien, un texte, un fichier ou un enregistrement audio)</span></b>
+    ${S.evid.map((e,i)=>`<div style="border:1.5px solid ${e.err?'var(--red)':'var(--line)'};border-radius:14px;padding:12px;display:grid;gap:10px;background:#fff">
+     <div class="row" style="justify-content:space-between"><div class="sw" role="group" aria-label="Type de la preuve ${i+1}">${EVT.map(([k,l])=>`<button type="button" class="${e.t===k?'on':''}" aria-pressed="${e.t===k}" data-act="evtype" data-i="${i}" data-t="${k}">${l}</button>`).join('')}</div><button class="btn" type="button" style="min-width:48px;padding:0" data-act="delevid" data-i="${i}" aria-label="Retirer la preuve ${i+1}">${ic('x')}</button></div>
+     ${e.t==='lien'?`<input class="in" inputmode="url" autocomplete="url" value="${esc(e.v)}" data-evid="${i}" placeholder="https://…" aria-label="Lien de la preuve ${i+1}" ${e.err?`aria-invalid="true" aria-describedby="everr${i}"`:''}>`
+      :e.t==='texte'?`<textarea class="in" style="min-height:90px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px" data-evid="${i}" aria-label="Texte de la preuve ${i+1}" placeholder="Décrivez ce que vous avez fait, ce qu'un témoin a observé…" ${e.err?`aria-invalid="true" aria-describedby="everr${i}"`:''}>${esc(e.v)}</textarea>`
+      :e.t==='fichier'?`<label class="btn" style="justify-self:start">${ic('up')} ${e.v?esc(e.v):'Choisir un fichier'}<input type="file" accept=".pdf,.jpg,.jpeg,.png,.mp4,.mp3,.docx" data-act="evfile" data-i="${i}" style="position:absolute;opacity:0;width:1px"></label><span class="hint">PDF, image, vidéo, audio ou document · 10 Mo maximum</span>`
+      :`<div class="row"><button type="button" class="btn ${e.rec?'danger':''}" data-act="evrec" data-i="${i}">${e.rec?'■ Arrêter':'● Enregistrer'}</button><span class="small muted">${e.rec?'Enregistrement en cours…':e.v?'Enregistré : '+esc(e.v):'5 minutes maximum'}</span></div><span class="hint">Enregistrement simulé dans le prototype.</span>`}
+     ${e.err?`<p id="everr${i}" class="small" style="color:var(--red);font-weight:700" role="alert">${esc(e.err)}</p>`:''}</div>`).join('')}
+    <button class="btn" type="button" data-act="addevid" style="justify-self:start">+ Ajouter une preuve</button></div>
    ${b.rev?`<fieldset style="border:0;padding:0;margin:0" class="stack"><legend style="font-weight:700;margin-bottom:6px">Qui examinera&nbsp;? <span class="hint">${esc(revTxt(b))} requis</span></legend>
     <p class="small muted">Personnes habilitées par leurs badges. Vous pouvez en suggérer, le pod complète si besoin.</p>
     ${PEOPLE.slice(0,3).map((p,i)=>`<label class="opt"><input type="checkbox" ${i?'':'checked'}>${av(p[0],p[1],32)}<span><b>${p[0]}</b><span class="small muted">${p[2]} · ${4+i} revues ce mois-ci</span></span></label>`).join('')}</fieldset>`:`<p class="note info">Ce badge ne demande pas de revue : il sera délivré dès l'envoi.</p>`}
    <label class="check"><input type="checkbox" checked> Rendre ma revendication visible des membres du pod</label>
+   ${S.netErr?`<div id="neterr" tabindex="-1" role="alert" class="note" style="border:1.5px solid var(--red);background:var(--red-soft);color:#7a1a14"><b>L'envoi a échoué : la connexion semble interrompue.</b> Votre récit et vos preuves sont conservés sur cet appareil. <button class="link" type="button" data-act="retry" style="color:#7a1a14">Réessayer</button></div>`:''}
    <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-go="badge">Annuler</button><button class="btn p" type="submit">Envoyer la revendication</button></div>
   </form></section>`});
 
@@ -464,11 +480,11 @@ def('revendication-envoyee','Revendication','Suivi de la revendication','Statut 
  return `<section class="card" style="max-width:720px;margin:0 auto">
   <div class="row" style="flex-wrap:nowrap;margin-bottom:20px"><div class="${done?'pop':''}">${badge(b,96,{grey:!done})}</div><div><div class="eyebrow">${done?'Badge délivré':'Revendication envoyée'}</div><h1 style="font-size:clamp(26px,3.6vw,36px)">${esc(b.n)}</h1></div></div>
   <div class="timeline">
-   <div class="tl ok"><i>✓</i><div><b>Envoyée</b><p class="small muted">${c.date||'Aujourd\'hui'} · ${S.evid.length} preuve${S.evid.length>1?'s':''} reliée${S.evid.length>1?'s':''}</p></div></div>
+   <div class="tl ok"><i>✓</i><div><b>Envoyée</b><p class="small muted">${c.date||'Aujourd\'hui'} · ${S.evid.length} preuve${S.evid.length>1?'s':''} jointe${S.evid.length>1?'s':''}</p></div></div>
    <div class="tl ${done?'ok':'now'}"><i>${done?'✓':'…'}</i><div><b>En revue · ${done?b.rev:0}/${b.rev||0}</b><p class="small muted">${done?'Validée par Philippe P.':'Philippe P. a été notifié·e. Vous serez prévenu·e de chaque décision.'}</p></div></div>
    <div class="tl ${done?'ok':''}"><i>${done?'✓':'3'}</i><div><b>Délivrée</b><p class="small muted">Badge vérifiable, exportable vers votre portefeuille</p></div></div>
   </div>
-  <div class="row" style="margin-top:12px">${done?`<button class="btn p" data-go="partage">Partager mon badge</button>`:`<button class="btn gold" data-act="approve">Simuler la validation (démo)</button><button class="btn" data-act="toast" data-msg="Message envoyé à vos évaluateurs">Écrire aux évaluateurs</button>`}<button class="btn" data-go="accueil">Mon espace</button></div>
+  <div class="row" style="margin-top:12px">${done?`<button class="btn p" data-act="toast" data-msg="LinkedIn s'ouvre avec le badge prêt à ajouter à votre profil">${ic('link')} Partager sur LinkedIn</button><button class="link" data-go="partage">Autres options de partage</button>`:`<button class="btn gold" data-act="approve">Simuler la validation (démo)</button><button class="btn" data-act="toast" data-msg="Message envoyé à vos évaluateurs">Écrire aux évaluateurs</button>`}<button class="btn" data-go="accueil">Mon espace</button></div>
  </section>`});
 
 def('mes-badges','Portefeuille et partage','Mon profil et mes badges','Profil public ou restreint, badges obtenus, en revue et positionnements. Chaque badge ouvre son écran de partage.',[['Badge obtenu','partage'],['Badge en revue','revendication-envoyee'],['Paramètres','parametres']],()=>`
@@ -482,7 +498,7 @@ def('partage','Portefeuille et partage','Partager et exporter un badge','Export 
  const c=S.claims.find(x=>x.b===S.badge&&x.status==='delivre')||S.claims[0],b=bd(c.b);
  return `${back('mes-badges','Mes badges')}<section class="card"><div class="grid2" style="align-items:start;grid-template-columns:auto minmax(0,1fr)">
   <div class="badgewrap" style="width:min(240px,100%)">${badge(b,230)}</div>
-  <div class="stack"><div class="eyebrow">Badge vérifiable · ${POD.std}</div><h1>${esc(b.n)}</h1>
+  <div class="stack"><div class="eyebrow">${g('verifiable')} · ${POD.std}</div><h1>${esc(b.n)}</h1>
    <p class="muted">Délivré à <b style="color:var(--ink)">${esc(S.user.name)}</b> par le pod ${POD.name} · ${c.date||'aujourd\'hui'}</p>
    <div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">
     <button class="btn" data-act="toast" data-msg="Fichier Open Badges 3.0 prêt (téléchargement dans la version réelle)">${ic('file')} Télécharger (.json)</button>
@@ -498,33 +514,34 @@ def('partage','Portefeuille et partage','Partager et exporter un badge','Export 
   "issuer": { "name": "${POD.name} · ORCA" },
   "credentialSubject": {
     "achievement": { "name": "${b.n}", "criteria": { "narrative": "…" } },
-    "evidence": [ { "id": "${esc(S.evid[0]||'')}" } ]
+    "evidence": [ { "narrative": "${esc((S.evid[0]||{}).t||'')}" } ]
   }
 }</pre></details>
   </div></div></section>`});
 
-def('badge-public','Portefeuille et partage','Page publique du badge','Page accessible sans compte par URL : vérification, critères, preuves, validations et endossements (deux actes distincts). Deux vues : titulaire (peut demander un endossement, jamais s\'endosser) et visiteur (peut endosser).',[['Endosser ce badge','endosser'],['Découvrir le pod','invitation']],()=>{
- const b=bd(S.badge&&held(S.badge)?S.badge:'membre');
- return `<div class="row" style="margin-bottom:12px"><span class="small muted">Voir la page comme :</span><div class="sw"><button class="${S.pubView==='owner'?'on':''}" data-act="pubview" data-v="owner">${esc(S.user.name)} (titulaire)</button><button class="${S.pubView!=='owner'?'on':''}" data-act="pubview" data-v="visitor">Un·e visiteur·se</button></div></div><section class="card"><div class="row" style="justify-content:space-between;margin-bottom:18px"><span class="chip g">${ic('shield',14)} Badge vérifié · signature valide</span><span class="tiny muted">orcapods.org/b/7f3a-${b.id}</span></div>
+def('badge-public','Portefeuille et partage','Page publique du badge (visiteur : 1/2)','Page accessible sans compte par URL : vérification, critères, preuves, validations et endossements (deux actes distincts). Deux vues : titulaire (peut demander un endossement, jamais s\'endosser) et visiteur (peut endosser).',[['Endosser ce badge','endosser'],['Découvrir le pod','invitation']],()=>{
+ const b=bd(S.badge&&held(S.badge)?S.badge:'membre'),em=S.endMsg;S.endMsg=0;
+ return `${em?`<div class="note" role="status" style="border:1.5px solid #c4e3cf;background:var(--green-soft);color:var(--green);margin-bottom:12px"><b>Merci, votre endossement est publié.</b> Un e-mail de confirmation vous a été envoyé ; ${esc(S.user.name)} est prévenu·e.</div>`:''}<div class="row" style="margin-bottom:12px"><span class="small muted">Voir la page comme :</span><div class="sw"><button class="${S.pubView==='owner'?'on':''}" data-act="pubview" data-v="owner">${esc(S.user.name)} (titulaire)</button><button class="${S.pubView!=='owner'?'on':''}" data-act="pubview" data-v="visitor">Un·e visiteur·se</button></div></div><section class="card"><div class="row" style="justify-content:space-between;margin-bottom:18px"><span class="chip g">${ic('shield',14)} Badge vérifié · signature valide</span><span class="tiny muted">orcapods.org/b/7f3a-${b.id}</span></div>
  <div class="grid2" style="align-items:start;grid-template-columns:auto minmax(0,1fr)"><div class="badgewrap" style="width:min(220px,100%)">${badge(b,210)}</div>
  <div class="stack"><h1>${esc(b.n)}</h1><div class="row">${av(S.user.name,'#1d4a86',40)}<p><b>${esc(S.user.name)}</b><br><span class="small muted">délivré par ${POD.name} · ORCA</span></p></div>
   <p>${esc(b.d)}</p>
   <div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
-   <div class="card sm"><h3 style="margin-bottom:8px">Validations</h3><p class="small">${b.rev?`${ic('check',14)} Philippe P. · Animateur·rice`:'Délivré sans revue formelle'}</p></div>
-   <div class="card sm"><h3 style="margin-bottom:8px">Endossements</h3><p class="small">${ic('heart',14)} Amina K. : « Un travail précieux pour tout le réseau. »</p></div>
-   <div class="card sm"><h3 style="margin-bottom:8px">Preuves</h3>${S.evid.map(u=>`<a class="small" href="${esc(u)}" style="display:block;overflow-wrap:anywhere">${esc(u)}</a>`).join('')}</div></div>
+   <div class="card sm"><h3 style="margin-bottom:8px">${g('revue','Validations')}</h3><p class="small">${b.rev?`${ic('check',14)} Philippe P. · Animateur·rice`:'Délivré sans revue formelle'}</p></div>
+   <div class="card sm"><h3 style="margin-bottom:8px">${g('endosser','Endossements')}</h3><p class="small">${ic('heart',14)} Amina K. : « Un travail précieux pour tout le réseau. »</p>${S.ends.map(e=>`<p class="small">${ic('heart',14)} ${esc(e.n)} : « ${esc(e.t)} »</p>`).join('')}</div>
+   <div class="card sm stack" style="gap:6px"><h3>Preuves</h3>${S.evid.map(evShow).join('')||'<p class="small muted">Aucune preuve jointe.</p>'}</div></div>
   <p class="note">Valider, c'est confirmer les critères. Endosser, c'est apporter un regard extérieur. Ce sont deux actes distincts.</p>
   ${S.pubView==='owner'?`<p class="note info">${ic('lock',14)} Vous êtes titulaire de ce badge : vous ne pouvez pas l'endosser vous-même. Demandez à une personne qui a vu votre travail de le faire.</p><div class="row"><button class="btn p" data-act="modal" data-m="endorsereq">${ic('heart')} Demander un endossement</button><button class="btn" data-act="copy" data-txt="https://orcapods.org/b/7f3a-${b.id}">${ic('copy')} Copier le lien</button></div>`:`<div class="row"><button class="btn p" data-go="endosser">${ic('heart')} Endosser ce badge</button><button class="btn" data-go="invitation">Découvrir le pod</button></div>`}</div></div></section>`});
 
-def('endosser','Portefeuille et partage','Endosser un badge','Une personne, membre ou non, ajoute son témoignage après la délivrance. Pas de validation. Interdit au titulaire du badge (message de blocage).',[['Publier l\'endossement','badge-public'],['Annuler','badge-public']],()=>S.pubView==='owner'?`${back('badge-public')}<section class="card" style="max-width:620px;margin:0 auto;text-align:center"><div style="width:72px;height:72px;border-radius:50%;background:var(--gold-soft);display:grid;place-items:center;margin:0 auto 16px;color:var(--gold-d)">${ic('lock',32)}</div><h1 style="margin-bottom:10px">Vous ne pouvez pas endosser votre propre badge</h1><p class="muted" style="margin-bottom:22px">Un endossement est un regard extérieur. Invitez une personne qui a vu votre travail à témoigner.</p><div class="row" style="justify-content:center"><button class="btn p" data-act="modal" data-m="endorsereq">Demander un endossement</button><button class="btn" data-go="badge-public">Retour au badge</button></div></section>`:`
+def('endosser','Portefeuille et partage','Endosser un badge (visiteur : 2/2)','Sans compte, en 2 écrans : page publique puis ce formulaire (nom, e-mail de confirmation, lien, témoignage) ; retour sur la page publique avec l\'endossement affiché. Une personne, membre ou non, ajoute son témoignage après la délivrance. Pas de validation. Interdit au titulaire du badge (message de blocage).',[['Publier l\'endossement','badge-public'],['Annuler','badge-public']],()=>S.pubView==='owner'?`${back('badge-public')}<section class="card" style="max-width:620px;margin:0 auto;text-align:center"><div style="width:72px;height:72px;border-radius:50%;background:var(--gold-soft);display:grid;place-items:center;margin:0 auto 16px;color:var(--gold-d)">${ic('lock',32)}</div><h1 style="margin-bottom:10px">Vous ne pouvez pas endosser votre propre badge</h1><p class="muted" style="margin-bottom:22px">Un endossement est un regard extérieur. Invitez une personne qui a vu votre travail à témoigner.</p><div class="row" style="justify-content:center"><button class="btn p" data-act="modal" data-m="endorsereq">Demander un endossement</button><button class="btn" data-go="badge-public">Retour au badge</button></div></section>`:`
  ${back('badge-public')}<section class="card" style="max-width:680px;margin:0 auto">
-  <div class="eyebrow">Endossement</div><h1 style="margin:10px 0 10px">Témoigner pour ${esc(S.user.name)}</h1>
-  <p class="muted" style="margin-bottom:22px">Votre endossement s'ajoute au badge sans le modifier. Il est signé avec votre nom et votre structure.</p>
+  <div class="eyebrow">${g('endosser','Endossement')}</div><h1 style="margin:10px 0 10px">Témoigner pour ${esc(S.user.name)}</h1>
+  <p class="muted" style="margin-bottom:22px">Pas besoin de compte. Votre endossement s'ajoute au badge sans le modifier ; il est signé avec votre nom et votre structure.</p>
   <form class="stack" data-form="endorse">
-   <label class="f">Votre nom <input required value="Marc Lefèvre"></label>
+   <label class="f">Votre nom <input name="n" required value="Marc Lefèvre" autocomplete="name"></label>
+   <label class="f">Votre e-mail <input type="email" name="e" required value="marc.lefevre@exemple.fr" autocomplete="email"><span class="hint">Pour confirmer que c'est bien vous (un clic dans l'e-mail). Il n'est pas affiché.</span></label>
    <label class="f">Structure <input value="Chambre d'agriculture"></label>
    <label class="f">Votre lien avec cette personne <select><option>J'ai observé ce travail sur le terrain</option><option>Nous avons travaillé ensemble</option><option>J'ai bénéficié de ce travail</option></select></label>
-   <label class="f">Votre témoignage <textarea required>J'ai visité la parcelle en mars : le couvert a nettement amélioré la structure du sol.</textarea></label>
+   <label class="f">Votre témoignage <textarea name="t" required>J'ai visité la parcelle en mars : le couvert a nettement amélioré la structure du sol.</textarea></label>
    <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-go="badge-public">Annuler</button><button class="btn p" type="submit">Publier l'endossement</button></div>
   </form></section>`);
 
@@ -650,6 +667,24 @@ def('evenement-recu','Recevoir un premier badge (parcours court)','Badge d\'év�
  <button class="btn p lg" data-act="modal" data-m="wallet">Ajouter à mon portefeuille</button>
  <p class="small" style="margin-top:18px">Envie d'aller plus loin&nbsp;? <button class="link" data-go="invitation">Découvrir le pod ${POD.name}</button></p></section>`});
 
+/* ---------- glossaire ---------- */
+const GL={
+ pod:['Pod','L\'espace d\'une communauté (réseau, établissement, projet, territoire) : sa raison d\'être, ses membres, ses badges et ses règles.'],
+ metapod:['MetaPod','Un ensemble qui relie plusieurs pods (territoire, thème, réseau de pratique). Un pod peut appartenir à plusieurs MetaPods.'],
+ revendiquer:['Revendiquer','Demander un badge en racontant ce que l\'on a fait, avec des preuves si besoin. Selon le badge, la demande est examinée par des pairs ou acceptée directement.'],
+ endosser:['Endosser','Apporter son témoignage sur le badge de quelqu\'un, après sa délivrance. Ce n\'est pas une validation : c\'est un regard extérieur. On ne peut pas endosser son propre badge.'],
+ positionnement:['Positionnement','Dire où l\'on en est sur une pratique : intéressé·e, j\'explore, je pratique, je soutiens. Auto-déclaré, sans revue ni preuve.'],
+ revue:['Revue','L\'examen d\'une revendication par une ou plusieurs personnes habilitées par leurs badges, avant la délivrance.'],
+ preuve:['Preuve','Ce qui montre le travail réalisé : un lien, un texte, un fichier ou un enregistrement audio.'],
+ verifiable:['Badge vérifiable','Un badge au format Open Badges 3.0, signé numériquement : n\'importe qui peut vérifier qu\'il est authentique, sans passer par ORCA.'],
+ role:['Badge de rôle','Un badge qui reconnaît une responsabilité et donne des droits dans le pod : inviter, examiner, créer des badges.']
+};
+const g=(k,txt)=>`<button type="button" class="gl" data-act="gloss" data-k="${k}" aria-expanded="false" aria-controls="tip">${txt||GL[k][0]}</button>`;
+def('glossaire','Aide','Glossaire','Définitions des termes conservés (Pod, MetaPod, revendiquer, endosser, positionnement…). Chaque terme souligné en pointillé dans la plateforme ouvre une info-bulle qui renvoie ici.',[['Un terme','info-bulle'],['Retour','écran précédent']],()=>`
+ <section class="card" style="max-width:820px;margin:0 auto"><div class="eyebrow">Aide</div><h1 style="margin:10px 0 10px">Glossaire</h1>
+ <p class="muted" style="margin-bottom:22px">Les mots d'ORCA, en une phrase. Dans la plateforme, un mot souligné en pointillé ouvre sa définition.</p>
+ <dl class="list" style="margin:0">${Object.entries(GL).map(([k,[t,d]])=>`<div class="li" id="gl-${k}" style="display:block"><dt style="font-weight:800;font-size:18px">${t}</dt><dd style="margin:4px 0 0">${d}</dd></div>`).join('')}</dl></section>`);
+
 def('notifications','Espace membre','Notifications','Invitations, décisions de revue, endossements, nouvelles demandes d\'examen.',[['Chaque ligne','écran concerné'],['Préférences','parametres']],()=>{S.notif=0;
  const N=[['revendication-envoyee','shield','Votre revendication « Couverts végétaux » est en revue','il y a 5 min',1],['badge-public','heart','Amina K. a endossé votre badge Membre','il y a 2 h',1],['revues','check','2 revendications attendent votre examen','hier',1],['badge','mail','Amina K. vous invite à revendiquer « Couverts végétaux »','hier',0],['metapods','globe','Le pod a rejoint le MetaPod Sols vivants','2 déc.',0]];
  return `<div class="row" style="justify-content:space-between;margin:8px 0 18px"><h1>Notifications</h1><button class="btn" data-go="parametres">Préférences</button></div><div class="list">${N.map(n=>`<button class="li click" style="border:0;border-top:1px solid var(--line);background:${n[4]?'#f6f9fd':'#fff'};text-align:left;width:100%" data-go="${n[0]}" data-badge="couverts">${ic(n[1])}<span class="grow">${n[4]?'<b>':''}${n[2]}${n[4]?'</b>':''}<br><span class="tiny muted">${n[3]}</span></span>${ic('arrow',16)}</button>`).join('')}</div>`});
@@ -666,23 +701,28 @@ def('parametres','Espace membre','Paramètres et données','Profil, langue, noti
 def('revues','Revue (rôle requis)','File des revues','Revendications que l\'utilisateur est habilité·e à examiner grâce à ses badges. À examiner / Traitées.',[['Une revendication','revue']],()=>`
  <div class="row" style="justify-content:space-between;margin:8px 0 6px"><h1>Revues</h1><span class="chip b">${ic('key',14)} Habilité·e par « Animateur·rice de communauté »</span></div>
  <p class="muted" style="margin-bottom:22px">Reconnaître ne signifie pas toujours évaluer : seuls les badges qui le demandent arrivent ici.</p>
- ${S.role!=='anim'?`<p class="note" style="margin-bottom:16px">Vous voyez cet écran en rôle simulé « membre » : dans le produit, il n'apparaît qu'avec un badge donnant le droit d'examiner. Changez le rôle simulé dans le tiroir Écrans.</p>`:''}
+ ${!canRev()?`<p class="note" style="margin-bottom:16px">Vous voyez cet écran en rôle simulé « membre » : dans le produit, il n'apparaît qu'avec un badge donnant le droit d'examiner. Changez le rôle simulé dans le tiroir Écrans.</p>`:''}
  ${['todo','done'].map(st=>`<h3 style="margin:18px 0 10px">${st==='todo'?'À examiner':'Traitées'}</h3><div class="list">${S.reviews.filter(r=>r.status===st).map(r=>{const p=PEOPLE.find(x=>x[0]===r.who);return `<button class="li click" style="border:0;border-top:1px solid var(--line);background:#fff;text-align:left;width:100%" data-act="openrev" data-id="${r.id}">${av(r.who,p[1],40)}<span class="grow"><b>${r.who}</b> revendique <b>${esc(bd(r.b).n)}</b><br><span class="tiny muted">${r.when} · ${esc(revTxt(bd(r.b)))}</span></span>${st==='todo'?'<span class="chip y">À examiner</span>':`<span class="chip ${r.dec==='no'?'r':'g'}">${r.dec==='more'?'Complément demandé':r.dec==='no'?'Non validée':'Validée'}</span>`}</button>`}).join('')||(st==='todo'?empty('check','Aucune demande à examiner','Quand un·e membre revendique un badge que vous pouvez examiner, sa demande apparaît ici. Vous recevrez aussi un e-mail.','<button class="btn" data-go="pod">Voir les badges du pod</button>'):'<div class="li muted small">Aucune revue traitée pour l\'instant.</div>')}</div>`).join('')}`);
 
-def('revue','Revue (rôle requis)','Examiner une revendication','Récit, preuves, critères à cocher, décision : valider, demander un complément, ne pas valider (commentaire obligatoire). Endosser reste un acte séparé.',[['Valider','revues + toast'],['Demander un complément','revues'],['Ne pas valider','revues']],()=>{
- const r=S.reviews.find(x=>x.id===S.review),b=bd(r.b),p=PEOPLE.find(x=>x[0]===r.who);
- return `${back('revues','File des revues')}<section class="card"><div class="grid2" style="align-items:start;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
-  <div class="stack"><div class="row" style="flex-wrap:nowrap">${av(r.who,p[1],48)}<div><div class="eyebrow">Revendication · ${r.when}</div><h2>${r.who} · ${esc(b.n)}</h2></div></div>
+def('revue','Revue (rôle requis)','Examiner une revendication','Tout sur un écran : récit et preuves à gauche, critères à cocher et décision à droite. Après la décision, confirmation sur place et demande suivante chargée sans changer d\'écran. Commentaire obligatoire si on ne valide pas.',[['Envoyer ma décision','même écran + demande suivante'],['File des revues','revues']],()=>{
+ const left=S.reviews.filter(x=>x.status==='todo'),m=S.revMsg;S.revMsg=null;
+ const msg=m?`<div id="revmsg" tabindex="-1" role="status" class="note" style="border:1.5px solid #c4e3cf;background:var(--green-soft);color:var(--green);margin-bottom:16px"><b>${m.d==='ok'?'Validation enregistrée':m.d==='more'?'Complément demandé':'Décision envoyée'}</b> pour ${esc(m.who)} · ${esc(bd(m.b).n)}. ${left.length?`Demande suivante ci-dessous (${left.length} restante${left.length>1?'s':''}).`:''}</div>`:'';
+ const r=S.reviews.find(x=>x.id===S.review);
+ if(!r||r.status!=='todo')return `${back('revues','File des revues')}${msg}${empty('check','Toutes les demandes sont examinées','Merci ! Vous serez prévenu·e par e-mail à la prochaine revendication que vous pouvez examiner.','<button class="btn" data-go="revues">Voir la file des revues</button>')}`;
+ const b=bd(r.b),p=PEOPLE.find(x=>x[0]===r.who);
+ const ev=[{t:'lien',v:'https://exemple.fr/photos-couvert-2026'},{t:'texte',v:'Observation de mon tuteur : couvert bien implanté, sol couvert à 90 % fin octobre.'},{t:'audio',v:'1:12'}];
+ return `${back('revues','File des revues')}${msg}<section class="card"><div class="grid2" style="align-items:start;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+  <div class="stack"><div class="row" style="flex-wrap:nowrap">${av(r.who,p[1],48)}<div><div class="eyebrow">Revendication · ${r.when} · ${left.length} à examiner</div><h1 style="font-size:clamp(24px,3vw,30px)">${r.who} · ${esc(b.n)}</h1></div></div>
    <p style="font-size:17px">« Depuis deux saisons je teste des mélanges multi-espèces. Cette année, semis direct le 20 août, destruction au rouleau en février. J'ai noté une meilleure portance au printemps. »</p>
-   <h3>Preuves</h3><div class="list">${['https://exemple.fr/photos-couvert-2026','https://exemple.fr/fiche-itineraire.pdf'].map(u=>`<a class="li" href="${u}" style="text-decoration:none">${ic('link')}<span class="grow" style="overflow-wrap:anywhere">${u}</span></a>`).join('')}</div></div>
-  <form class="stack card sm" style="background:var(--soft)" data-form="review"><h3>Critères</h3>${b.crit.map(c=>`<label class="check"><input type="checkbox" checked> ${esc(c)}</label>`).join('')}
+   <h3>${g('preuve','Preuves')}</h3><div class="list">${ev.map(e=>`<div class="li">${evShow(e)}</div>`).join('')}</div></div>
+  <form class="stack card sm" style="background:var(--soft);position:sticky;top:16px" data-form="review"><h3>Critères</h3>${b.crit.map(c=>`<label class="check"><input type="checkbox"> ${esc(c)}</label>`).join('')}
    <fieldset style="border:0;padding:0;margin:0" class="stack"><legend style="font-weight:700;margin-bottom:8px">Décision</legend>
-    <label class="opt"><input type="radio" name="dec" value="ok" checked><span><b>Valider</b><span class="small muted">1 validation sur ${b.rev} requise${b.rev>1?'s':''}</span></span></label>
+    <label class="opt"><input type="radio" name="dec" value="ok" checked><span><b>Valider</b><span class="small muted">1 validation sur ${b.rev||1} requise${b.rev>1?'s':''}</span></span></label>
     <label class="opt"><input type="radio" name="dec" value="more"><span><b>Demander un complément</b></span></label>
     <label class="opt"><input type="radio" name="dec" value="no"><span><b>Ne pas valider</b></span></label></fieldset>
    <label class="f">Commentaire pour ${r.who.split(' ')[0]} <textarea name="com" placeholder="Obligatoire si vous ne validez pas"></textarea></label>
    <button class="btn p" type="submit">Envoyer ma décision</button>
-   <p class="tiny muted">Vous pourrez aussi endosser ce badge une fois délivré : c'est un acte distinct.</p></form></div></section>`});
+   <p class="small muted">Vous pourrez aussi ${g('endosser','endosser')} ce badge une fois délivré : c'est un acte distinct.</p></form></div></section>`});
 
 def('creer-pod','Animation (rôle requis)','Créer un pod','Assistant en 6 étapes, « un pod fonctionnel en moins d\'une heure » : nom, mission, 4 catégories, positionnement, rôles, invitations.',[['Suivant / Précédent','étape suivante (transition latérale)'],['Publier le pod','pod + toast']],()=>{
  const w=S.wiz,L=['Le pod','La mission','Catégories','Positionnement','Rôles','Inviter'];
@@ -731,8 +771,18 @@ def('badges-bibliotheque','Créer et gérer un badge (rôle requis)','Bibliothè
  ${anim?`<p class="note info" style="margin-bottom:16px">${ic('key',14)} Vous pouvez créer des badges grâce à votre badge « Animateur·rice de communauté ».</p>`:`<p class="note" style="margin-bottom:16px">Rôle simulé « membre » : le bouton « Créer un badge » et la gestion n'apparaissent qu'avec un badge donnant le droit de créer. Changez le rôle dans le tiroir Écrans.</p>`}
  <div class="row" style="margin-bottom:14px">${[['all','Tous'],...CATS.map(c=>[c[0],c[1]]),['brouillon','Brouillons'],['archive','Archivés']].map(([k,l])=>`<button class="chip ${f===k?'b':''}" style="cursor:pointer;min-height:36px" data-act="libf" data-f="${k}">${l}</button>`).join('')}</div>
  <section class="card sm" style="padding:0"><div class="scroll"><table class="stk"><thead><tr><th>Badge</th><th>Catégorie</th><th>Accès</th><th>Revue</th><th style="text-align:right">Détenteurs</th><th>Statut</th><th><span class="sr">Action</span></th></tr></thead><tbody>
- ${L.map(b=>`<tr><td><span class="row" style="flex-wrap:nowrap">${badge(b,40,{grey:b.status==='archive'})}<b>${esc(b.n)}</b></span></td><td>${CATS.find(c=>c[0]===b.cat)[1]}</td><td class="small">${ACC[b.acc]}</td><td class="small">${esc(revTxt(b))}</td><td style="text-align:right">${b.holders}</td><td>${st(b)}</td><td><button class="btn" style="min-height:40px;padding:6px 12px" data-go="${anim?'badge-gere':'badge'}" data-badge="${b.id}">${anim?'Gérer':'Voir'}</button></td></tr>`).join('')||`<tr><td colspan="7">${empty('award','Aucun badge dans ce filtre',f==='brouillon'?'Les badges enregistrés sans être publiés apparaîtront ici.':f==='archive'?'Un badge archivé reste valable pour ses détenteurs ; il apparaîtra ici.':'Cette catégorie est vide. Créez le premier badge pour la faire vivre.',anim?'<button class="btn p" data-act="newnb">Créer un badge</button>':'')}</td></tr>`}
+ ${L.map(b=>`<tr><td><span class="row" style="flex-wrap:nowrap">${badge(b,40,{grey:b.status==='archive'})}<b>${esc(b.n)}</b></span></td><td>${CATS.find(c=>c[0]===b.cat)[1]}</td><td class="small">${ACC[b.acc]}</td><td class="small">${esc(revTxt(b))}</td><td style="text-align:right">${b.holders}</td><td>${st(b)}</td><td><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn" style="min-height:40px;padding:6px 12px" data-go="${anim?'badge-gere':'badge'}" data-badge="${b.id}">${anim?'Gérer':'Voir'}</button>${anim?`<button class="btn" style="min-height:40px;padding:6px 12px" data-act="dupnb" data-badge="${b.id}" aria-label="Dupliquer ${esc(b.n)}">Dupliquer</button>`:''}</span></td></tr>`).join('')||`<tr><td colspan="7">${empty('award','Aucun badge dans ce filtre',f==='brouillon'?'Les badges enregistrés sans être publiés apparaîtront ici.':f==='archive'?'Un badge archivé reste valable pour ses détenteurs ; il apparaîtra ici.':'Cette catégorie est vide. Créez le premier badge pour la faire vivre.',anim?'<button class="btn p" data-act="newnb">Créer un badge</button>':'')}</td></tr>`}
  </tbody></table></div></section>`});
+
+def('badge-rapide','Créer et gérer un badge (rôle requis)','Créer un badge : mode rapide','Mode par défaut pour l\'animation : nom, catégorie, critères, publier. Réglages par défaut (revendication libre, 1 pair habilité, preuve facultative) modifiables ensuite ; lien vers l\'assistant complet. Sert aussi à dupliquer un badge existant.',[['Publier','badge-gere + toast'],['Toutes les options','creer-badge (pré-rempli)'],['Annuler','badges-bibliotheque']],()=>{const n=S.nb;
+ return `${back('badges-bibliotheque','Bibliothèque des badges')}<section class="card" style="max-width:860px;margin:0 auto"><div class="grid2" style="align-items:start;grid-template-columns:minmax(0,1.4fr) auto">
+ <form class="stack" data-form="quicknb"><div class="eyebrow">${S.dupOf?'Dupliquer « '+esc(bd(S.dupOf).n)+' »':'Nouveau badge · mode rapide'}</div><h1>Créer un badge</h1>
+  <label class="f">Nom <input name="n" data-nb="n" value="${esc(n.n)}" required maxlength="40"></label>
+  <label class="f">Catégorie <select name="cat">${CATS.map(c=>`<option value="${c[0]}" ${n.cat===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select></label>
+  <label class="f">Critères <textarea name="crit" required>${esc(n.crit)}</textarea><span class="hint">Un critère par ligne.</span></label>
+  <p class="note">Par défaut : ${ACC[n.acc].toLowerCase()} · ${revLbl(n).toLowerCase()} · ${n.ev==='obligatoire'?'preuve obligatoire':'preuve facultative'}. Modifiable à tout moment.</p>
+  <div class="row" style="justify-content:space-between"><button class="link" type="button" data-act="fullnb">Toutes les options (assistant en 8 étapes)</button><button class="btn p lg" type="submit">Publier</button></div></form>
+ <div style="display:grid;justify-items:center;gap:10px;text-align:center"><div class="eyebrow">Aperçu</div><div id="qprev">${nbPrev(n,180)}</div></div></div></section>`});
 
 def('creer-badge','Créer et gérer un badge (rôle requis)','Créer un badge · 1. Identité','Nom, catégorie (Engagement, Rôles, Pratiques, Projets), description et critères. Aperçu en direct à droite, présent à chaque étape.',[['Suivant','cb-visuel'],['Retour','badges-bibliotheque']],()=>cbWrap('creer-badge',`
  <label class="f">Nom du badge <input data-nb="n" value="${esc(S.nb.n)}" maxlength="40" required></label>
@@ -794,7 +844,7 @@ def('cb-recap','Créer et gérer un badge (rôle requis)','Créer un badge · 8.
 def('badge-gere','Créer et gérer un badge (rôle requis)','Gérer un badge publié','Après publication : modifier, archiver ou restaurer, inviter des personnes à revendiquer, voir les détenteurs et les revendications en cours.',[['Modifier','creer-badge (pré-rempli)'],['Inviter à revendiquer','modale'],['Archiver','modale de confirmation'],['Voir la fiche','badge']],()=>{
  const b=bd(S.badge),st=b.status||'publie',hn=Math.min(b.holders,6);
  return `${back('badges-bibliotheque','Bibliothèque des badges')}<section class="card"><div class="row" style="gap:24px;align-items:center">${badge(b,130,{grey:st==='archive'})}<div class="stack" style="gap:8px;flex:1 1 300px"><div class="eyebrow">${CATS.find(c=>c[0]===b.cat)[1]} · ${POD.name}</div><h1>${esc(b.n)}</h1><div class="row">${{publie:'<span class="chip g">Publié</span>',brouillon:'<span class="chip y">Brouillon</span>',archive:'<span class="chip">Archivé</span>'}[st]}${chipAcc(b)}${chipRev(b)}</div></div></div>
- <div class="row" style="margin-top:22px">${st==='brouillon'?`<button class="btn gold" data-act="setst" data-st="publie">Publier</button>`:''}${st!=='archive'?`<button class="btn p" data-act="modal" data-m="invclaim">${ic('mail')} Inviter à revendiquer</button>`:''}<button class="btn" data-act="editnb">Modifier</button><button class="btn" data-go="badge">Voir la fiche</button>${st==='archive'?`<button class="btn" data-act="setst" data-st="publie">Restaurer</button>`:`<button class="btn danger" data-act="modal" data-m="archive">Archiver</button>`}</div></section>
+ <div class="row" style="margin-top:22px">${st==='brouillon'?`<button class="btn gold" data-act="setst" data-st="publie">Publier</button>`:''}${st!=='archive'?`<button class="btn p" data-act="modal" data-m="invclaim">${ic('mail')} Inviter à revendiquer</button>`:''}<button class="btn" data-act="editnb">Modifier</button><button class="btn" data-act="dupnb">Dupliquer</button><button class="btn" data-go="badge">Voir la fiche</button>${st==='archive'?`<button class="btn" data-act="setst" data-st="publie">Restaurer</button>`:`<button class="btn danger" data-act="modal" data-m="archive">Archiver</button>`}</div></section>
  <div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:20px">
   <section class="card sm stack"><h3>Détenteurs · ${b.holders}</h3>${hn?`<div class="list">${PEOPLE.slice(0,hn).map((p,i)=>`<div class="li">${av(p[0],p[1],34)}<span class="grow"><b>${p[0]}</b><br><span class="tiny muted">depuis ${['mars','avr.','juin','sept.','oct.','nov.'][i]} 2026</span></span></div>`).join('')}</div>${b.holders>hn?`<button class="link" data-act="toast" data-msg="Liste complète exportable en CSV">Voir les ${b.holders} détenteurs</button>`:''}`:`<p class="muted small">Personne ne détient encore ce badge. Invitez des membres à le revendiquer.</p>`}</section>
   <section class="card sm stack"><h3>Revendications en cours</h3>${st==='publie'&&b.holders?`<div class="list"><button class="li click" style="border:0;background:#fff;text-align:left;width:100%" data-act="openrev" data-id="r1">${av('Hugo T.','#47705a',34)}<span class="grow"><b>Hugo T.</b><br><span class="tiny muted">En revue · 0/${b.rev||1}</span></span><span class="chip y">À examiner</span></button><div class="li">${av('Léa V.','#9a4a7a',34)}<span class="grow"><b>Léa V.</b><br><span class="tiny muted">Complément demandé</span></span></div></div>`:`<p class="muted small">Aucune revendication en cours.</p>`}</section>
@@ -809,7 +859,7 @@ def('inviter','Animation (rôle requis)','Inviter des membres','Invitation perso
    <label class="f">Proposer aussi de revendiquer <select><option>Rien de plus : rejoindre le pod</option>${B.filter(b=>b.acc!=='libre'||1).slice(1).map(b=>`<option>${esc(b.n)}</option>`).join('')}</select></label>
    <label class="f">Message personnel <textarea>Je pense que ton travail sur les haies a toute sa place ici !</textarea></label>
    <button class="btn p" type="submit">Envoyer l'invitation</button></form>
-   <div class="stack"><div class="eyebrow">Ce que la personne recevra</div><button class="card sm" style="text-align:left;cursor:pointer" data-go="invitation"><div class="pill" style="font-size:13px">${ic('mail',14)} Invitation par <b>${esc(S.user.name.split(' ')[0])}</b></div><h3 style="margin:12px 0 6px">${POD.name}</h3><p class="small muted">Raison d'être, badge Membre, boutons Rejoindre / Non merci.</p><span class="link">Voir l'écran d'invitation</span></button></div></div>`
+   <div class="stack"><div class="eyebrow">Ce que la personne recevra</div><button class="card sm" style="text-align:left;cursor:pointer" data-go="invitation"><div class="pill" style="font-size:14px">${ic('mail',14)} Invitation par <b>${esc(S.user.name.split(' ')[0])}</b></div><h3 style="margin:12px 0 6px">${POD.name}</h3><p class="small muted">Raison d'être, badge Membre, boutons Rejoindre / Non merci.</p><span class="link">Voir l'écran d'invitation</span></button></div></div>`
  :`<div class="stack" style="max-width:680px"><p class="muted">Un fichier CSV avec les colonnes <code>email</code>, <code>prenom</code>, <code>nom</code> et facultativement <code>badge</code>. Jusqu'à 500 destinataires par lot.</p>
    <label class="opt" style="border-style:dashed;justify-content:center;text-align:center;padding:30px;display:grid;justify-items:center">${ic('up',28)}<b>Déposer un fichier CSV</b><span class="small muted">ou cliquer pour choisir</span><input type="file" accept=".csv,text/csv" data-act="csv" style="position:absolute;opacity:0;width:1px"></label>
    <button class="btn" data-act="democsv" style="justify-self:start">Utiliser le fichier d'exemple</button></div>`}</div></section>`});
@@ -830,7 +880,7 @@ def('membres','Animation (rôle requis)','Membres et rôles','Liste des membres,
  <section class="card sm" style="padding:0"><div class="scroll"><table class="stk"><thead><tr><th>Membre</th><th>Rôles</th><th>Badges</th><th>Arrivée</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${PEOPLE.map((p,i)=>`<tr><td><span class="row" style="flex-wrap:nowrap">${av(p[0],p[1],34)} <b>${p[0]}</b></span></td><td>${p[2]==='Membre'?'<span class="muted">—</span>':`<span class="chip b">${p[2]}</span>`}</td><td>${3+p[0].length%5}</td><td style="white-space:nowrap">${['mars','avr.','juin','sept.','oct.','nov.','nov.','déc.'][i]} 2026</td><td><button class="btn" style="min-height:40px;padding:6px 12px" data-act="modal" data-m="role" data-who="${p[0]}">Attribuer un rôle</button></td></tr>`).join('')}</tbody></table></div></section>`);
 
 def('metapods','Espace membre','MetaPods','Un pod peut appartenir à plusieurs MetaPods (territorial, thématique, réseau de pratique) : aucune arborescence unique.',[['Rejoindre un MetaPod','toast'],['Retour','pod']],()=>`
- ${back('pod','Retour au pod')}<h1 style="margin:6px 0 8px">MetaPods</h1><p class="muted" style="margin-bottom:22px">Relier sans enfermer : plusieurs appartenances, aucune arborescence unique.</p>
+ ${back('pod','Retour au pod')}<h1 style="margin:6px 0 8px">${g('metapod','MetaPods')}</h1><p class="muted" style="margin-bottom:22px">Relier sans enfermer : plusieurs appartenances, aucune arborescence unique.</p>
  <section class="card" style="margin-bottom:20px"><div class="venn" aria-label="Le pod au croisement de trois MetaPods" role="img">
   <div class="c" style="left:0;top:0;width:260px;height:260px;background:#1d4a8618;border:2px solid #1d4a8655">Grand Ouest</div>
   <div class="c" style="right:0;top:0;width:260px;height:260px;background:#e0a82e22;border:2px solid #e0a82e88">Sols vivants</div>
@@ -839,22 +889,33 @@ def('metapods','Espace membre','MetaPods','Un pod peut appartenir à plusieurs M
  <div class="grid3">${METAS.map(m=>`<section class="card sm stack"><span class="eyebrow">${m[0]}</span><h3>${m[1]}</h3><p class="small muted">${m[2]} pods reliés</p><button class="btn" data-act="toast" data-msg="Ouverture du MetaPod ${m[1]}">Explorer</button></section>`).join('')}
  <section class="card sm stack" style="border-style:dashed"><span class="eyebrow">Proposer</span><h3>Relier un autre MetaPod</h3><input class="in" placeholder="Rechercher un MetaPod" aria-label="Rechercher un MetaPod"><button class="btn p" data-act="toast" data-msg="Demande envoyée aux animateurs du MetaPod">Demander à rejoindre</button></section></div>`);
 
+/* ---------- états d'erreur ---------- */
+const errBox=(icn,eb,t,txt,btns)=>`<section class="card" style="max-width:640px;margin:20px auto;text-align:center;display:grid;gap:14px;justify-items:center"><span style="width:64px;height:64px;border-radius:50%;background:var(--red-soft);display:grid;place-items:center;color:var(--red)">${ic(icn,30)}</span><div class="eyebrow">${eb}</div><h1 style="font-size:clamp(26px,3.4vw,34px)">${t}</h1><p class="muted" style="max-width:500px">${txt}</p><div class="row" style="justify-content:center">${btns}</div></section>`;
+def('err-invitation','États d\'erreur','Invitation expirée','Le lien d\'invitation a dépassé sa date de validité (ou a été révoqué par l\'animation). On propose de demander une nouvelle invitation, sans perdre le contexte du pod.',[['Demander une nouvelle invitation','toast'],['Voir les états d\'erreur','erreurs']],()=>errBox('clock','Pod « Transitions agroécologiques »','Cette invitation a expiré','Les invitations restent valables 30 jours. Demandez-en une nouvelle à Julie Moreau : elle reçoit votre demande par e-mail.',`<button class="btn p lg" data-act="toast" data-msg="Demande envoyée à Julie Moreau">Demander une nouvelle invitation</button><button class="btn" data-go="erreurs">Tous les états d'erreur</button>`));
+def('err-lien','États d\'erreur','Lien magique expiré','Le lien de connexion n\'est valable que 15 minutes et une seule fois. Un bouton renvoie un nouveau lien à la même adresse.',[['Recevoir un nouveau lien','verif-email'],['Changer d\'adresse','connexion']],()=>errBox('clock','Connexion','Ce lien de connexion a expiré','Pour votre sécurité, un lien n\'est valable que 15 minutes et une seule fois. Nous pouvons en envoyer un nouveau à camille.martin@exemple.fr.',`<button class="btn p lg" data-go="verif-email">Recevoir un nouveau lien</button><button class="btn" data-go="connexion">Changer d'adresse</button>`));
+def('introuvable','États d\'erreur','Page introuvable','Affiché pour toute adresse inconnue (lien mal copié, page supprimée). Essayez une adresse invalide comme #xyz.',[['Retour à mon espace','accueil'],['Index','index']],()=>errBox('x','Erreur 404','Cette page n\'existe pas','Le lien est peut-être incomplet ou la page a été supprimée. Vérifiez l\'adresse ou revenez à votre espace.',`<button class="btn p lg" data-go="accueil">Retour à mon espace</button><button class="btn" data-go="index">Index des écrans</button>`));
+def('badge-revoque','États d\'erreur','Badge révoqué (page publique)','Ce que voit un visiteur qui ouvre le lien public d\'un badge révoqué : la révocation est affichée clairement (date, motif court) et le badge ne vérifie plus.',[['Qu\'est-ce que la révocation ?','info-bulle glossaire'],['Retour','badge-public']],()=>errBox('shield','Vérification du badge','Ce badge a été révoqué','Le badge « Couverts végétaux » de Camille Martin a été révoqué le 12 novembre 2026 par le pod Transitions agroécologiques (motif : délivré par erreur). Il n\'est plus '+g('verifiable','vérifiable')+'.',`<button class="btn" data-go="badge-public">Voir un badge valide</button>`));
+def('erreurs','États d\'erreur','Catalogue des états d\'erreur','Tous les cas d\'erreur prévus, avec l\'écran ou le message correspondant. Les erreurs de formulaire s\'affichent sous le champ concerné, avec un texte qui dit comment corriger.',[['Chaque ligne','écran ou état concerné']],()=>{const E=[['Invitation expirée','err-invitation','Écran dédié, demande de nouvelle invitation'],['Lien magique expiré','err-lien','Écran dédié, renvoi d\'un lien'],['Code à 6 chiffres incorrect','verif-email','Message sous le champ'],['Adresse inconnue (URL invalide)','introuvable','Page 404 avec retour'],['Lien de preuve invalide','revendiquer','Message sous la preuve, focus dessus'],['Fichier trop lourd (plus de 10 Mo)','revendiquer','Message sous la preuve, alternative par lien'],['Enregistrement audio non terminé','revendiquer','Message sous la preuve'],['Erreur réseau à l\'envoi','revendiquer','Bandeau, brouillon conservé, « Réessayer » (cocher la simulation dans le tiroir)'],['Commentaire manquant en revue','revue','Message natif sous le champ'],['Badge révoqué','badge-revoque','Page publique marquée « révoqué »'],['Endossement de son propre badge','endosser','Bloqué, proposition de demander un endossement'],['Liste vide','revues','État vide expliqué, avec une action']];
+ return `<h1 style="margin-bottom:8px">États d'erreur</h1><p class="muted" style="margin-bottom:20px;max-width:680px">Chaque erreur dit ce qui s'est passé et comment s'en sortir, sans perdre ce qui a été saisi.</p><section class="card sm"><table class="tbl stk"><thead><tr><th>Cas</th><th>Traitement</th><th>Écran</th></tr></thead><tbody>${E.map(([c,id,t])=>`<tr><td><b>${c}</b></td><td class="small">${t}</td><td><button class="btn" style="min-height:44px;padding:6px 12px" data-go="${id}">#${id}</button></td></tr>`).join('')}</tbody></table></section>`});
+
 def('index','Index','Index des écrans','Vue d\'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations.',[],()=>{
  const groups=[...new Set(Object.values(SC).map(s=>s.g))].filter(g=>g!=='Index');
- const P=[['Invité·e qui rejoint (3 écrans, moins de 2 min)',['invitation','connexion','verif-email','bienvenue']],['Après le badge (facultatif)',['bienvenue','profil-init','positionnement','mes-mots-cles']],['Badge d\'événement (QR code)',['evenement-qr','evenement','evenement-recu']],['Invité·e qui décline',['invitation','refus']],['Revendiquer un badge',['pod','badge','revendiquer','revendication-envoyee','partage']],['Partager et faire endosser',['partage','badge-public','endosser']],['Examiner (rôle)',['revues','revue','revues']],['Créer un badge (rôle)',['badges-bibliotheque','creer-badge','cb-visuel','cb-positionnements','cb-acces','cb-revue','cb-preuves','cb-droits','cb-recap','badge-gere']],['Se relier par mots-clés',['mots-cles-gestion','mes-mots-cles','mot-cle']],['Carte des membres',['profil-init','ma-localisation','carte','badge','carte']],['Animer un pod (rôle)',['creer-pod','inviter','campagne','membres']]];
+ const P=[['Invité·e qui rejoint (3 écrans, moins de 2 min)',['invitation','connexion','verif-email','bienvenue']],['Après le badge (facultatif)',['bienvenue','profil-init','positionnement','mes-mots-cles']],['Badge d\'événement (QR code)',['evenement-qr','evenement','evenement-recu']],['Invité·e qui décline',['invitation','refus']],['Revendiquer un badge',['pod','badge','revendiquer','revendication-envoyee','partage']],['Endosser sans compte (2 écrans)',['badge-public','endosser','badge-public']],['Examiner (rôle)',['revues','revue']],['Créer vite ou dupliquer (rôle)',['badges-bibliotheque','badge-rapide','badge-gere']],['États d\'erreur',['erreurs','err-invitation','err-lien','introuvable','badge-revoque']],['Créer un badge (rôle)',['badges-bibliotheque','creer-badge','cb-visuel','cb-positionnements','cb-acces','cb-revue','cb-preuves','cb-droits','cb-recap','badge-gere']],['Se relier par mots-clés',['mots-cles-gestion','mes-mots-cles','mot-cle']],['Carte des membres',['profil-init','ma-localisation','carte','badge','carte']],['Animer un pod (rôle)',['creer-pod','inviter','campagne','membres']]];
+ const R=[['invite','Invité·e','Recevoir un premier badge','invitation',['invitation','connexion','verif-email','bienvenue'],4],['membre','Membre','Revendiquer avec preuves, puis partager','badge',['badge','revendiquer','revendication-envoyee'],3],['eval','Évaluateur·rice','Examiner les demandes à la suite','revue',['revues','revue'],2],['anim','Animateur·rice','Créer ou dupliquer un badge en mode rapide','badges-bibliotheque',['badges-bibliotheque','badge-rapide','badge-gere'],3],['visiteur','Visiteur·se sans compte','Endosser un badge','badge-public',['badge-public','endosser'],2]];
  return `<h1 style="margin:8px 0 8px">Index des écrans</h1><p class="muted" style="max-width:680px;margin-bottom:22px">${Object.keys(SC).length-1} écrans, reliés par les boutons du prototype. Chaque écran a sa propre adresse (#identifiant). Le tiroir « Écrans » en bas à gauche montre la cinématique de l'écran courant et permet de simuler un rôle.</p>
+ <section class="card sm" style="margin-bottom:20px"><h3 style="margin-bottom:10px">Parcours par rôle</h3><table class="tbl stk"><thead><tr><th>Rôle</th><th>Objectif</th><th>Écrans</th><th>Cible</th><th></th></tr></thead><tbody>${R.map(([k,l,o,to,ids,n])=>`<tr><td><b>${l}</b></td><td class="small">${o}</td><td class="small">${ids.map(i=>'#'+i).join(' › ')}</td><td class="small">${ids.length} écran${ids.length>1?'s':''} (cible ${n})</td><td><button class="btn p" style="min-height:44px;padding:6px 12px" data-act="playrole" data-r="${k}" data-to="${to}" ${k==='membre'?'data-badge="couverts"':''}>Jouer</button></td></tr>`).join('')}</tbody></table></section>
  <section class="card sm stack" style="margin-bottom:28px"><h3>Parcours principaux</h3>${P.map(([l,ids])=>`<div class="flowrow"><b style="min-width:200px">${l}</b>${ids.map((id,i)=>(i?'<span class="muted" aria-hidden="true">›</span>':'')+`<button class="chip b" data-go="${id}">${esc(SC[id].t)}</button>`).join('')}</div>`).join('')}</section>
  ${groups.map(g=>`<h3 style="margin:24px 0 12px">${g}</h3><div class="grid3">${Object.values(SC).filter(s=>s.g===g).map(s=>`<button class="icard" data-go="${s.id}"><span class="row" style="justify-content:space-between"><span class="n">${String(Object.keys(SC).indexOf(s.id)+1).padStart(2,'0')}</span><span class="idc">#${s.id}</span></span><b>${esc(s.t)}</b><span class="small muted">${esc(s.d)}</span>${s.a.length?`<span class="tiny"><b>Actions :</b> ${s.a.map(a=>esc(a[0])+' → '+esc(a[1])).join(' · ')}</span>`:''}</button>`).join('')}</div>`).join('')}`});
 
 /* ---------- rendu ---------- */
-const AUTH=['evenement-qr','mes-mots-cles','mot-cle','mots-cles-gestion','carte','ma-localisation','badges-bibliotheque','cb-visuel','cb-positionnements','cb-acces','cb-revue','cb-preuves','cb-droits','cb-recap','badge-gere','accueil','pod','badge','revendiquer','revendication-envoyee','mes-badges','partage','notifications','parametres','revues','revue','creer-pod','creer-badge','inviter','campagne','membres','metapods','bienvenue','profil-init','positionnement'];
-function cur(){const h=location.hash.slice(1);return SC[h]?h:'invitation'}
+const AUTH=['badge-rapide','erreurs','evenement-qr','mes-mots-cles','mot-cle','mots-cles-gestion','carte','ma-localisation','badges-bibliotheque','cb-visuel','cb-positionnements','cb-acces','cb-revue','cb-preuves','cb-droits','cb-recap','badge-gere','accueil','pod','badge','revendiquer','revendication-envoyee','mes-badges','partage','notifications','parametres','revues','revue','creer-pod','creer-badge','inviter','campagne','membres','metapods','bienvenue','profil-init','positionnement'];
+function cur(){const h=location.hash.slice(1);return SC[h]?h:h?'introuvable':'invitation'}
 function header(id){
  const L=S.logged&&!['invitation','refus','connexion','verif-email','profil-init','positionnement','index'].includes(id);
  const N=[['accueil','Mon espace','home'],['pod','Le pod','users'],['mes-badges','Mes badges','award']];
- if(S.role==='anim')N.push(['revues','Revues','check']);
+ if(canRev())N.push(['revues','Revues','check']);
  $('#top').innerHTML=`<button class="logo" data-go="${S.logged?'accueil':'invitation'}"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#1d4a86"/><circle cx="18" cy="18" r="12.5" fill="none" stroke="#e0a82e" stroke-width="2.4"/><path d="M12.5 18.5l4 4 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Reconnaissance</b><small>Plateforme de reconnaissance ouverte</small></span></button>
- ${L?`<nav class="nav" aria-label="Navigation principale">${N.map(([k,l,i])=>`<button class="${id===k||(k==='pod'&&['badge','revendiquer','membres','metapods','inviter','campagne','badges-bibliotheque','badge-gere','carte','mot-cle','mots-cles-gestion',...CB].includes(id))?'on':''}" data-go="${k}">${ic(i,17)} ${l}${k==='revues'?` <span class="cnt">${S.reviews.filter(r=>r.status==='todo').length}</span>`:''}</button>`).join('')}</nav>`:''}
+ ${L?`<nav class="nav" aria-label="Navigation principale">${N.map(([k,l,i])=>`<button class="${id===k||(k==='pod'&&['badge','revendiquer','membres','metapods','inviter','campagne','badges-bibliotheque','badge-gere','badge-rapide','carte','mot-cle','mots-cles-gestion',...CB].includes(id))?'on':''}" data-go="${k}">${ic(i,17)} ${l}${k==='revues'?` <span class="cnt">${S.reviews.filter(r=>r.status==='todo').length}</span>`:''}</button>`).join('')}</nav>`:''}
  <div class="tools">${L?`<button class="lang" style="padding:9px 12px" data-go="notifications" aria-label="Notifications">${ic('bell')}${S.notif?`<span class="cnt">${S.notif}</span>`:''}</button><button class="avbtn" data-go="mes-badges" aria-label="Mon profil">${av(S.user.name,'#1d4a86',44)}</button>`:`<button class="lang" data-act="modal" data-m="lang">${ic('globe',16)} Langue : <b>Français</b></button>`}<button class="a11y" aria-label="Accessibilité" data-act="modal" data-m="a11y">${ic('a11y',26)}</button></div>`;
 }
 function render(keep){
@@ -866,16 +927,19 @@ function render(keep){
  $('#devcur').textContent=String(Object.keys(SC).indexOf(id)+1).padStart(2,'0')+' · '+id;
  drawer();
  document.querySelectorAll('table.stk').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
- if(!keep)window.scrollTo({top:0,behavior:'instant'});
+ if(!keep){window.scrollTo({top:0,behavior:'instant'});const h=$('#app h1')||$('#app h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}$('#sr').textContent='Écran : '+s.t}
+ hideTip();
 }
 function drawer(){
  const id=cur(),s=SC[id],groups=[...new Set(Object.values(SC).map(x=>x.g))];
  $('#drawer').innerHTML=`<header><b>Écrans du prototype</b><button class="btn" style="min-height:40px;padding:6px 10px" data-act="closedrawer" aria-label="Fermer">${ic('x')}</button></header><div class="body">
  <div class="cine"><b>${esc(s.t)} <span class="idc">#${id}</span></b><p class="muted">${esc(s.d)}</p>${s.a.map(a=>`<div>${ic('arrow',14)} <span>${esc(a[0])}</span> <span class="muted">→ ${esc(a[1])}</span></div>`).join('')}</div>
- <div class="stack" style="gap:8px"><b class="small">Rôle simulé</b><div class="sw"><button class="${S.role==='membre'?'on':''}" data-act="role" data-r="membre">Membre</button><button class="${S.role==='anim'?'on':''}" data-act="role" data-r="anim">Animateur·rice</button></div><p class="tiny muted">Le rôle Animateur·rice affiche les revues, l'invitation, la création de badges et la gestion des membres.</p></div>
+ <div class="stack" style="gap:8px"><b class="small">Rôle simulé</b><div class="row" style="gap:6px" role="group" aria-label="Rôle simulé">${[['invite','Invité·e'],['membre','Membre'],['eval','Évaluateur·rice'],['anim','Animateur·rice'],['visiteur','Visiteur·se sans compte']].map(([k,l])=>`<button class="chip ${S.role===k?'b':''}" aria-pressed="${S.role===k}" style="cursor:pointer;min-height:40px" data-act="role" data-r="${k}">${l}</button>`).join('')}</div><p class="tiny muted">Chaque rôle a son parcours : voir l'Index.</p>
+ <label class="check small"><input type="checkbox" data-act="simerr" ${S.simErr?'checked':''}> Simuler une erreur réseau au prochain envoi</label></div>
  <div class="row"><button class="btn" style="min-height:40px" data-go="index">Index complet</button><button class="btn" style="min-height:40px" data-act="reset">Réinitialiser</button></div>
  ${groups.map(g=>`<div><div class="eyebrow" style="margin-bottom:4px">${g}</div><div class="dl">${Object.values(SC).filter(x=>x.g===g).map(x=>`<button class="${x.id===id?'on':''}" data-go="${x.id}"><span>${esc(x.t)}</span><code>${x.id}</code></button>`).join('')}</div></div>`).join('')}</div>`;
 }
+function hideTip(){const t=$('#tip');if(!t||t.hidden)return;t.hidden=true;document.querySelectorAll('.gl[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'))}
 const go=h=>{if(location.hash.slice(1)===h)render();else location.hash=h};
 function toast(m){const t=document.createElement('div');t.className='toast';t.innerHTML=ic('check')+'<span></span>';t.lastChild.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),3200)}
 function modal(m,el){
@@ -895,7 +959,10 @@ function modal(m,el){
  $('#modal .modal button,#modal .modal input')?.focus();
 }
 const closeModal=()=>$('#modal').innerHTML='';
-const syncEvid=()=>document.querySelectorAll('[data-evid]').forEach(i=>S.evid[+i.dataset.evid]=i.value.trim());
+const syncEvid=()=>document.querySelectorAll('[data-evid]').forEach(i=>{const e=S.evid[+i.dataset.evid];if(e){e.v=i.value.trim();e.err=''}});
+const EVT=[['lien','Lien','link'],['texte','Texte','file'],['fichier','Fichier','up'],['audio','Audio','mic']];
+const evShow=e=>e.t==='lien'?`<a class="small" href="${esc(e.v)}" style="overflow-wrap:anywhere">${ic('link',14)} ${esc(e.v)}</a>`:e.t==='texte'?`<p class="small">${ic('file',14)} « ${esc(e.v)} »</p>`:e.t==='fichier'?`<p class="small">${ic('file',14)} ${esc(e.v||'fichier')} <span class="muted">(fichier joint)</span></p>`:`<p class="small">${ic('mic',14)} Enregistrement audio · ${esc(e.v||'0:00')} <button class="link" style="min-height:0;padding:0" data-act="toast" data-msg="Lecture de l'enregistrement (simulée)">Écouter</button></p>`;
+const evOK=e=>e.v&&(e.t!=='lien'||/^https?:\/\/[^\s.]+\.[^\s]+$/.test(e.v));
 
 /* ---------- actions ---------- */
 const A={
@@ -904,14 +971,23 @@ const A={
  magic(){S.logged=true;S.joined=true;go('bienvenue')},
  fillcode(){document.querySelectorAll('[data-code]').forEach((i,k)=>i.value='482913'[k])},
  approve(){const c=S.claims.find(x=>x.status!=='delivre');if(c){c.status='delivre';toast('Badge délivré : '+bd(c.b).n);S.badge=c.b;render()}},
- addevid(){syncEvid();S.evid.push('');render();const l=document.querySelectorAll('[data-evid]');l[l.length-1]?.focus()},
- delevid(el){syncEvid();S.evid.splice(+el.dataset.i,1);render()},
+ addevid(){syncEvid();S.evid.push({t:'lien',v:''});render(true);const l=document.querySelectorAll('[data-evid]');l[l.length-1]?.focus()},
+ evtype(el){syncEvid();const e=S.evid[+el.dataset.i];e.t=el.dataset.t;e.v='';e.err='';render(true);document.querySelector(`[data-act=evtype][data-i="${el.dataset.i}"][data-t="${e.t}"]`)?.focus()},
+ evfile(el){const f=el.files?.[0];if(!f)return;syncEvid();const e=S.evid[+el.dataset.i];if(f.size>10*1024*1024){e.v='';e.err=`« ${f.name} » pèse ${(f.size/1048576).toFixed(1)} Mo : 10 Mo maximum. Réduisez le fichier ou déposez-le en ligne et ajoutez un lien.`}else{e.v=f.name;e.err=''}render(true)},
+ evrec(el){syncEvid();const e=S.evid[+el.dataset.i];if(e.rec){e.rec=false;e.v='0:42'}else e.rec=true;render(true)},
+ retry(){S.simErr=false;S.netErr=false;document.querySelector('[data-form=claim]')?.requestSubmit()},
+ simerr(el){S.simErr=!S.simErr;drawer();$('#drawer [data-act=simerr]')?.focus();toast(S.simErr?'Erreur réseau simulée au prochain envoi':'Simulation désactivée')},
+ delevid(el){syncEvid();S.evid.splice(+el.dataset.i,1);render(true)},
  copy(el){navigator.clipboard?.writeText(el.dataset.txt).then(()=>toast('Lien copié')).catch(()=>toast('Lien : '+el.dataset.txt))},
  modal(el){modal(el.dataset.m,el)},close:closeModal,scrim(el,e){if(e.target===el)closeModal()},
  toastclose(el){closeModal();toast(el.dataset.msg)},
  leave(){closeModal();toast('Vous avez quitté le pod. Vos badges restent dans votre profil.');S.joined=false;go('accueil')},
  reset(){closeModal();S=init();$('#drawer').classList.remove('open');go('invitation')},
- role(el){S.role=el.dataset.r;if(!S.logged){S.logged=true;S.joined=true}render();toast('Rôle simulé : '+(S.role==='anim'?'Animateur·rice':'Membre'))},
+ role(el){const r=el.dataset.r;S.role=r;const L={invite:'Invité·e',membre:'Membre',eval:'Évaluateur·rice',anim:'Animateur·rice',visiteur:'Visiteur·se sans compte'};
+  if(r==='invite'){S.logged=false;S.joined=false;toast('Rôle simulé : '+L[r]);go('invitation');return}
+  if(r==='visiteur'){S.logged=false;S.pubView='visitor';toast('Rôle simulé : '+L[r]);go('badge-public');return}
+  if(!S.logged){S.logged=true;S.joined=true}render(true);toast('Rôle simulé : '+L[r])},
+ playrole(el){A.role(el);if(el.dataset.to&&!['invite','visiteur'].includes(el.dataset.r)){if(el.dataset.badge)S.badge=el.dataset.badge;go(el.dataset.to)}},
  openrev(el){S.review=el.dataset.id;go('revue')},
  wiz(el){const n=document.querySelector('[data-pod="name"]'),m=document.querySelector('[data-pod="mission"]');if(n)S.pod2.name=n.value;if(m)S.pod2.mission=m.value;S.wiz=Math.max(0,Math.min(5,S.wiz+ +el.dataset.d));render()},
  pubpod(){toast('Pod « '+(S.pod2.name||'Nouveau pod')+' » publié, 5 invitations envoyées');S.wiz=0;S.podTab='badges';S.role='anim';go('pod')},
@@ -919,8 +995,13 @@ const A={
  sendcsv(){S.sent=true;render();toast('118 invitations envoyées')},
  closedrawer(){$('#drawer').classList.remove('open');$('#devbtn').setAttribute('aria-expanded','false')},
  photo(el){const f=el.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.src=r.result;img.alt='';img.style.cssText='width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #e0a82e';$('#ph').replaceChildren(img)};r.readAsDataURL(f)},
- newnb(){S.nb=NB();S.nbEdit=null;go('creer-badge')},
+ newnb(){S.nb={...NB(),n:'',crit:'',ev:'facultative'};S.nbEdit=null;S.dupOf=null;go('badge-rapide')},
+ dupnb(el){if(el.dataset.badge)S.badge=el.dataset.badge;const b=bd(S.badge);S.nb=b.raw?JSON.parse(JSON.stringify(b.raw)):{...NB(),cat:b.cat,desc:b.d,crit:b.crit.join('\n'),ic:b.ic,top:b.top,bot:b.bot,acc:b.acc,pre:b.pre||'couverts',rev:b.rev?'pairs':'aucune',revN:b.rev||1,rights:b.rights||[]};S.nb.n=b.n+' (copie)';S.nb.top=(b.top||'').slice(0,12);S.nbEdit=null;S.dupOf=b.id;go('badge-rapide')},
+ fullnb(){const f=document.querySelector('[data-form=quicknb]');if(f){S.nb.n=f.n.value;S.nb.cat=f.cat.value;S.nb.crit=f.crit.value}go('creer-badge')},
  pubview(el){S.pubView=el.dataset.v;render(true)},
+ gloss(el){const t=$('#tip');const open=el.getAttribute('aria-expanded')==='true';hideTip();if(open)return;const [n,d]=GL[el.dataset.k];
+  t.innerHTML='<b style="display:block;margin-bottom:4px"></b><p style="margin:0 0 8px"></p><button class="link" style="min-height:0;padding:0" data-go="glossaire">Voir le glossaire</button>';t.querySelector('b').textContent=n;t.querySelector('p').textContent=d;
+  const r=el.getBoundingClientRect();t.hidden=false;const w=Math.min(320,innerWidth-24);t.style.width=w+'px';t.style.left=Math.max(12,Math.min(r.left+scrollX,innerWidth-w-12))+'px';t.style.top=(r.bottom+scrollY+8)+'px';el.setAttribute('aria-expanded','true')},
  kwgo(el){S.kwSel=el.dataset.id;go('mot-cle')},
  kwt(el){const id=el.dataset.id,i=S.myKw.indexOf(id);if(i>=0)S.myKw.splice(i,1);else{if(S.myKw.length>=S.kwMax){toast('Maximum '+S.kwMax+' mots-clés dans ce pod');return}S.myKw.push(id);if(el.dataset.stay&&cur()==='mot-cle')toast('Ajouté à vos mots-clés')}
   if(cur()==='profil-init'){syncProf();render(true);return}render(true)},
@@ -946,20 +1027,24 @@ const F={
  code(f){if(!/^\d{6}$/.test(f.otp.value.trim())){f.otp.setCustomValidity('Le code contient 6 chiffres');f.otp.reportValidity();f.otp.setCustomValidity('');return}S.logged=true;S.joined=true;go('bienvenue')},
  profile(f){const ci=COM.findIndex(x=>x[0].toLowerCase()===f.com.value.trim().toLowerCase());if(ci>=0){S.loc.com=ci;S.loc.consent=f.consent.checked;if(S.loc.consent)S.loc.date=new Date().toLocaleDateString('fr-FR')}S.user.name=f.name.value||S.user.name;S.user.org=f.org.value;S.user.bio=f.bio.value;S.done.profil=1;toast('Profil enregistré');go('bienvenue')},
  pos(f){S.positions={};PRACT.forEach((_,i)=>{const v=f.querySelector(`input[name=p${i}]:checked`);if(v)S.positions[i]=+v.value});S.joined=true;S.done.pos=Object.keys(S.positions).length;toast(S.done.pos?S.done.pos+' badge'+(S.done.pos>1?'s':'')+' de positionnement délivré'+(S.done.pos>1?'s':''):'Enregistré');go('bienvenue')},
- claim(){syncEvid();S.evid=S.evid.filter(Boolean);const b=bd(S.badge);S.claims=S.claims.filter(c=>c.b!==b.id);S.claims.push({id:'c'+Date.now(),b:b.id,status:b.rev?'revue':'delivre',date:'Aujourd\'hui'});toast(b.rev?'Revendication envoyée':'Badge délivré');go(b.rev?'revendication-envoyee':'partage')},
+ claim(){syncEvid();S.evid=S.evid.filter(e=>e.v||e.err||e.t==='audio'&&e.rec);let bad=-1;S.evid.forEach((e,i)=>{if(!e.err&&!evOK(e)){e.err=e.t==='lien'?'Ce lien ne semble pas valide : il doit commencer par https:// (exemple : https://exemple.fr/photo).':e.t==='audio'?'Terminez l\'enregistrement avant d\'envoyer.':'Cette preuve est vide.'}if(e.err&&bad<0)bad=i});
+  if(bad>=0){render(true);const x=document.querySelector(`[data-evid="${bad}"]`)||document.getElementById('everr'+bad);x?.focus();return}
+  if(S.simErr){S.netErr=true;render(true);document.getElementById('neterr')?.focus();return}S.netErr=false;const b=bd(S.badge);S.claims=S.claims.filter(c=>c.b!==b.id);S.claims.push({id:'c'+Date.now(),b:b.id,status:b.rev?'revue':'delivre',date:'Aujourd\'hui'});toast(b.rev?'Revendication envoyée':'Badge délivré');go(b.rev?'revendication-envoyee':'partage')},
  event(){toast('Badge délivré');go('evenement-recu')},
- endorse(){toast('Endossement publié, merci !');go('badge-public')},
+ endorse(f){S.ends.push({n:f.n.value,t:f.t.value});S.endMsg=1;go('badge-public')},
  endreq(){closeModal();toast('Demande d\'endossement envoyée')},
- review(f){const d=f.querySelector('input[name=dec]:checked').value;if(d!=='ok'&&!f.com.value.trim()){f.com.focus();f.com.setCustomValidity('Un commentaire est nécessaire');f.com.reportValidity();return}const r=S.reviews.find(x=>x.id===S.review);r.status='done';r.dec=d;toast(d==='ok'?'Validation enregistrée':d==='more'?'Complément demandé':'Décision envoyée avec votre commentaire');go('revues')},
+ review(f){const d=f.querySelector('input[name=dec]:checked').value;if(d!=='ok'&&!f.com.value.trim()){f.com.focus();f.com.setCustomValidity('Un commentaire est nécessaire pour expliquer votre décision');f.com.reportValidity();f.com.setCustomValidity('');return}const r=S.reviews.find(x=>x.id===S.review);r.status='done';r.dec=d;S.revMsg={who:r.who,b:r.b,d};const nx=S.reviews.find(x=>x.status==='todo');if(nx)S.review=nx.id;render(true);document.getElementById('revmsg')?.focus()},
  invclaim(){closeModal();toast('Invitations à revendiquer envoyées')},
  loc(f){const ci=COM.findIndex(x=>x[0].toLowerCase()===f.com.value.trim().toLowerCase());if(f.com.value.trim()&&ci<0){f.com.setCustomValidity('Choisissez une commune de la liste');f.com.reportValidity();return}
   const was=S.loc.consent;S.loc.com=ci;S.loc.prec=f.querySelector('input[name=prec]:checked').value;S.loc.consent=f.consent.checked&&ci>=0;S.loc.pods=f.pods.checked;S.loc.hide=[...f.querySelectorAll('input[name=hide]:checked')].map(x=>x.value);
   if(S.loc.consent&&!was)S.loc.date=new Date().toLocaleDateString('fr-FR');toast(S.loc.consent?'Localisation enregistrée':'Enregistré : vous n\'apparaissez pas sur la carte');S.mapF='pod';go('carte')},
  kwadd(f){const l=f.l.value.trim();if(!l)return;if(S.kw.some(k=>k.l.toLowerCase()===l.toLowerCase())){f.l.setCustomValidity('Ce mot-clé existe déjà');f.l.reportValidity();f.l.setCustomValidity('');return}S.kw.push({id:'k'+Date.now(),l,t:f.t.value});toast('Mot-clé « '+l+' » ajouté');render(true)},
  kwren(f){const k=kwById(f.dataset.id);if(k)k.l=f.l.value.trim()||k.l;closeModal();toast('Mot-clé renommé');render(true)},
+ quicknb(f){S.nb.n=f.n.value.trim();S.nb.cat=f.cat.value;S.nb.crit=f.crit.value;S.nb.top=S.nb.top&&S.dupOf?S.nb.top:S.nb.n.toUpperCase().slice(0,14);S.nb.desc=S.nb.desc||S.nb.crit.split('\n')[0];S.dupOf=null;A.pubnb({dataset:{st:'publie'}})},
  invite(f){toast('Invitation envoyée');f.reset()}
 };
 document.addEventListener('click',e=>{
+ if(!e.target.closest('#tip,.gl'))hideTip();
  const el=e.target.closest('[data-go],[data-act],[data-tab],[data-inv]');if(!el)return;
  if(el.dataset.badge)S.badge=el.dataset.badge;
  if(el.dataset.tab){S.podTab=el.dataset.tab;render();return}
@@ -977,14 +1062,16 @@ document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.nbr){const r=el.dataset.nbr;S.nb.rights=el.checked?[...new Set([...S.nb.rights,r])]:S.nb.rights.filter(x=>x!==r);sideUp()}});
 const sideUp=()=>{const d=$('#cbside');if(d)d.innerHTML=cbSide()};
 document.addEventListener('input',e=>{const el=e.target;
+ if(el.closest&&el.closest('[data-form=quicknb]')&&el.name==='n'){S.nb.n=el.value;if(!S.dupOf)S.nb.top=el.value.toUpperCase().slice(0,14);const q=$('#qprev');if(q)q.innerHTML=nbPrev(S.nb,180);return}
  if(el.dataset.nb&&el.type!=='radio'&&el.tagName!=='SELECT'){S.nb[el.dataset.nb]=el.type==='number'?Math.max(1,+el.value||1):el.value;sideUp()}
 
  if(el.dataset.code&&el.value){el.nextElementSibling?.focus()}
- if(el.name==='com')el.setCustomValidity('')});
+ if(el.name==='com')el.setCustomValidity('');
+ if(el.dataset.evid!==undefined){const e=S.evid[+el.dataset.evid];if(e&&e.err){e.err='';el.removeAttribute('aria-invalid');el.closest('div[style]')?.style.setProperty('border-color','var(--line)');document.getElementById('everr'+el.dataset.evid)?.remove()}}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(F[f.dataset.form])F[f.dataset.form](f)});
-document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-act]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A[g.dataset.act](g);return}if(e.key==='Escape'){closeModal();A.closedrawer()}});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-act]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A[g.dataset.act](g);return}if(e.key==='Escape'){const o=document.querySelector('.gl[aria-expanded=true]');hideTip();if(o)o.focus();closeModal();A.closedrawer()}});
 $('#devbtn').addEventListener('click',()=>{const d=$('#drawer');d.classList.toggle('open');$('#devbtn').setAttribute('aria-expanded',d.classList.contains('open'))});
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',()=>render());
 render();
 }
 </script>
