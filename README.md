@@ -2,6 +2,8 @@
 
 Prototype HTML de la nouvelle plateforme ORCA (Open Recognition Community App, [orcapods.org](https://orcapods.org)). Il montre au développeur tous les écrans et les enchaînements d'actions.
 
+**En ligne : https://misterppqx.github.io/reconnaissance/**
+
 ## Lancer
 
 Ouvrir `index.html` dans un navigateur. Il n'y a ni dépendance ni build : un seul fichier HTML, CSS et JavaScript, avec la police Figtree chargée depuis Google Fonts.
