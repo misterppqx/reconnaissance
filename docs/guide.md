@@ -4,7 +4,7 @@ Guide pour le développeur et l'UX designer qui reprennent le prototype. Reconna
 
 - Prototype en ligne : https://misterppqx.github.io/reconnaissance/ (commencer par `#index`)
 - Liste des 52 écrans : [README](../README.md)
-- Captures : [`docs/captures/`](captures/), prises sur le prototype (1440 × 900)
+- Captures : [`docs/captures/`](captures/), prises sur le prototype (1440 × 900) avec `capture=1`
 
 ## 1. La plateforme
 
@@ -17,7 +17,7 @@ Une communauté se réunit dans un **pod**, se reconnaît par des **badges** vé
 | Positionnement | Auto-déclaré, sans évaluation : intéressé·e, j'explore, je pratique, je soutiens. Les membres peuvent se positionner sans revendiquer de badge : ce n'est pas un badge partiel. Proposé après le premier badge. | `#positionnement` |
 | Revendication et revue | Accès : libre, sur invitation, badge prérequis. Revue : aucune, pairs habilités, détenteurs d'un badge précis. Preuve : obligatoire, facultative, non demandée. | `#revendiquer`, `#revues`, `#revue` |
 | Endossement | Après la délivrance, un témoignage, par un membre ou non. Distinct de la validation, qui a lieu avant. | `#badge-public`, `#endosser` |
-| Open Badges 3.0 | Credential signé ; portefeuille externe, URL publique, LinkedIn. Le titulaire documente son badge (récit, preuves, visibilité par élément). | `#partage`, `#documenter` |
+| Open Badges 3.0 | Credential signé ; portefeuille externe, URL publique, LinkedIn. Le lien de documentation des critères devient `criteria.id`. Le titulaire documente son badge (récit, preuves, visibilité par élément). | `#partage`, `#documenter` |
 | Mots-clés | Liste définie par l'animation, maximum par membre, vue des membres qui partagent un mot-clé. | `#mes-mots-cles`, `#mot-cle`, `#mots-cles-gestion` |
 | Carte | Commune choisie dans une liste, jamais d'adresse ; consentement décoché par défaut ; seuil d'anonymat. | `#carte`, `#ma-localisation` |
 
@@ -44,6 +44,7 @@ Le tiroir **Écrans** permet de passer d'une personne à l'autre. Le prototype d
   - Seuls les badges de la catégorie Rôles confèrent des droits ; sans eux, les actions correspondantes n'apparaissent pas.
   - Commentaire obligatoire quand on ne valide pas ; nombre de validations requis fixé par badge.
 - **Documentation des critères** : chaque badge peut pointer vers une page externe (YesWiki ou autre plateforme de ressources) où la communauté de pratique documente le badge : ressources, liens, discussions sur les critères. Exportée dans Open Badges 3.0 comme `achievement.criteria.id`, à côté de `criteria.narrative`. Affichée sur la fiche et la page publique comme « Documentation de la pratique », avec la mention qu'on quitte la plateforme.
+- **Import Figma** : chaque écran s'ouvre aussi à `#ecran?role=…&badge=…&claim=1&capture=1`. `role` fixe la personne simulée (invite, membre, eval, anim, visiteur), `badge` le badge affiché, `claim=1` crée une revendication en cours, `capture=1` masque le tiroir, les messages flottants et les animations. Les 54 URL (51 écrans et 3 variantes) sont dans [`figma-urls.md`](figma-urls.md) et [`figma-urls.csv`](figma-urls.csv), pour le plugin html.to.design.
 - **Preuves** : dans le PoC, uniquement une URL typée (page, document, image, audio, vidéo, le type sert à l'affichage) ou un texte. Aucun fichier n'est stocké. Photo de profil, image de badge et import CSV ne sont pas des preuves.
 - **États d'erreur** (catalogue `#erreurs`) : invitation expirée, lien magique expiré (15 min, usage unique), code incorrect, adresse inconnue, preuve invalide ou vide, erreur réseau (brouillon conservé, Réessayer), commentaire manquant, badge révoqué, auto-endossement bloqué.
 - **Données** : hébergement en Europe, consentement explicite, export des données, quitter un pod, supprimer son compte (`#parametres`), localisation à la commune, connexion sans mot de passe.
