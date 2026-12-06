@@ -24,7 +24,7 @@ h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;color:var(--ink)}
 h2{font-size:clamp(22px,2.6vw,28px);font-weight:800}
 h3{font-size:18px;font-weight:700}
 p{margin:0}
-.wrap{max-width:1040px;margin:0 auto;padding:0 max(3vw,14px)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(3vw,14px);overflow-x:clip}
 /* header */
 .top{display:flex;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap}
 .logo{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left}
@@ -112,7 +112,7 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 .cat h3 small{font-weight:500;color:var(--muted);font-size:14px}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--line);margin:24px 0 8px;overflow-x:auto}
-.tabs button{border:0;background:none;padding:12px 16px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap;min-height:44px}
+.tabs button{flex:none;border:0;background:none;padding:12px 16px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap;min-height:44px}
 .tabs button.on{color:var(--navy);border-color:var(--navy)}
 .hero{background:linear-gradient(150deg,#245494,#12305a);color:#fff;border-radius:28px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;position:relative;overflow:hidden}
 .hero h1{color:#fff}.hero p{color:#dbe5f4}
@@ -140,7 +140,7 @@ footer button{background:none;border:0;color:var(--ink);cursor:pointer;padding:6
 #app>.screen{animation:enter .38s cubic-bezier(.2,.7,.2,1)}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .slide{animation:slide .35s cubic-bezier(.2,.7,.2,1)}
-@keyframes slide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .pop{animation:pop .9s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{0%{transform:scale(.3) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
 .badgewrap{position:relative;display:grid;place-items:center}
@@ -178,7 +178,8 @@ footer button{background:none;border:0;color:var(--ink);cursor:pointer;padding:6
 .prog i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .6s}
 .venn{position:relative;height:300px;max-width:520px;margin:0 auto}
 .venn .c{position:absolute;border-radius:50%;display:grid;place-items:start center;padding-top:22px;font-weight:700;font-size:14px;text-align:center}
-@media(max-width:760px){.grid2,.hero{grid-template-columns:minmax(0,1fr)}.hero .badgewrap{justify-self:center}.nav{order:3;width:100%;margin-left:0}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}#devbtn b{display:none}}
+@media(max-width:600px){table.stk thead{display:none}table.stk tr{display:grid;padding:10px 4px;border-bottom:1px solid var(--line)}table.stk td{display:flow-root;border:0;padding:3px 8px 3px 8.5em;text-align:left!important}table.stk td::before{content:attr(data-l);float:left;width:8em;margin-left:-8em;font-size:13px;color:var(--muted);font-weight:700}table.stk td:first-child{padding-left:8px}table.stk td:first-child::before,table.stk td:last-child::before{display:none}table.stk td:last-child{padding-left:8px}}
+@media(max-width:760px){.grid2,.hero{grid-template-columns:minmax(0,1fr)!important}.grid2>*{justify-self:stretch}.grid2>.badgewrap,.grid2>div>.badgewrap{justify-self:center}.hero .badgewrap{justify-self:center}.nav{order:3;width:100%;margin-left:0}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}#devbtn b{display:none}.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav button{flex:none}.top{gap:10px}.pill{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -693,7 +694,7 @@ def('badges-bibliotheque','Créer et gérer un badge (rôle requis)','Bibliothè
  return `${back('pod','Retour au pod')}<div class="row" style="justify-content:space-between;margin:6px 0 8px"><h1>Badges du pod</h1>${anim?`<button class="btn p" data-act="newnb">+ Créer un badge</button>`:''}</div>
  ${anim?`<p class="note info" style="margin-bottom:16px">${ic('key',14)} Vous pouvez créer des badges grâce à votre badge « Animateur·rice de communauté ».</p>`:`<p class="note" style="margin-bottom:16px">Rôle simulé « membre » : le bouton « Créer un badge » et la gestion n'apparaissent qu'avec un badge donnant le droit de créer. Changez le rôle dans le tiroir Écrans.</p>`}
  <div class="row" style="margin-bottom:14px">${[['all','Tous'],...CATS.map(c=>[c[0],c[1]]),['brouillon','Brouillons'],['archive','Archivés']].map(([k,l])=>`<button class="chip ${f===k?'b':''}" style="cursor:pointer;min-height:36px" data-act="libf" data-f="${k}">${l}</button>`).join('')}</div>
- <section class="card sm" style="padding:0"><div class="scroll"><table><thead><tr><th>Badge</th><th>Catégorie</th><th>Accès</th><th>Revue</th><th style="text-align:right">Détenteurs</th><th>Statut</th><th><span class="sr">Action</span></th></tr></thead><tbody>
+ <section class="card sm" style="padding:0"><div class="scroll"><table class="stk"><thead><tr><th>Badge</th><th>Catégorie</th><th>Accès</th><th>Revue</th><th style="text-align:right">Détenteurs</th><th>Statut</th><th><span class="sr">Action</span></th></tr></thead><tbody>
  ${L.map(b=>`<tr><td><span class="row" style="flex-wrap:nowrap">${badge(b,40,{grey:b.status==='archive'})}<b>${esc(b.n)}</b></span></td><td>${CATS.find(c=>c[0]===b.cat)[1]}</td><td class="small">${ACC[b.acc]}</td><td class="small">${esc(revTxt(b))}</td><td style="text-align:right">${b.holders}</td><td>${st(b)}</td><td><button class="btn" style="min-height:40px;padding:6px 12px" data-go="${anim?'badge-gere':'badge'}" data-badge="${b.id}">${anim?'Gérer':'Voir'}</button></td></tr>`).join('')||`<tr><td colspan="7" class="muted">Aucun badge dans ce filtre.</td></tr>`}
  </tbody></table></div></section>`});
 
@@ -782,7 +783,7 @@ def('campagne','Animation (rôle requis)','Campagne CSV : vérifier et envoyer',
  return `${back('inviter','Changer de fichier')}<section class="card"><div class="eyebrow">Campagne CSV · invitations-automne.csv</div><h1 style="margin:10px 0 18px">${S.sent?'Campagne envoyée':'Vérifier avant envoi'}</h1>
  ${S.sent?`<div class="stack" style="max-width:620px">${[['Envoyées',118,118],['Ouvertes',64,118],['Ont rejoint',23,118]].map(([l,v,m])=>`<div><div class="row" style="justify-content:space-between"><b>${l}</b><span>${v} / ${m}</span></div><div class="prog"><i style="width:${v/m*100}%"></i></div></div>`).join('')}<p class="small muted">Relance automatique proposée après 7 jours pour les invitations non ouvertes.</p><div class="row"><button class="btn" data-act="toast" data-msg="Relance programmée">Relancer les non-ouvertes</button><button class="btn p" data-go="pod">Retour au pod</button></div></div>`
  :`<div class="row" style="margin-bottom:16px"><span class="chip g">118 valides</span><span class="chip y">3 doublons ignorés</span><span class="chip r">2 adresses invalides</span><span class="chip">Limite : 500 par lot</span></div>
- <div class="scroll"><table><thead><tr><th>E-mail</th><th>Prénom</th><th>Nom</th><th>Badge proposé</th><th>Statut</th></tr></thead><tbody>${R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]||'<span class="muted">—</span>'}</td><td>${r[4]==='ok'?'<span class="chip g">OK</span>':r[4]==='dup'?'<span class="chip y">Doublon</span>':'<span class="chip r">Invalide</span>'}</td></tr>`).join('')}</tbody></table></div>
+ <div class="scroll"><table class="stk"><thead><tr><th>E-mail</th><th>Prénom</th><th>Nom</th><th>Badge proposé</th><th>Statut</th></tr></thead><tbody>${R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]||'<span class="muted">—</span>'}</td><td>${r[4]==='ok'?'<span class="chip g">OK</span>':r[4]==='dup'?'<span class="chip y">Doublon</span>':'<span class="chip r">Invalide</span>'}</td></tr>`).join('')}</tbody></table></div>
  <p class="tiny muted" style="margin:8px 0 18px">6 premières lignes sur 123</p>
  <label class="f" style="max-width:680px">Message commun <textarea>Bonjour {prenom}, rejoignez le pod ${POD.name} pour faire reconnaître vos pratiques.</textarea><span class="hint">Variables : {prenom}, {nom}, {badge}</span></label>
  <div class="row" style="margin-top:18px"><button class="btn p" data-act="sendcsv">Envoyer 118 invitations</button><button class="btn" data-go="invitation">Aperçu de l'invitation</button></div>`}</section>`});
@@ -790,7 +791,7 @@ def('campagne','Animation (rôle requis)','Campagne CSV : vérifier et envoyer',
 def('membres','Animation (rôle requis)','Membres et rôles','Liste des membres, rôles détenus, attribution d\'un rôle par invitation à revendiquer un badge de rôle.',[['Attribuer un rôle','modale'],['Inviter','inviter']],()=>`
  ${back('pod','Retour au pod')}<div class="row" style="justify-content:space-between;margin:6px 0 18px"><h1>Membres et rôles</h1><button class="btn p" data-go="inviter">${ic('mail')} Inviter</button></div>
  <p class="note info" style="margin-bottom:16px">Les droits circulent à travers les badges de rôle plutôt que par des comptes administrateurs.</p>
- <section class="card sm" style="padding:0"><div class="scroll"><table><thead><tr><th>Membre</th><th>Rôles</th><th>Badges</th><th>Arrivée</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${PEOPLE.map((p,i)=>`<tr><td><span class="row" style="flex-wrap:nowrap">${av(p[0],p[1],34)} <b>${p[0]}</b></span></td><td>${p[2]==='Membre'?'<span class="muted">—</span>':`<span class="chip b">${p[2]}</span>`}</td><td>${3+p[0].length%5}</td><td style="white-space:nowrap">${['mars','avr.','juin','sept.','oct.','nov.','nov.','déc.'][i]} 2026</td><td><button class="btn" style="min-height:40px;padding:6px 12px" data-act="modal" data-m="role" data-who="${p[0]}">Attribuer un rôle</button></td></tr>`).join('')}</tbody></table></div></section>`);
+ <section class="card sm" style="padding:0"><div class="scroll"><table class="stk"><thead><tr><th>Membre</th><th>Rôles</th><th>Badges</th><th>Arrivée</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${PEOPLE.map((p,i)=>`<tr><td><span class="row" style="flex-wrap:nowrap">${av(p[0],p[1],34)} <b>${p[0]}</b></span></td><td>${p[2]==='Membre'?'<span class="muted">—</span>':`<span class="chip b">${p[2]}</span>`}</td><td>${3+p[0].length%5}</td><td style="white-space:nowrap">${['mars','avr.','juin','sept.','oct.','nov.','nov.','déc.'][i]} 2026</td><td><button class="btn" style="min-height:40px;padding:6px 12px" data-act="modal" data-m="role" data-who="${p[0]}">Attribuer un rôle</button></td></tr>`).join('')}</tbody></table></div></section>`);
 
 def('metapods','Espace membre','MetaPods','Un pod peut appartenir à plusieurs MetaPods (territorial, thématique, réseau de pratique) : aucune arborescence unique.',[['Rejoindre un MetaPod','toast'],['Retour','pod']],()=>`
  ${back('pod','Retour au pod')}<h1 style="margin:6px 0 8px">MetaPods</h1><p class="muted" style="margin-bottom:22px">Relier sans enfermer : plusieurs appartenances, aucune arborescence unique.</p>
@@ -828,6 +829,7 @@ function render(keep){
  document.title=s.t+' · Prototype ORCA';
  $('#devcur').textContent=String(Object.keys(SC).indexOf(id)+1).padStart(2,'0')+' · '+id;
  drawer();
+ document.querySelectorAll('table.stk').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
  if(!keep)window.scrollTo({top:0,behavior:'instant'});
 }
 function drawer(){
