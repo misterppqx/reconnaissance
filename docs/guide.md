@@ -1,0 +1,58 @@
+# Reconnaissance · guide de présentation
+
+Guide pour le développeur et l'UX designer qui reprennent le prototype. Reconnaissance est le nom de la plateforme ; ORCA (Open Recognition Community App) est le projet qui la porte.
+
+- Prototype en ligne : https://misterppqx.github.io/reconnaissance/ (commencer par `#index`)
+- Liste des 52 écrans : [README](../README.md)
+- Captures : [`docs/captures/`](captures/), prises sur le prototype (1440 × 900)
+
+## 1. La plateforme
+
+Une communauté se réunit dans un **pod**, se reconnaît par des **badges** vérifiables, et chacun les emporte où il veut.
+
+| Concept | En bref | Écrans |
+|---|---|---|
+| Pod | Une mission, des badges, des membres, des règles, une carte. Quatre catégories de départ : Engagement, Rôles, Pratiques, Projets. Un pod peut appartenir à plusieurs MetaPods, sans arborescence unique. | `#pod`, `#metapods` |
+| Badge | Critères, conditions d'accès, revue éventuelle. Délivré, vérifiable, exportable. Les badges de rôle donnent des droits (créer, inviter, examiner). | `#badge` |
+| Positionnement | Auto-déclaré, sans évaluation : intéressé·e, j'explore, je pratique, je soutiens. Proposé après le premier badge. | `#positionnement` |
+| Revendication et revue | Accès : libre, sur invitation, badge prérequis. Revue : aucune, pairs habilités, détenteurs d'un badge précis. Preuve : obligatoire, facultative, non demandée. | `#revendiquer`, `#revues`, `#revue` |
+| Endossement | Après la délivrance, un témoignage, par un membre ou non. Distinct de la validation, qui a lieu avant. | `#badge-public`, `#endosser` |
+| Open Badges 3.0 | Credential signé ; portefeuille externe, URL publique, LinkedIn. Le titulaire documente son badge (récit, preuves, visibilité par élément). | `#partage`, `#documenter` |
+| Mots-clés | Liste définie par l'animation, maximum par membre, vue des membres qui partagent un mot-clé. | `#mes-mots-cles`, `#mot-cle`, `#mots-cles-gestion` |
+| Carte | Commune choisie dans une liste, jamais d'adresse ; consentement décoché par défaut ; seuil d'anonymat. | `#carte`, `#ma-localisation` |
+
+## 2. Les cinq parcours
+
+| Personne | Rôle | Objectif | Écrans | Cible |
+|---|---|---|---|---|
+| Sacha Bernard | Invité·e | Recevoir un premier badge | `#invitation` › `#connexion` › `#verif-email` › `#bienvenue` | Moins de 2 min, 3 à 4 actions |
+| Camille Martin | Membre | Revendiquer avec preuves, puis partager | `#revendiquer` › `#revendication-envoyee` › `#partage` | Revendication sur un seul écran |
+| Dominique Roux | Évaluateur·rice | Examiner les demandes à la suite | `#revues` › `#revue` | Décider sans changer d'écran |
+| Alix Lambert | Animateur·rice | Créer ou dupliquer un badge en mode rapide | `#badges-bibliotheque` › `#badge-rapide` › `#badge-gere` | Un badge en quatre champs |
+| Claude Petit | Visiteur·se sans compte | Endosser un badge | `#badge-public` › `#endosser` | 2 écrans, sans compte |
+
+Le tiroir **Écrans** permet de passer d'une personne à l'autre. Le prototype démarre avec Sacha.
+
+## 3. Pour le développeur
+
+- **Un seul fichier** `index.html` (HTML, CSS, JS), sans dépendance ni build ; Figtree depuis Google Fonts.
+- **Routage par hash** : chaque écran est déclaré par `def(id, groupe, titre, description, actions, rendu)` et s'ouvre à `#id`. `hashchange` relance le rendu ; une adresse inconnue mène à `#introuvable`.
+- **Tiroir Écrans** : actions de l'écran courant et leur destination, rôle simulé, simulation d'erreur réseau, réinitialisation.
+- **Règles métier**
+  - Pas d'auto-endossement : le titulaire ne peut pas endosser son badge, il peut demander un endossement.
+  - Les règles d'accès, de revue et de droits restent internes à ORCA : elles ne sont pas exportées dans le credential Open Badges.
+  - Seuls les badges de la catégorie Rôles confèrent des droits ; sans eux, les actions correspondantes n'apparaissent pas.
+  - Commentaire obligatoire quand on ne valide pas ; nombre de validations requis fixé par badge.
+- **Preuves** : dans le PoC, uniquement une URL typée (page, document, image, audio, vidéo, le type sert à l'affichage) ou un texte. Aucun fichier n'est stocké. Photo de profil, image de badge et import CSV ne sont pas des preuves.
+- **États d'erreur** (catalogue `#erreurs`) : invitation expirée, lien magique expiré (15 min, usage unique), code incorrect, adresse inconnue, preuve invalide ou vide, erreur réseau (brouillon conservé, Réessayer), commentaire manquant, badge révoqué, auto-endossement bloqué.
+- **Données** : hébergement en Europe, consentement explicite, export des données, quitter un pod, supprimer son compte (`#parametres`), localisation à la commune, connexion sans mot de passe.
+
+## 4. Pour l'UX designer
+
+- **Charte** : crème `#f6f0e4` (fond), bleu nuit `#1d4a86` (action principale, liens), or `#e0a82e` (anneau des badges, accents ; en texte `#845a00`), encre `#12213d` (texte). Police **Figtree**. Cartes à coins de 28 px, boutons de 14 px, badges ronds or et bleu nuit.
+- **Accessibilité** : focus visible (contour 3 px `#12305a` avec halo blanc), contraste 4,5:1 pour le texte, cibles d'au moins 44 px (boutons 48 px, 60 px pour l'action principale), texte et champs à 16 px minimum, erreurs annoncées, bouton Accessibilité dans l'en-tête.
+- **Glossaire** : les termes du projet sont conservés ; chaque terme souligné en pointillé ouvre une info-bulle qui renvoie à `#glossaire`.
+- **Une action principale par écran** : un seul bouton plein ; le reste en secondaire ou en lien.
+- **Parcours court** : le badge d'abord, en moins de 2 minutes ; profil, positionnement et mots-clés ensuite, en facultatif. Badge d'événement : un QR code, un écran, sans compte.
+
+Les noms, chiffres et badges de pratique sont des données d'exemple.
