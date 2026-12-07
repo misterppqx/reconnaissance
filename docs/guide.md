@@ -1,6 +1,6 @@
 # Reconnaissance · guide de présentation
 
-Guide pour le développeur et l'UX designer qui reprennent le prototype. La plateforme s'appelle Reconnaissance et repose sur ORCA (Open Recognition Community App, [orcapods.org](https://orcapods.org)).
+Guide pour le développeur et l'UX designer qui reprennent le prototype. La plateforme s'appelle **Reconnaissance**. Elle repose sur ORCA (Open Recognition Community App).
 
 - Prototype en ligne : https://misterppqx.github.io/reconnaissance/ (commencer par `#index`)
 - Liste des 52 écrans : [README](../README.md)
