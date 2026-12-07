@@ -1,6 +1,6 @@
 # Reconnaissance · prototype cliquable
 
-Prototype HTML de **Reconnaissance**, la nouvelle plateforme de reconnaissance ouverte d'ORCA (Open Recognition Community App, [orcapods.org](https://orcapods.org)). Il montre au développeur et à l'UX designer tous les écrans et les enchaînements d'actions.
+Prototype HTML de **Reconnaissance**, la plateforme de reconnaissance ouverte qui repose sur ORCA (Open Recognition Community App, [orcapods.org](https://orcapods.org)). Il montre au développeur et à l'UX designer tous les écrans et les enchaînements d'actions.
 
 **En ligne : https://misterppqx.github.io/reconnaissance/**
 
@@ -89,7 +89,7 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 | # | Écran | Adresse | Description |
 |---|---|---|---|
 | 10 | Fiche badge | `#badge` | Description, critères, conditions d'accès (libre / invitation / badge préalable) et de revue (aucune / pairs / évaluateurs reconnus), droits conférés pour les rôles, détenteurs. |
-| 11 | Revendiquer un badge | `#revendiquer` | Un seul écran : récit, preuves par URL (page, document, image, audio, vidéo) ou en texte, choix des pairs habilités, envoi. Aucun fichier n'est stocké par ORCA (PoC). États d'erreur : lien invalide, preuve vide, erreur réseau (brouillon conservé, Réessayer). |
+| 11 | Revendiquer un badge | `#revendiquer` | Un seul écran : récit, preuves par URL (page, document, image, audio, vidéo) ou en texte, choix des pairs habilités, envoi. Aucun fichier n'est stocké par Reconnaissance (PoC). États d'erreur : lien invalide, preuve vide, erreur réseau (brouillon conservé, Réessayer). |
 | 12 | Suivi de la revendication | `#revendication-envoyee` | Statut en direct : envoyée, en revue (n / N validations), délivrée. Un bouton de démo simule la validation. |
 
 ### Portefeuille et partage

@@ -1,6 +1,6 @@
 # Reconnaissance · guide de présentation
 
-Guide pour le développeur et l'UX designer qui reprennent le prototype. Reconnaissance est le nom de la plateforme ; ORCA (Open Recognition Community App) est le projet qui la porte.
+Guide pour le développeur et l'UX designer qui reprennent le prototype. La plateforme s'appelle Reconnaissance et repose sur ORCA (Open Recognition Community App, [orcapods.org](https://orcapods.org)).
 
 - Prototype en ligne : https://misterppqx.github.io/reconnaissance/ (commencer par `#index`)
 - Liste des 52 écrans : [README](../README.md)
@@ -40,7 +40,7 @@ Le tiroir **Écrans** permet de passer d'une personne à l'autre. Le prototype d
 - **Tiroir Écrans** : actions de l'écran courant et leur destination, rôle simulé, simulation d'erreur réseau, réinitialisation.
 - **Règles métier**
   - Pas d'auto-endossement : le titulaire ne peut pas endosser son badge, il peut demander un endossement.
-  - Les règles d'accès, de revue et de droits restent internes à ORCA : elles ne sont pas exportées dans le credential Open Badges.
+  - Les règles d'accès, de revue et de droits restent internes à Reconnaissance : elles ne sont pas exportées dans le credential Open Badges.
   - Seuls les badges de la catégorie Rôles confèrent des droits ; sans eux, les actions correspondantes n'apparaissent pas.
   - Commentaire obligatoire quand on ne valide pas ; nombre de validations requis fixé par badge.
 - **Documentation des critères** : chaque badge peut pointer vers une page externe (YesWiki ou autre plateforme de ressources) où la communauté de pratique documente le badge : ressources, liens, discussions sur les critères. Exportée dans Open Badges 3.0 comme `achievement.criteria.id`, à côté de `criteria.narrative`. Affichée sur la fiche et la page publique comme « Documentation de la pratique », avec la mention qu'on quitte la plateforme.
