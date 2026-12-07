@@ -41,15 +41,17 @@ n,ecran,titre,groupe,role,url
 40,cb-droits,Créer un badge · 7. Droits liés,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#cb-droits?role=anim&capture=1
 41,cb-recap,Créer un badge · 8. Récapitulatif et publication,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#cb-recap?role=anim&capture=1
 42,badge-gere,Gérer un badge publié,Créer et gérer un badge (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#badge-gere?role=anim&capture=1
-43,inviter,Inviter des membres,Animation (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#inviter?role=anim&capture=1
-44,campagne,Campagne CSV : vérifier et envoyer,Animation (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#campagne?role=anim&capture=1
-45,membres,Membres et rôles,Animation (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#membres?role=anim&capture=1
-46,metapods,MetaPods,Espace membre,Membre (Camille),https://misterppqx.github.io/reconnaissance/#metapods?role=membre&capture=1
-47,err-invitation,Invitation expirée,États d'erreur,Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#err-invitation?role=invite&capture=1
-48,err-lien,Lien magique expiré,États d'erreur,Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#err-lien?role=invite&capture=1
-49,introuvable,Page introuvable,États d'erreur,Membre (Camille),https://misterppqx.github.io/reconnaissance/#introuvable?role=membre&capture=1
-50,badge-revoque,Badge révoqué (page publique),États d'erreur,Visiteur·se sans compte (Claude),https://misterppqx.github.io/reconnaissance/#badge-revoque?role=visiteur&capture=1
-51,erreurs,Catalogue des états d'erreur,États d'erreur,Membre (Camille),https://misterppqx.github.io/reconnaissance/#erreurs?role=membre&capture=1
+43,badge-annonce,Écrire aux personnes concernées par un badge,Créer et gérer un badge (rôle requis),Gardien·ne du badge (Noé),https://misterppqx.github.io/reconnaissance/#badge-annonce?role=gard&badge=couverts&capture=1
+44,inviter,Inviter des membres,Animation (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#inviter?role=anim&capture=1
+45,campagne,Campagne CSV : vérifier et envoyer,Animation (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#campagne?role=anim&capture=1
+46,membres,Membres et rôles,Animation (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#membres?role=anim&capture=1
+47,metapods,MetaPods,Espace membre,Membre (Camille),https://misterppqx.github.io/reconnaissance/#metapods?role=membre&capture=1
+48,err-invitation,Invitation expirée,États d'erreur,Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#err-invitation?role=invite&capture=1
+49,err-lien,Lien magique expiré,États d'erreur,Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#err-lien?role=invite&capture=1
+50,introuvable,Page introuvable,États d'erreur,Membre (Camille),https://misterppqx.github.io/reconnaissance/#introuvable?role=membre&capture=1
+51,badge-revoque,Badge révoqué (page publique),États d'erreur,Visiteur·se sans compte (Claude),https://misterppqx.github.io/reconnaissance/#badge-revoque?role=visiteur&capture=1
+52,erreurs,Catalogue des états d'erreur,États d'erreur,Membre (Camille),https://misterppqx.github.io/reconnaissance/#erreurs?role=membre&capture=1
 V1,pod,Page du pod (vue animation),Espace membre,Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#pod?role=anim&capture=1
 V2,badge-public,Page publique du badge (vue titulaire),Portefeuille et partage,Membre (Camille),https://misterppqx.github.io/reconnaissance/#badge-public?role=membre&badge=membre&capture=1
 V3,endosser,Endosser : blocage de son propre badge,Portefeuille et partage,Membre (Camille),https://misterppqx.github.io/reconnaissance/#endosser?role=membre&badge=membre&capture=1
+V4,badge-gere,Gérer un badge (vue gardien·ne),Créer et gérer un badge (rôle requis),Gardien·ne du badge (Noé),https://misterppqx.github.io/reconnaissance/#badge-gere?role=gard&badge=couverts&capture=1
