@@ -3,7 +3,7 @@
 Guide pour le développeur et l'UX designer qui reprennent le prototype. La plateforme s'appelle **Reconnaissance**. Elle repose sur ORCA (Open Recognition Community App).
 
 - Prototype en ligne : https://misterppqx.github.io/reconnaissance/ (commencer par `#index`)
-- Liste des 52 écrans : [README](../README.md)
+- Liste des 53 écrans : [README](../README.md)
 - Captures : [`docs/captures/`](captures/), prises sur le prototype (1440 × 900) avec `capture=1`
 
 ## 1. La plateforme
@@ -21,7 +21,7 @@ Une communauté se réunit dans un **pod**, se reconnaît par des **badges** vé
 | Mots-clés | Liste définie par l'animation, maximum par membre, vue des membres qui partagent un mot-clé. | `#mes-mots-cles`, `#mot-cle`, `#mots-cles-gestion` |
 | Carte | Commune choisie dans une liste, jamais d'adresse ; consentement décoché par défaut ; seuil d'anonymat. | `#carte`, `#ma-localisation` |
 
-## 2. Les cinq parcours
+## 2. Les six parcours
 
 | Personne | Rôle | Objectif | Écrans | Cible |
 |---|---|---|---|---|
@@ -29,6 +29,7 @@ Une communauté se réunit dans un **pod**, se reconnaît par des **badges** vé
 | Camille Martin | Membre | Revendiquer avec preuves, puis partager | `#revendiquer` › `#revendication-envoyee` › `#partage` | Revendication sur un seul écran |
 | Dominique Roux | Évaluateur·rice | Examiner les demandes à la suite | `#revues` › `#revue` | Décider sans changer d'écran |
 | Alix Lambert | Animateur·rice | Créer ou dupliquer un badge en mode rapide | `#badges-bibliotheque` › `#badge-rapide` › `#badge-gere` | Un badge en quatre champs |
+| Noé Fontaine | Gardien·ne du badge | Faire vivre son badge : le mettre à jour, écrire aux personnes concernées | `#accueil` › `#badge-gere` › `#badge-annonce` | Droits sur un seul badge |
 | Claude Petit | Visiteur·se sans compte | Endosser un badge | `#badge-public` › `#endosser` | 2 écrans, sans compte |
 
 Le tiroir **Écrans** permet de passer d'une personne à l'autre. Le prototype démarre avec Sacha.
@@ -42,9 +43,10 @@ Le tiroir **Écrans** permet de passer d'une personne à l'autre. Le prototype d
   - Pas d'auto-endossement : le titulaire ne peut pas endosser son badge, il peut demander un endossement.
   - Les règles d'accès, de revue et de droits restent internes à Reconnaissance : elles ne sont pas exportées dans le credential Open Badges.
   - Seuls les badges de la catégorie Rôles confèrent des droits ; sans eux, les actions correspondantes n'apparaissent pas.
+  - Gardien·ne du badge : désigné·e par l'animation du pod pour un badge précis (plusieurs possibles). Ses droits ne portent que sur ce badge : le modifier (sauf sa catégorie ; chaque modification crée une nouvelle version, les badges déjà délivrés gardent la leur), l'archiver ou le restaurer, inviter à le revendiquer, écrire à ses détenteurs, aux personnes positionnées et aux revendications en cours (`#badge-annonce`). Ni créer, ni dupliquer d'autres badges ; examiner seulement si un autre badge le permet. Les membres voient les gardien·nes sur la fiche du badge et peuvent leur poser une question. Le ou la créateur·rice d'un badge en devient gardien·ne.
   - Commentaire obligatoire quand on ne valide pas ; nombre de validations requis fixé par badge.
 - **Documentation des critères** : chaque badge peut pointer vers une page externe (YesWiki ou autre plateforme de ressources) où la communauté de pratique documente le badge : ressources, liens, discussions sur les critères. Exportée dans Open Badges 3.0 comme `achievement.criteria.id`, à côté de `criteria.narrative`. Affichée sur la fiche et la page publique comme « Documentation de la pratique », avec la mention qu'on quitte la plateforme.
-- **Import Figma** : chaque écran s'ouvre aussi à `#ecran?role=…&badge=…&claim=1&capture=1`. `role` fixe la personne simulée (invite, membre, eval, anim, visiteur), `badge` le badge affiché, `claim=1` crée une revendication en cours, `capture=1` masque le tiroir, les messages flottants et les animations. Les 54 URL (51 écrans et 3 variantes) sont dans [`figma-urls.md`](figma-urls.md) et [`figma-urls.csv`](figma-urls.csv), pour le plugin html.to.design.
+- **Import Figma** : chaque écran s'ouvre aussi à `#ecran?role=…&badge=…&claim=1&capture=1`. `role` fixe la personne simulée (invite, membre, eval, anim, gard, visiteur), `badge` le badge affiché, `claim=1` crée une revendication en cours, `capture=1` masque le tiroir, les messages flottants et les animations. Les 56 URL (52 écrans et 4 variantes) sont dans [`figma-urls.md`](figma-urls.md) et [`figma-urls.csv`](figma-urls.csv), pour le plugin html.to.design.
 - **Preuves** : dans le PoC, uniquement une URL typée (page, document, image, audio, vidéo, le type sert à l'affichage) ou un texte. Aucun fichier n'est stocké. Photo de profil, image de badge et import CSV ne sont pas des preuves.
 - **États d'erreur** (catalogue `#erreurs`) : invitation expirée, lien magique expiré (15 min, usage unique), code incorrect, adresse inconnue, preuve invalide ou vide, erreur réseau (brouillon conservé, Réessayer), commentaire manquant, badge révoqué, auto-endossement bloqué.
 - **Données** : hébergement en Europe, consentement explicite, export des données, quitter un pod, supprimer son compte (`#parametres`), localisation à la commune, connexion sans mot de passe.

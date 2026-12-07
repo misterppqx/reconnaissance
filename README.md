@@ -10,7 +10,7 @@ Ouvrir `index.html` dans un navigateur. Il n'y a ni dépendance ni build : un se
 
 - Chaque écran a sa propre adresse, par exemple `index.html#revendiquer`. Une adresse inconnue mène à la page introuvable.
 - Le bouton **Écrans**, en bas à gauche, ouvre un tiroir qui montre, pour l'écran courant, chaque action et l'écran où elle mène. Il permet aussi de simuler une erreur réseau à l'envoi et de réinitialiser le prototype.
-- Le même tiroir simule cinq rôles, chacun incarné par une personne :
+- Le même tiroir simule six rôles, chacun incarné par une personne :
 
   | Rôle | Personne | Parcours type |
   |---|---|---|
@@ -18,6 +18,7 @@ Ouvrir `index.html` dans un navigateur. Il n'y a ni dépendance ni build : un se
   | Membre | Camille Martin | Revendiquer un badge avec des preuves, le documenter, le partager |
   | Évaluateur·rice | Dominique Roux | Examiner les revendications à la suite |
   | Animateur·rice | Alix Lambert | Inviter, créer ou dupliquer un badge, animer le pod |
+  | Gardien·ne du badge | Noé Fontaine | Faire vivre son badge (Couverts végétaux) : le mettre à jour, l'animer, gérer son cycle de vie, écrire aux personnes concernées |
   | Visiteur·se sans compte | Claude Petit | Endosser un badge en 2 écrans |
 
 - L'écran `#index` présente tous les écrans, les parcours par rôle (avec un bouton pour les jouer) et les parcours principaux.
@@ -28,7 +29,7 @@ Ajoutés après l'identifiant de l'écran, ils servent aux captures et à l'impo
 
 | Paramètre | Valeurs | Effet |
 |---|---|---|
-| `role` | `invite`, `membre`, `eval`, `anim`, `visiteur` | Rôle simulé et personne affichée |
+| `role` | `invite`, `membre`, `eval`, `anim`, `gard`, `visiteur` | Rôle simulé et personne affichée |
 | `badge` | identifiant d'un badge (`couverts`, `membre`, `compost`…) | Badge affiché sur la fiche, la revendication, le partage, la page publique |
 | `claim` | `1` | Crée une revendication en cours pour le badge choisi |
 | `capture` | `1` | Masque le tiroir « Écrans », les messages flottants et les animations |
@@ -49,7 +50,7 @@ Exemple : https://misterppqx.github.io/reconnaissance/#revue?role=eval&capture=1
 
 Les noms, les chiffres, les adresses et les badges de pratique sont des données d'exemple.
 
-## Écrans (52)
+## Écrans (53)
 
 Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 
@@ -82,7 +83,7 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 | 19 | Ma localisation | `#ma-localisation` | Commune choisie dans une liste (jamais d'adresse), précision affichée (commune, département, région), consentement explicite décoché par défaut, visibilité par pod et par badge, retrait à tout moment. |
 | 27 | Notifications | `#notifications` | Invitations, décisions de revue, endossements, nouvelles demandes d'examen. |
 | 28 | Paramètres et données | `#parametres` | Profil, langue, notifications, localisation, export des données (RGPD), quitter un pod, supprimer son compte. |
-| 46 | MetaPods | `#metapods` | Un pod peut appartenir à plusieurs MetaPods (territorial, thématique, réseau de pratique) : aucune arborescence unique. |
+| 47 | MetaPods | `#metapods` | Un pod peut appartenir à plusieurs MetaPods (territorial, thématique, réseau de pratique) : aucune arborescence unique. |
 
 ### Revendication
 
@@ -116,9 +117,9 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 |---|---|---|---|
 | 23 | Badge d'événement : QR code | `#evenement-qr` | Pour un atelier ou un séminaire : l'animation choisit un badge, une période de validité et un nombre maximal, puis projette un QR code (ou partage un lien) qui délivre le badge directement, sans onboarding. |
 | 31 | Créer un pod | `#creer-pod` | Assistant en 6 étapes, « un pod fonctionnel en moins d'une heure » : nom, mission, 4 catégories, positionnement, rôles, invitations. |
-| 43 | Inviter des membres | `#inviter` | Invitation personnelle (avec badge à revendiquer facultatif) ou campagne CSV jusqu'à 500 destinataires par lot. |
-| 44 | Campagne CSV : vérifier et envoyer | `#campagne` | Aperçu de l'import : lignes valides, doublons, adresses invalides ; message ; envoi puis suivi (envoyées, ouvertes, rejoint). |
-| 45 | Membres et rôles | `#membres` | Liste des membres, rôles détenus, attribution d'un rôle par invitation à revendiquer un badge de rôle. |
+| 44 | Inviter des membres | `#inviter` | Invitation personnelle (avec badge à revendiquer facultatif) ou campagne CSV jusqu'à 500 destinataires par lot. |
+| 45 | Campagne CSV : vérifier et envoyer | `#campagne` | Aperçu de l'import : lignes valides, doublons, adresses invalides ; message ; envoi puis suivi (envoyées, ouvertes, rejoint). |
+| 46 | Membres et rôles | `#membres` | Liste des membres, rôles détenus, attribution d'un rôle par invitation à revendiquer un badge de rôle. |
 
 ### Aide
 
@@ -147,23 +148,24 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 | 39 | Créer un badge · 6. Preuves | `#cb-preuves` | Preuve par lien obligatoire, facultative ou non demandée ; nombre minimal de liens ; consignes affichées au demandeur. |
 | 40 | Créer un badge · 7. Droits liés | `#cb-droits` | Seulement pour un badge de la catégorie Rôles : créer des badges, inviter, examiner. Étape sautée pour les autres catégories. |
 | 41 | Créer un badge · 8. Récapitulatif et publication | `#cb-recap` | Résumé de chaque étape (modifiable), aperçu du credential Open Badges 3.0, enregistrement en brouillon ou publication. |
-| 42 | Gérer un badge publié | `#badge-gere` | Après publication : modifier, archiver ou restaurer, inviter des personnes à revendiquer, voir les détenteurs et les revendications en cours, lien de documentation des critères. |
+| 42 | Gérer un badge publié | `#badge-gere` | Réservé à l'animation du pod et aux gardien·nes de ce badge. Modifier, archiver ou restaurer, inviter à revendiquer, écrire aux personnes concernées, désigner les gardien·nes (animation), cycle de vie, personnes positionnées, détenteurs, revendications en cours, lien de documentation des critères. |
+| 43 | Écrire aux personnes concernées par un badge | `#badge-annonce` | Communication du ou de la gardien·ne (ou de l'animation) : destinataires par groupe (détenteurs, personnes positionnées, revendications en cours, co-gardien·nes), objet, message, envoi par notification et e-mail selon les préférences de chacun·e. Aperçu à droite. Erreur si aucun destinataire. |
 
 ### États d'erreur
 
 | # | Écran | Adresse | Description |
 |---|---|---|---|
-| 47 | Invitation expirée | `#err-invitation` | Le lien d'invitation a dépassé sa date de validité (ou a été révoqué par l'animation). On propose de demander une nouvelle invitation, sans perdre le contexte du pod. |
-| 48 | Lien magique expiré | `#err-lien` | Le lien de connexion n'est valable que 15 minutes et une seule fois. Un bouton renvoie un nouveau lien à la même adresse. |
-| 49 | Page introuvable | `#introuvable` | Affiché pour toute adresse inconnue (lien mal copié, page supprimée). Essayez une adresse invalide comme #xyz. |
-| 50 | Badge révoqué (page publique) | `#badge-revoque` | Ce que voit un visiteur qui ouvre le lien public d'un badge révoqué : la révocation est affichée clairement (date, motif court) et le badge ne vérifie plus. |
-| 51 | Catalogue des états d'erreur | `#erreurs` | Tous les cas d'erreur prévus, avec l'écran ou le message correspondant. Les erreurs de formulaire s'affichent sous le champ concerné, avec un texte qui dit comment corriger. |
+| 48 | Invitation expirée | `#err-invitation` | Le lien d'invitation a dépassé sa date de validité (ou a été révoqué par l'animation). On propose de demander une nouvelle invitation, sans perdre le contexte du pod. |
+| 49 | Lien magique expiré | `#err-lien` | Le lien de connexion n'est valable que 15 minutes et une seule fois. Un bouton renvoie un nouveau lien à la même adresse. |
+| 50 | Page introuvable | `#introuvable` | Affiché pour toute adresse inconnue (lien mal copié, page supprimée). Essayez une adresse invalide comme #xyz. |
+| 51 | Badge révoqué (page publique) | `#badge-revoque` | Ce que voit un visiteur qui ouvre le lien public d'un badge révoqué : la révocation est affichée clairement (date, motif court) et le badge ne vérifie plus. |
+| 52 | Catalogue des états d'erreur | `#erreurs` | Tous les cas d'erreur prévus, avec l'écran ou le message correspondant. Les erreurs de formulaire s'affichent sous le champ concerné, avec un texte qui dit comment corriger. |
 
 ### Index
 
 | # | Écran | Adresse | Description |
 |---|---|---|---|
-| 52 | Index des écrans | `#index` | Vue d'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations. |
+| 53 | Index des écrans | `#index` | Vue d'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations. |
 
 ## Licence
 
