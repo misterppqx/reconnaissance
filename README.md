@@ -51,7 +51,7 @@ Exemple : https://misterppqx.github.io/reconnaissance/#revue?role=eval&capture=1
 
 Les noms, les chiffres, les adresses et les badges de pratique sont des données d'exemple.
 
-## Écrans (53)
+## Écrans (54)
 
 Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 
@@ -162,11 +162,17 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 | 51 | Badge révoqué (page publique) | `#badge-revoque` | Ce que voit un visiteur qui ouvre le lien public d'un badge révoqué : la révocation est affichée clairement (date, motif court) et le badge ne vérifie plus. |
 | 52 | Catalogue des états d'erreur | `#erreurs` | Tous les cas d'erreur prévus, avec l'écran ou le message correspondant. Les erreurs de formulaire s'affichent sous le champ concerné, avec un texte qui dit comment corriger. |
 
+### Accueil public
+
+| # | Écran | Adresse | Description |
+|---|---|---|---|
+| 53 | Page d'accueil (sans compte) | `#accueil-public` | Brique A1, page par défaut du prototype. Ce que voit une personne non connectée : raison d'être, chiffres de la plateforme en bandeau (membres, pods, badges délivrés, revendications en cours, endossements), activité récente, carte des pods publics, réalisations (badges de projets), badges ouverts sans être membre, pods à découvrir, fonctionnement en 4 étapes. Seuls les badges et endossements rendus publics apparaissent. Une personne connectée est renvoyée vers Mon espace. |
+
 ### Index
 
 | # | Écran | Adresse | Description |
 |---|---|---|---|
-| 53 | Index des écrans | `#index` | Vue d'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations. |
+| 54 | Index des écrans | `#index` | Vue d'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations. |
 
 ## Licence
 

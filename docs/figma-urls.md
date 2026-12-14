@@ -22,7 +22,7 @@ Ajoutés après l'identifiant de l'écran : `#ecran?role=…&badge=…&capture=1
 | `claim` | `1` | Crée une revendication en cours pour le badge choisi (écran de suivi) |
 | `capture` | `1` | Masque le bouton et le tiroir « Écrans », les messages flottants et les animations |
 
-## Les 56 écrans
+## Les 57 écrans
 
 | N° | Écran | Groupe | Rôle | URL |
 |---|---|---|---|---|
@@ -78,6 +78,7 @@ Ajoutés après l'identifiant de l'écran : `#ecran?role=…&badge=…&capture=1
 | 50 | **Page introuvable** `#introuvable` | États d'erreur | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#introuvable?role=membre&capture=1> |
 | 51 | **Badge révoqué (page publique)** `#badge-revoque` | États d'erreur | Visiteur·se sans compte (Claude) | <https://misterppqx.github.io/reconnaissance/#badge-revoque?role=visiteur&capture=1> |
 | 52 | **Catalogue des états d'erreur** `#erreurs` | États d'erreur | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#erreurs?role=membre&capture=1> |
+| 53 | **Page d'accueil (sans compte)** `#accueil-public` | Accueil public | Visiteur·se sans compte | <https://misterppqx.github.io/reconnaissance/#accueil-public?role=invite&capture=1> |
 | V1 | **Page du pod (vue animation)** `#pod` | Espace membre | Animateur·rice (Alix) | <https://misterppqx.github.io/reconnaissance/#pod?role=anim&capture=1> |
 | V2 | **Page publique du badge (vue titulaire)** `#badge-public` | Portefeuille et partage | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#badge-public?role=membre&badge=membre&capture=1> |
 | V3 | **Endosser : blocage de son propre badge** `#endosser` | Portefeuille et partage | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#endosser?role=membre&badge=membre&capture=1> |

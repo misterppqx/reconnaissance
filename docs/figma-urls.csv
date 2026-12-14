@@ -51,6 +51,7 @@ n,ecran,titre,groupe,role,url
 50,introuvable,Page introuvable,États d'erreur,Membre (Camille),https://misterppqx.github.io/reconnaissance/#introuvable?role=membre&capture=1
 51,badge-revoque,Badge révoqué (page publique),États d'erreur,Visiteur·se sans compte (Claude),https://misterppqx.github.io/reconnaissance/#badge-revoque?role=visiteur&capture=1
 52,erreurs,Catalogue des états d'erreur,États d'erreur,Membre (Camille),https://misterppqx.github.io/reconnaissance/#erreurs?role=membre&capture=1
+53,accueil-public,Page d'accueil (sans compte),Accueil public,Visiteur·se sans compte,https://misterppqx.github.io/reconnaissance/#accueil-public?role=invite&capture=1
 V1,pod,Page du pod (vue animation),Espace membre,Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#pod?role=anim&capture=1
 V2,badge-public,Page publique du badge (vue titulaire),Portefeuille et partage,Membre (Camille),https://misterppqx.github.io/reconnaissance/#badge-public?role=membre&badge=membre&capture=1
 V3,endosser,Endosser : blocage de son propre badge,Portefeuille et partage,Membre (Camille),https://misterppqx.github.io/reconnaissance/#endosser?role=membre&badge=membre&capture=1
