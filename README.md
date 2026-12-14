@@ -45,7 +45,7 @@ Exemple : https://misterppqx.github.io/reconnaissance/#revue?role=eval&capture=1
 ### Principes du PoC
 
 - Les preuves sont des liens (page, document, image, audio, vidéo) ou du texte : aucun fichier n'est stocké.
-- Pas de positionnement (« intéressé·e, j'explore, je pratique, je soutiens ») : pour ne pas brouiller la compréhension des badges. Les membres se situent par des **attributs** : un libellé, une catégorie (centres d'intérêt, CPS et soft skills, outils), un statut (officiel, défini par la communauté, ou proposé par un·e membre), une description courte et un lien vers la définition longue. L'animation crée, modifie, supprime et rend officiels les attributs proposés ; chaque membre choisit dans la liste officielle et ajoute librement les siens ; les gardien·nes ajoutent des attributs officiels à leur badge. Les attributs ne sont pas des badges et ne sont jamais exportés en Open Badges.
+- Pas de positionnement (« intéressé·e, j'explore, je pratique, je soutiens ») : pour ne pas brouiller la compréhension des badges. Les membres se situent par des **attributs** : un libellé, une catégorie (centres d'intérêt, CPS et soft skills, outils), un statut (officiel, défini par la communauté, ou proposé par un·e membre), une description courte et un lien vers la définition longue. L'animation crée, modifie, supprime et rend officiels les attributs proposés ; chaque membre choisit dans la liste officielle et ajoute librement les siens ; les gardien·nes ajoutent des attributs officiels à leur badge. Ajouter ou retirer des attributs sur une classe de badge est réservé à l'animateur·rice et aux gardien·nes de ce badge (droit « Gérer les attributs du pod et des badges » du badge de rôle Animateur·rice). Les attributs ne sont pas des badges et ne sont jamais exportés en Open Badges.
 - À la création d'un pod, les attributs sont saisis juste après la mission par la personne qui crée le pod : aucune suggestion automatique.
 - Les critères d'un badge peuvent pointer vers une documentation externe (YesWiki ou autre), exportée en `criteria.id`.
 - La ou le titulaire d'un badge ne peut pas l'endosser soi-même : elle ou il peut seulement demander un endossement.
@@ -120,7 +120,7 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 | 30 | Créer un pod | `#creer-pod` | Assistant en 6 étapes, « un pod fonctionnel en moins d'une heure » : nom, mission, attributs (saisis par la personne qui crée le pod, sans suggestion automatique), 4 catégories, rôles, invitations. |
 | 42 | Inviter des membres | `#inviter` | Invitation personnelle (avec badge à revendiquer facultatif) ou campagne CSV jusqu'à 500 destinataires par lot. |
 | 43 | Campagne CSV : vérifier et envoyer | `#campagne` | Aperçu de l'import : lignes valides, doublons, adresses invalides ; message ; envoi puis suivi (envoyées, ouvertes, rejoint). |
-| 44 | Membres et rôles | `#membres` | Liste des membres, rôles détenus, attribution d'un rôle par invitation à revendiquer un badge de rôle. |
+| 44 | Membres et rôles | `#membres` | Liste des membres, rôles détenus, attribution d'un rôle par invitation à revendiquer un badge de rôle, tableau des droits sur les attributs (animateur·rice, gardien·ne, membre). |
 
 ### Aide
 
@@ -146,7 +146,7 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 | 35 | Créer un badge · 3. Accès à la revendication | `#cb-acces` | Libre, sur invitation, ou réservé aux détenteurs d'un badge prérequis. |
 | 36 | Créer un badge · 4. Revue | `#cb-revue` | Aucune revue, revue par des pairs habilités, ou par les détenteurs d'un badge précis, avec le nombre de validations requis. |
 | 37 | Créer un badge · 5. Preuves | `#cb-preuves` | Preuve par lien obligatoire, facultative ou non demandée ; nombre minimal de liens ; consignes affichées au demandeur. |
-| 38 | Créer un badge · 6. Droits liés | `#cb-droits` | Seulement pour un badge de la catégorie Rôles : créer des badges, inviter, examiner. Étape sautée pour les autres catégories. |
+| 38 | Créer un badge · 6. Droits liés | `#cb-droits` | Seulement pour un badge de la catégorie Rôles : créer des badges, inviter, examiner, gérer les attributs du pod et des badges. Étape sautée pour les autres catégories. |
 | 39 | Créer un badge · 7. Récapitulatif et publication | `#cb-recap` | Résumé de chaque étape (modifiable), aperçu du credential Open Badges 3.0, enregistrement en brouillon ou publication. |
 | 40 | Gérer un badge publié | `#badge-gere` | Réservé à l'animation du pod et aux gardien·nes de ce badge. Modifier, archiver ou restaurer, inviter à revendiquer, écrire aux personnes concernées, désigner les gardien·nes (animation), attributs officiels du badge, cycle de vie, détenteurs, revendications en cours, lien de documentation des critères. |
 | 41 | Écrire aux personnes concernées par un badge | `#badge-annonce` | Communication du ou de la gardien·ne (ou de l'animation) : destinataires par groupe (détenteurs, revendications en cours, co-gardien·nes), objet, message, envoi par notification et e-mail selon les préférences de chacun·e. Aperçu à droite. Erreur si aucun destinataire. |
