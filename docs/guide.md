@@ -14,7 +14,7 @@ Une communauté se réunit dans un **pod**, se reconnaît par des **badges** vé
 |---|---|---|
 | Pod | Une mission, des badges, des membres, des règles, une carte. Quatre catégories de départ : Engagement, Rôles, Pratiques, Projets. Un pod peut appartenir à plusieurs MetaPods, sans arborescence unique. | `#pod`, `#metapods` |
 | Badge | Critères, conditions d'accès, revue éventuelle. Délivré, vérifiable, exportable. Les badges de rôle donnent des droits (créer, inviter, examiner). | `#badge` |
-| Mots-clés | Les centres d'intérêt et les qualités que chaque membre choisit parmi la liste définie par l'animation de son pod, pour retrouver les membres qui lui ressemblent. Ce ne sont pas des badges : ni revendication, ni revue, ni preuve, ni export Open Badges. Il n'y a pas de positionnement (« j'explore, je pratique… »), pour ne pas brouiller la compréhension des badges. | `#mes-mots-cles`, `#mot-cle`, `#mots-cles-gestion` |
+| Attributs | Ce qui caractérise un membre ou un badge : centres d'intérêt, CPS et soft skills, outils. Chaque attribut a un libellé, une catégorie, un statut (officiel, défini par la communauté, ou proposé par un·e membre), une description courte et un lien vers sa définition. L'animation gère la liste officielle ; chaque membre y choisit les siens et en propose librement ; les gardien·nes ajoutent des attributs officiels à leur badge. Ils servent à se situer, à retrouver des personnes, à définir les badges et à naviguer entre badges et personnes. Ce ne sont pas des badges : ni revendication, ni revue, ni preuve, ni export Open Badges. | `#mes-mots-cles`, `#mot-cle`, `#mots-cles-gestion`, onglet Attributs du pod |
 | Revendication et revue | Accès : libre, sur invitation, badge prérequis. Revue : aucune, pairs habilités, détenteurs d'un badge précis. Preuve : obligatoire, facultative, non demandée. | `#revendiquer`, `#revues`, `#revue` |
 | Endossement | Après la délivrance, un témoignage, par un membre ou non. Distinct de la validation, qui a lieu avant. | `#badge-public`, `#endosser` |
 | Open Badges 3.0 | Credential signé ; portefeuille externe, URL publique, LinkedIn. Le lien de documentation des critères devient `criteria.id`. Le titulaire documente son badge (récit, preuves, visibilité par élément). | `#partage`, `#documenter` |
@@ -56,6 +56,6 @@ Le tiroir **Écrans** permet de passer d'une personne à l'autre. Le prototype d
 - **Accessibilité** : focus visible (contour 3 px `#12305a` avec halo blanc), contraste 4,5:1 pour le texte, cibles d'au moins 44 px (boutons 48 px, 60 px pour l'action principale), texte et champs à 16 px minimum, erreurs annoncées, bouton Accessibilité dans l'en-tête.
 - **Glossaire** : les termes du projet sont conservés ; chaque terme souligné en pointillé ouvre une info-bulle qui renvoie à `#glossaire`.
 - **Une action principale par écran** : un seul bouton plein ; le reste en secondaire ou en lien.
-- **Parcours court** : le badge d'abord, en moins de 2 minutes ; profil et mots-clés ensuite, en facultatif. Badge d'événement : un QR code, un écran, sans compte.
+- **Parcours court** : le badge d'abord, en moins de 2 minutes ; profil et attributs ensuite, en facultatif. Badge d'événement : un QR code, un écran, sans compte.
 
 Les noms, chiffres et badges de pratique sont des données d'exemple.

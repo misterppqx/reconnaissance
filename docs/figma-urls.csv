@@ -17,9 +17,9 @@ n,ecran,titre,groupe,role,url
 16,endosser,Endosser un badge (visiteur : 2/2),Portefeuille et partage,Visiteur·se sans compte (Claude),https://misterppqx.github.io/reconnaissance/#endosser?role=visiteur&badge=membre&capture=1
 17,carte,Carte des membres,Espace membre,Membre (Camille),https://misterppqx.github.io/reconnaissance/#carte?role=membre&capture=1
 18,ma-localisation,Ma localisation,Espace membre,Membre (Camille),https://misterppqx.github.io/reconnaissance/#ma-localisation?role=membre&capture=1
-19,mes-mots-cles,Choisir mes mots-clés,Se relier par mots-clés,Membre (Camille),https://misterppqx.github.io/reconnaissance/#mes-mots-cles?role=membre&capture=1
-20,mot-cle,Membres qui partagent un mot-clé,Se relier par mots-clés,Membre (Camille),https://misterppqx.github.io/reconnaissance/#mot-cle?role=membre&capture=1
-21,mots-cles-gestion,Gérer les mots-clés du pod (rôle requis),Se relier par mots-clés,Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#mots-cles-gestion?role=anim&capture=1
+19,mes-mots-cles,Choisir mes attributs,Se relier par attributs,Membre (Camille),https://misterppqx.github.io/reconnaissance/#mes-mots-cles?role=membre&capture=1
+20,mot-cle,Un attribut : personnes et badges,Se relier par attributs,Membre (Camille),https://misterppqx.github.io/reconnaissance/#mot-cle?role=membre&capture=1
+21,mots-cles-gestion,Gérer les attributs du pod (rôle requis),Se relier par attributs,Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#mots-cles-gestion?role=anim&capture=1
 22,evenement-qr,Badge d'événement : QR code,Animation (rôle requis),Animateur·rice (Alix),https://misterppqx.github.io/reconnaissance/#evenement-qr?role=anim&capture=1
 23,evenement,Badge d'événement : participant·e,Recevoir un premier badge (parcours court),Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#evenement?role=invite&capture=1
 24,evenement-recu,Badge d'événement reçu,Recevoir un premier badge (parcours court),Invité·e (Sacha),https://misterppqx.github.io/reconnaissance/#evenement-recu?role=invite&capture=1

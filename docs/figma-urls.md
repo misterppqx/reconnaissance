@@ -44,9 +44,9 @@ Ajoutés après l'identifiant de l'écran : `#ecran?role=…&badge=…&capture=1
 | 16 | **Endosser un badge (visiteur : 2/2)** `#endosser` | Portefeuille et partage | Visiteur·se sans compte (Claude) | <https://misterppqx.github.io/reconnaissance/#endosser?role=visiteur&badge=membre&capture=1> |
 | 17 | **Carte des membres** `#carte` | Espace membre | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#carte?role=membre&capture=1> |
 | 18 | **Ma localisation** `#ma-localisation` | Espace membre | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#ma-localisation?role=membre&capture=1> |
-| 19 | **Choisir mes mots-clés** `#mes-mots-cles` | Se relier par mots-clés | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#mes-mots-cles?role=membre&capture=1> |
-| 20 | **Membres qui partagent un mot-clé** `#mot-cle` | Se relier par mots-clés | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#mot-cle?role=membre&capture=1> |
-| 21 | **Gérer les mots-clés du pod (rôle requis)** `#mots-cles-gestion` | Se relier par mots-clés | Animateur·rice (Alix) | <https://misterppqx.github.io/reconnaissance/#mots-cles-gestion?role=anim&capture=1> |
+| 19 | **Choisir mes attributs** `#mes-mots-cles` | Se relier par attributs | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#mes-mots-cles?role=membre&capture=1> |
+| 20 | **Un attribut : personnes et badges** `#mot-cle` | Se relier par attributs | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#mot-cle?role=membre&capture=1> |
+| 21 | **Gérer les attributs du pod (rôle requis)** `#mots-cles-gestion` | Se relier par attributs | Animateur·rice (Alix) | <https://misterppqx.github.io/reconnaissance/#mots-cles-gestion?role=anim&capture=1> |
 | 22 | **Badge d'événement : QR code** `#evenement-qr` | Animation (rôle requis) | Animateur·rice (Alix) | <https://misterppqx.github.io/reconnaissance/#evenement-qr?role=anim&capture=1> |
 | 23 | **Badge d'événement : participant·e** `#evenement` | Recevoir un premier badge (parcours court) | Invité·e (Sacha) | <https://misterppqx.github.io/reconnaissance/#evenement?role=invite&capture=1> |
 | 24 | **Badge d'événement reçu** `#evenement-recu` | Recevoir un premier badge (parcours court) | Invité·e (Sacha) | <https://misterppqx.github.io/reconnaissance/#evenement-recu?role=invite&capture=1> |
