@@ -21,7 +21,7 @@ Le prototype n'a aujourd'hui qu'une seule porte d'entrée : l'invitation. Le ret
 
 | Brique | Ce qu'elle fait | Écrans existants | Branches à ajouter | Décision |
 | --- | --- | --- | --- | --- |
-| A1 Page d'accueil générale | Montre qu'il se passe quelque chose (raison d'être, chiffres en bandeau, activité, carte, réalisations, badges ouverts, pods) et oriente vers se connecter, créer un pod, vérifier un badge | `#accueil-public` | Page publique d'un pod (H2) pour les cartes de pods ; écrans de connexion (A2) et de création de compte (A3) | MVP |
+| A1 Page d'accueil générale | Montre qu'il se passe quelque chose (raison d'être, chiffres en bandeau, activité, carte, réalisations, pods) et oriente vers se connecter, créer un pod, vérifier un badge | `#accueil-public` | Page publique d'un pod (H2) pour les cartes de pods ; écrans de connexion (A2) et de création de compte (A3) | MVP |
 | A2 Se connecter | E-mail, puis lien magique ou code, sans invitation | `#verif-email`, `#err-lien` | Écran de saisie de l'e-mail ; adresse inconnue (proposer de créer un compte) ; trop de tentatives | MVP |
 | A3 Créer un compte sans invitation | Pour la personne qui veut créer un pod depuis l'accueil | Aucun | Écran complet avec consentement ; adresse déjà utilisée | MVP |
 | A4 Accepter une invitation | Parcours court en 3 écrans jusqu'au badge Membre | `#invitation`, `#connexion`, `#verif-email`, `#bienvenue`, `#err-invitation` | Déjà membre du pod ; personne déjà connectée ; invitation à revendiquer un badge précis (pas seulement Membre) | MVP |
