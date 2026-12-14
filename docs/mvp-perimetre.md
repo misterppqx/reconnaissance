@@ -40,11 +40,11 @@ L'endossement (H11, H12) et le dépôt de preuves (H6) sont inclus, comme demand
 | H1 Mon espace | Tableau de bord : mes pods, actions en attente, activité | `#accueil` | État vide (nouveau membre) ; membre de plusieurs pods | MVP |
 | H2 Page du pod | Badges par catégorie, membres, mission et règles, activité | `#pod` | Vue d'une personne non membre (pod public ou privé) ; pod sans badge ni activité | MVP |
 | H3 Fiche badge | Critères, conditions d'accès et de revue, détenteurs | `#badge` (accès libre, sur invitation, prérequis manquant) | Déjà détenu ; revendication en cours ; badge archivé ; demander une invitation à revendiquer | MVP |
-| H4 Choisir ses mots-clés | Centres d'intérêt et qualités choisis parmi la liste du pod, pas un badge (les positionnements « j'explore, je pratique… » sont supprimés, décision de Gro du 14 décembre 2026) | `#mes-mots-cles`, `#mot-cle` | Nombre maximal atteint ; pod sans mots-clés définis | MVP |
+| H4 Choisir ses attributs | Attributs (centres d'intérêt, CPS et soft skills, outils) choisis dans la liste officielle du pod, plus ses propres attributs proposés librement ; pas un badge (les positionnements « j'explore, je pratique… » sont supprimés) | `#mes-mots-cles`, `#mot-cle` | Pod sans attribut officiel ; attribut proposé qui existe déjà | MVP |
 | H5 Revendiquer un badge | Récit, preuves, choix des pairs, envoi | `#revendiquer` (lien invalide, preuve vide, erreur réseau) | Brouillon enregistré puis repris ; aucun pair habilité disponible ; annuler une revendication | MVP |
 | H6 Déposer une preuve | Brique réutilisée : une preuve = un lien typé (page, document, image, audio, vidéo) ou un texte, sans fichier stocké | Intégrée à `#revendiquer` et `#documenter` | L'isoler comme composant ; modifier ou retirer une preuve ; nombre minimal de preuves non atteint ; lien devenu inaccessible | MVP |
 | H7 Suivre sa revendication | Statut : envoyée, en revue (n / N), délivrée | `#revendication-envoyee` | Complément demandé puis réponse avec nouvelles preuves ; non validée avec commentaire (réviser ou abandonner) ; revue en attente depuis longtemps (relancer) | MVP |
-| H8 Mes badges | Portefeuille : badges obtenus, en revue, mots-clés | `#mes-badges` | État vide ; badge révoqué ou expiré vu par la ou le titulaire | MVP |
+| H8 Mes badges | Portefeuille : badges obtenus, en revue, attributs | `#mes-badges` | État vide ; badge révoqué ou expiré vu par la ou le titulaire | MVP |
 | H9 Documenter un badge | Après délivrance : récit guidé, journal de preuves daté, visibilité par élément | `#documenter` | Réutiliser H6 ; aucun élément public | MVP |
 | H10 Partager et exporter | Export Open Badges 3.0, URL publique, LinkedIn | `#partage` | Échec de l'export vers le portefeuille ; rendre un badge privé (page publique masquée) | MVP |
 | H11 Demander un endossement | La ou le titulaire sollicite une personne, membre ou non | Bouton dans `#partage` et `#documenter` | Formulaire (destinataire, message) ; confirmation ; suivi des demandes ; relance | MVP |
@@ -59,7 +59,7 @@ Ce profil regroupe l'animation (Alix), la ou le gardien·ne d'un badge (Noé) et
 
 | Brique | Ce qu'elle fait | Écrans existants | Branches à ajouter | Décision |
 | --- | --- | --- | --- | --- |
-| C1 Créer un pod | Assistant en 6 étapes : nom, mission, catégories, mots-clés, rôles, invitations | `#creer-pod` | Nom déjà pris ; brouillon et reprise ; confirmation « pod créé » avec premier badge à créer | MVP |
+| C1 Créer un pod | Assistant en 6 étapes : nom, mission, attributs (sans suggestion automatique), catégories, rôles, invitations | `#creer-pod` | Nom déjà pris ; brouillon et reprise ; confirmation « pod créé » avec premier badge à créer | MVP |
 | C2 Paramétrer le pod | Modifier mission, règles, catégories, visibilité après création | Onglet Mission et règles de `#pod` (lecture seule) | Écran de modification ; confirmation | MVP |
 | C3 Inviter une personne | Invitation personnelle, avec badge à revendiquer facultatif | `#inviter` | Adresse déjà membre ; invitation en attente (relancer, révoquer) | MVP |
 | C4 Campagne CSV | Import jusqu'à 500 destinataires, vérification, envoi, suivi | `#inviter`, `#campagne` | Fichier illisible ou colonnes manquantes ; plus de 500 lignes ; aucune ligne valide | MVP |
