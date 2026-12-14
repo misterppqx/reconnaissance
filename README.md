@@ -98,7 +98,7 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 
 | # | Écran | Adresse | Description |
 |---|---|---|---|
-| 12 | Mon profil et mes badges | `#mes-badges` | Profil public ou restreint, badges obtenus, en revue et attributs. Chaque badge ouvre son écran de partage. |
+| 12 | Mon profil et mes badges | `#mes-badges` | Profil public ou restreint, badges reçus et en revue, badges validés (revues), endossements reçus et donnés, attributs. Chaque badge ouvre son écran de partage. |
 | 13 | Partager et exporter un badge | `#partage` | Export Open Badges 3.0 vers un portefeuille externe, URL publique, partage LinkedIn, demande d'endossement. |
 | 14 | Documenter mon badge | `#documenter` | Après la délivrance, le ou la titulaire raconte et illustre son badge, à son rythme : récit guidé par 3 questions, journal daté de preuves par URL (page, document, image, audio, vidéo) ou en texte, sans stockage de fichier, visibilité par élément (privé, membres du pod, public). Les éléments publics s'affichent sur la page publique et dans l'export Open Badges. Depuis une preuve, on peut demander un endossement. |
 | 15 | Page publique du badge (visiteur : 1/2) | `#badge-public` | Page accessible sans compte par URL : vérification, critères, preuves, validations et endossements (deux actes distincts). Deux vues : titulaire (peut demander un endossement, jamais s'endosser) et visiteur (peut endosser). |
@@ -110,7 +110,7 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 |---|---|---|---|
 | 19 | Choisir mes attributs | `#mes-mots-cles` | Le membre se situe dans la communauté : il choisit des attributs dans la liste officielle du pod (centres d'intérêt, CPS et soft skills, outils) et en ajoute librement de nouveaux, qui apparaissent comme « proposés ». En bas, les badges proches de ses attributs. |
 | 20 | Un attribut : personnes et badges | `#mot-cle` | Vue ouverte par un clic sur un attribut (profil, nuage, fiche badge, liste des membres) : catégorie, statut officiel ou proposé, description courte et lien vers la définition, membres qui l'ont choisi, badges qui le mobilisent, attributs souvent associés. |
-| 21 | Profil d'un membre | `#membre` | Ce que voit un membre du pod en ouvrant le profil d'une autre personne (depuis la liste des membres ou une page d'attribut) : présentation, badges obtenus, attributs par catégorie (en commun avec moi mis en avant), badges proches de ses attributs. Chaque attribut ouvre ses membres et ses badges. |
+| 21 | Profil d'un membre | `#membre` | Ce que voit un membre du pod en ouvrant le profil d'une autre personne (depuis la liste des membres ou une page d'attribut) : présentation, badges reçus, badges qu'elle ou il a validés (revues), endossements reçus et donnés, attributs par catégorie (en commun avec moi mis en avant), badges proches de ses attributs. Chaque attribut ouvre ses membres et ses badges. |
 | 22 | Gérer les attributs du pod (rôle requis) | `#mots-cles-gestion` | Réservé à l'animation du pod : liste officielle par catégorie (centres d'intérêt, CPS et soft skills, outils) avec description courte et lien vers la définition longue ; créer, modifier, supprimer ; rendre officiel un attribut proposé par un·e membre ; nombre de membres et de badges par attribut. |
 
 ### Animation (rôle requis)
