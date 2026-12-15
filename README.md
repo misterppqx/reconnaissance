@@ -80,7 +80,7 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 | # | Écran | Adresse | Description |
 |---|---|---|---|
 | 07 | Mon espace | `#accueil` | Tableau de bord personnel : mes pods, actions en attente, activité récente. |
-| 08 | Page du pod | `#pod` | Nuage des attributs des membres en tête de page (cliquable, filtre par catégorie), puis onglets Badges (4 catégories de départ), Membres, Mission & règles, Carte, Activité. Les actions d'animation n'apparaissent qu'avec un badge de rôle. |
+| 08 | Page du pod | `#pod` | Accessible sans compte : une personne non connectée voit la page publique du pod (mission, nuage des attributs, badges publiés, règles) avec « Se connecter » et « Demander une invitation » ; membres, carte et activité restent réservés aux membres. Connecté·e : nuage des attributs des membres en tête de page (cliquable, filtre par catégorie), puis onglets Badges (4 catégories de départ), Membres, Mission & règles, Carte, Activité. Les actions d'animation n'apparaissent qu'avec un badge de rôle. |
 | 17 | Carte des membres | `#carte` | Carte du pod ou des détenteurs d'un badge. Points regroupés par commune, département ou région selon la précision la plus large entre le choix du membre et celui du pod ; zones sous le seuil d'anonymat sans nom. Réglages pour l'animation. |
 | 18 | Ma localisation | `#ma-localisation` | Commune choisie dans une liste (jamais d'adresse), précision affichée (commune, département, région), consentement explicite décoché par défaut, visibilité par pod et par badge, retrait à tout moment. |
 | 27 | Notifications | `#notifications` | Invitations, décisions de revue, endossements, nouvelles demandes d'examen. |
