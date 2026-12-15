@@ -53,7 +53,7 @@ Exemple : https://misterppqx.github.io/reconnaissance/#revue?role=eval&capture=1
 
 Les noms, les chiffres, les adresses et les badges de pratique sont des données d'exemple.
 
-## Écrans (53)
+## Écrans (57)
 
 Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 
@@ -63,7 +63,7 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 |---|---|---|---|
 | 01 | 1. Invitation | `#invitation` | Écran 1 sur 3. Le badge Membre est montré d'abord, avec ce qu'il apporte ; raison d'être courte (dépliable) ; nom du pod une seule fois. Une seule action principale. Objectif du parcours : badge reçu en moins de 2 minutes et 3 à 4 actions. |
 | 02 | Invitation déclinée | `#refus` | Confirmation après « Non merci ». Retour facultatif à la personne qui invite, option pour bloquer les invitations du pod, possibilité de changer d'avis. |
-| 04 | 2. E-mail et consentement | `#connexion` | Écran 2 sur 3. E-mail et nom préremplis depuis l'invitation, consentement explicite. Un seul e-mail contient un lien magique et un code. |
+| 04 | 2. E-mail et consentement | `#connexion` | Écran 2 sur 3 du parcours d'invitation (pas la page de connexion des comptes existants, qui est `#se-connecter`). E-mail et nom préremplis depuis l'invitation, consentement explicite. Un seul e-mail contient un lien magique et un code. « Déjà un compte ? Se connecter » mène à `#se-connecter`, puis au badge reçu. |
 | 05 | 3. Lien magique ou code | `#verif-email` | Écran 3 sur 3 avant le badge. Le plus simple : cliquer le lien magique reçu par e-mail. Sinon, un seul champ de code (autocomplete="one-time-code", rempli automatiquement sur mobile). |
 | 06 | Badge reçu | `#bienvenue` | Fin du parcours court : délivrance animée et sobre du badge Membre. Une action principale : une prochaine étape concrète (premier badge de pratique, avec trois exemples de membres). Portefeuille et pod en liens secondaires ; profil et attributs proposés en facultatif. |
 | 24 | Badge d'événement : participant·e | `#evenement` | Écran unique ouvert en scannant le QR code : le badge d'abord, puis e-mail, nom et consentement. Délivrance immédiate, sans compte ni onboarding. |
@@ -169,11 +169,20 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 |---|---|---|---|
 | 52 | Page d'accueil (sans compte) | `#accueil-public` | Brique A1, page par défaut du prototype. Ce que voit une personne non connectée : raison d'être, chiffres de la plateforme en bandeau (membres, pods, badges délivrés, revendications en cours, endossements), activité récente, carte des pods publics, réalisations (badges de projets), pods à découvrir, fonctionnement en 4 étapes. Seuls les badges et endossements rendus publics apparaissent. Une personne connectée est renvoyée vers Mon espace. |
 
+### Se connecter (compte existant)
+
+| # | Écran | Adresse | Description |
+|---|---|---|---|
+| 53 | Se connecter | `#se-connecter` | Brique A2. Pour les personnes qui ont déjà un compte : adresse e-mail, puis lien de connexion par e-mail (par défaut) ou mot de passe. Erreur « Adresse e-mail ou mot de passe incorrect » sans dire lequel (démo : moins de 8 caractères). Lien « Mot de passe oublié ». Encart « Pas encore de compte ? » : demander une invitation, j'ai reçu une invitation, créer un pod. Tous les boutons « Se connecter » génériques y mènent (accueil public, page publique du pod, en-tête) ; depuis `#connexion`, « Déjà un compte ? » y mène aussi et l'invitation est acceptée après la connexion. |
+| 54 | Lien de connexion envoyé | `#se-connecter-lien` | Même e-mail que pour l'invitation (lien magique valable 15 minutes et une seule fois, ou code à 6 chiffres), sans étapes ni consentement. Le message ne dit pas si un compte existe pour l'adresse. Mène à Mon espace. |
+| 55 | Mot de passe oublié | `#mot-de-passe-oublie` | Saisie de l'adresse, puis confirmation neutre (même message que l'adresse ait un compte ou non), lien valable 1 heure. Rappelle qu'on peut se connecter sans mot de passe, par lien. |
+| 56 | Nouveau mot de passe | `#nouveau-mot-de-passe` | Ouvert depuis le lien de réinitialisation : deux champs (au moins 8 caractères, identiques), erreurs sous le formulaire. Une fois enregistré, la personne est connectée et ses autres sessions sont fermées. |
+
 ### Index
 
 | # | Écran | Adresse | Description |
 |---|---|---|---|
-| 53 | Index des écrans | `#index` | Vue d'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations. |
+| 57 | Index des écrans | `#index` | Vue d'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations. |
 
 ## Licence
 
