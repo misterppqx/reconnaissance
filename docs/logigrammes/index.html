@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconnaissance · logigrammes des écrans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f6f0e4;--card:#fff;--ink:#12213d;--muted:#56617a;--navy:#1d4a86;--navy-d:#143563;--gold:#e0a82e;--gold-soft:#f3e5c4;--line:#d9d1c0;--soft:#faf7f0;--red:#b3261e;--red-soft:#fbe9e7;--grey:#8a8f99}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+header{padding:14px 20px 10px;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+header h1{font-size:18px;margin:0;color:var(--navy)}
+header h1 small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+nav.tabs{display:flex;gap:6px}
+nav.tabs button{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tools{display:flex;gap:8px;align-items:center;margin-left:auto;font-size:13px;color:var(--muted)}
+.tools button{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 10px;cursor:pointer;min-width:34px}
+.tools label{display:flex;gap:5px;align-items:center;cursor:pointer}
+main{flex:1;display:flex;min-height:0}
+aside{width:290px;flex:none;overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:14px 16px;font-size:13px}
+aside p.resume{margin:0 0 12px;color:var(--muted);line-height:1.45}
+aside h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:16px 0 6px}
+.legende{display:grid;gap:6px}
+.legende div{display:flex;gap:8px;align-items:center}
+.sw{width:30px;height:18px;border-radius:4px;flex:none;border:2px solid var(--line);background:var(--card)}
+.sw.ecran{border-color:var(--navy)}
+.sw.manque{border-style:dashed;border-color:var(--grey);background:var(--soft)}
+.sw.err{border-color:var(--red);background:var(--red-soft)}
+.sw.errm{border-color:var(--red);border-style:dashed;background:var(--red-soft)}
+.sw.entree{background:var(--navy);border-color:var(--navy)}
+.sw.renvoi{border-color:var(--gold);background:var(--gold-soft);border-radius:999px}
+.sw.dec{transform:rotate(45deg) scale(.7);border-color:var(--navy)}
+ul.briques{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+ul.briques li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:38px 1fr auto;gap:6px;width:100%;padding:5px 6px;border-radius:6px;cursor:pointer;line-height:1.3}
+ul.briques li button:hover,ul.briques li button:focus-visible{background:var(--soft);outline:2px solid var(--gold)}
+ul.briques b{color:var(--navy)}
+ul.briques .cpt{color:var(--muted);white-space:nowrap}
+ul.briques .partage{display:block;color:#845a00;font-size:12px}
+.chiffres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+.chiffres div{background:var(--soft);border-radius:8px;padding:6px 2px}
+.chiffres b{display:block;font-size:20px;color:var(--navy)}
+#vue{flex:1;overflow:auto;position:relative}
+#vue svg{display:block}
+.cluster rect{fill:rgba(255,255,255,.55);stroke:#cbbf9f;stroke-dasharray:2 3}
+.cluster.flash rect{stroke:var(--gold);stroke-width:4;stroke-dasharray:none;fill:#fff8e6}
+.cluster text.code{font-weight:700;fill:var(--navy);font-size:13px}
+.cluster text.nom{fill:var(--muted);font-size:13px}
+.cluster text.ailleurs{fill:#845a00;font-size:11px}
+.edge path{fill:none;stroke:#9a9384;stroke-width:1.6}
+.edge.err path{stroke:var(--red);stroke-dasharray:6 4}
+.edge.on path{stroke:var(--navy);stroke-width:3}
+.edge.err.on path{stroke:var(--red)}
+.edge .lbl{font-size:11.5px;fill:var(--muted)}
+.edge .lblbg{fill:var(--bg)}
+.edge.err .lbl{fill:var(--red)}
+.node{cursor:default}
+.node a{cursor:pointer}
+.node .box{fill:var(--card);stroke:var(--navy);stroke-width:1.6}
+.node.manque .box{fill:var(--soft);stroke:var(--grey);stroke-dasharray:6 4}
+.node.err .box{stroke:var(--red);fill:var(--red-soft)}
+.node.entree .box{fill:var(--navy);stroke:var(--navy)}
+.node.renvoi .box{fill:var(--gold-soft);stroke:var(--gold)}
+.node.renvoi.err .box{fill:var(--red-soft);stroke:var(--red)}
+.node.decision .box{fill:#fff;stroke:var(--navy)}
+.node.on .box{stroke-width:3.5}
+.node.focus .box{stroke:var(--gold);stroke-width:5}
+.node a:focus-visible .box{stroke:var(--gold);stroke-width:5}
+.node a:hover .box{stroke-width:3}
+.fo{font-size:13px;line-height:1.25;padding:7px 10px;height:100%;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.fo .t{font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fo .s{color:var(--muted);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fo .tag{font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.03em}
+.node.manque .fo .tag{color:var(--grey)}
+.node.err .fo .tag{color:var(--red)}
+.node.entree .fo{color:#fff}.node.entree .fo .s{color:#d6e0f0}
+.node.decision .fo{text-align:center;align-items:center;font-weight:700}
+.node.renvoi .fo{text-align:center}
+.node.renvoi .fo .s{color:#845a00}
+.thumb{stroke:var(--line)}
+.vide{padding:40px;color:var(--muted)}
+@media print{header .tools,nav.tabs{display:none}aside{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Reconnaissance · logigrammes des écrans<small>Organisés par briques du MVP. Cliquez un écran pour l'ouvrir dans le prototype.</small></h1>
+  <nav class="tabs" role="tablist" aria-label="Logigrammes"></nav>
+  <div class="tools">
+    <label><input type="checkbox" id="opt-manque" checked> Branches à ajouter</label>
+    <label><input type="checkbox" id="opt-mini" checked> Miniatures</label>
+    <button id="z-moins" aria-label="Dézoomer">−</button>
+    <button id="z-ajuster">Ajuster</button>
+    <button id="z-plus" aria-label="Zoomer">+</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <p class="resume" id="resume"></p>
+    <div class="chiffres" id="chiffres"></div>
+    <h2>Légende</h2>
+    <div class="legende">
+      <div><span class="sw ecran"></span>Écran du prototype (cliquable)</div>
+      <div><span class="sw manque"></span>Écran ou état à ajouter</div>
+      <div><span class="sw err"></span>Erreur, refus, accès sans droit</div>
+      <div><span class="sw errm"></span>Erreur à ajouter</div>
+      <div><span class="sw dec"></span>Décision</div>
+      <div><span class="sw entree"></span>Porte d'entrée</div>
+      <div><span class="sw renvoi"></span>Renvoi vers un autre logigramme</div>
+    </div>
+    <h2>Briques de ce logigramme</h2>
+    <ul class="briques" id="briques"></ul>
+  </aside>
+  <div id="vue" tabindex="0" aria-label="Logigramme"></div>
+</main>
+<script src="elk.bundled.js"></script>
+<script src="donnees.js"></script>
+<script>
+(function(){
+const PROTO='../../index.html';
+const NS='http://www.w3.org/2000/svg';
+const W=200, THUMB_H=125, TXT_H=66;
+const st={chart:null,zoom:.7,jeton:0,manque:true,mini:true,focus:null,dims:null};
+const byId=Object.fromEntries(LOGIGRAMMES.map(c=>[c.id,c]));
+
+/* briques présentes dans chaque logigramme, pour signaler les briques partagées */
+const briquesPar={};
+LOGIGRAMMES.forEach(c=>c.noeuds.forEach(n=>{if(n.brique){(briquesPar[n.brique]=briquesPar[n.brique]||new Set()).add(c.id)}}));
+
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function taille(n){
+  if(n.type==='decision')return{w:150,h:86};
+  if(n.type==='entree')return{w:180,h:58};
+  if(n.type==='renvoi')return{w:180,h:56};
+  if(n.type==='ecran'&&st.mini)return{w:W,h:THUMB_H+TXT_H};
+  return{w:W,h:TXT_H+12};
+}
+
+async function render(){
+  const c=byId[st.chart];
+  const vue=document.getElementById('vue');
+  const garde=n=>st.manque||n.type!=='manque';
+  const nodes=c.noeuds.filter(garde);
+  const ids=new Set(nodes.map(n=>n.id));
+  const edges=c.aretes.filter(e=>ids.has(e[0])&&ids.has(e[1]));
+
+  /* mise en page ELK : une brique = un bloc qui contient ses écrans */
+  const blocs={};const racine=[];
+  nodes.forEach(n=>{const t=taille(n);const o={id:n.id,width:t.w,height:t.h};if(n.type==='entree')o.layoutOptions={'elk.layered.layering.layerConstraint':'FIRST'};
+    if(n.brique&&n.type!=='renvoi'){const b=blocs[n.brique]||(blocs[n.brique]={id:'cl-'+n.brique,children:[],layoutOptions:{'elk.padding':'[top=40,left=14,bottom=14,right=14]'}});b.children.push(o)}else racine.push(o)});
+  const graphe={id:'root',layoutOptions:{'elk.algorithm':'layered','elk.direction':'DOWN','elk.hierarchyHandling':'INCLUDE_CHILDREN','elk.edgeRouting':'ORTHOGONAL','elk.json.edgeCoords':'ROOT','elk.json.shapeCoords':'ROOT','elk.spacing.nodeNode':'26','elk.layered.spacing.nodeNodeBetweenLayers':'44','elk.spacing.edgeNode':'16','elk.spacing.edgeEdge':'10','elk.layered.spacing.edgeNodeBetweenLayers':'16','elk.edgeLabels.inline':'false','elk.edgeLabels.placement':'TAIL','elk.spacing.edgeLabel':'2','elk.spacing.labelNode':'4','elk.layered.nodePlacement.strategy':'NETWORK_SIMPLEX','elk.padding':'[top=24,left=24,bottom=24,right=24]'},
+    children:racine.concat(Object.values(blocs)),
+    edges:edges.map((e,i)=>({id:'e'+i,sources:[e[0]],targets:[e[1]],labels:e[2]?[{text:e[2],width:e[2].length*6.2+10,height:18}]:[]}))};
+  const jeton=++st.jeton;const t0=performance.now();
+  const res=await new ELK().layout(graphe);
+  if(jeton!==st.jeton)return;
+  console.log('mise en page',c.id,Math.round(performance.now()-t0)+' ms');
+  const pos={};(function parcours(n){(n.children||[]).forEach(c=>{pos[c.id]=c;parcours(c)})})(res);
+  const gw=res.width, gh=res.height;
+  st.dims={w:gw,h:gh};
+  const svg=el('svg',{xmlns:NS,width:gw*st.zoom,height:gh*st.zoom,viewBox:`0 0 ${gw} ${gh}`,role:'img','aria-label':'Logigramme '+c.titre});
+  const defs=el('defs',{},svg);
+  [['fl','#9a9384'],['fle','#b3261e'],['flon','#1d4a86']].forEach(([id,col])=>{const m=el('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:col},m)});
+  vue.innerHTML='';vue.appendChild(svg);
+
+  /* briques (blocs) */
+  const gc=el('g',{},svg);
+  Object.keys(blocs).forEach(code=>{
+    const d=pos['cl-'+code];const x=d.x,y=d.y;
+    const gg=el('g',{class:'cluster',id:'cl-'+code},gc);
+    el('rect',{x,y,width:d.width,height:d.height,rx:14},gg);
+    const t1=el('text',{x:x+12,y:y+22,class:'code'},gg);t1.textContent=code==='AT'?'Attributs':code;
+    const t2=el('text',{x:x+12+(code==='AT'?70:code.length*9+6),y:y+22,class:'nom'},gg);t2.textContent=code==='AT'?'gestion':BRIQUES[code];
+    const ail=[...(briquesPar[code]||[])].filter(x=>x!==c.id);
+    if(ail.length){const t3=el('text',{x:x+12,y:y+36,class:'ailleurs'},gg);t3.textContent='↻ aussi dans : '+ail.map(i=>byId[i].court).join(', ')}
+  });
+
+  /* arêtes */
+  const ge=el('g',{},svg);
+  const edgeEls=[];const posees=[];
+  (res.edges||[]).forEach(d=>{
+    const e=edges[+d.id.slice(1)];const err=e[3]==='err';
+    const gg=el('g',{class:'edge'+(err?' err':'')},ge);
+    (d.sections||[]).forEach(sec=>{
+      const p=[sec.startPoint].concat(sec.bendPoints||[],[sec.endPoint]);
+      let s=`M${p[0].x},${p[0].y}`;
+      for(let i=1;i<p.length;i++){
+        if(i<p.length-1){const a=p[i-1],b=p[i],c2=p[i+1];const r=Math.min(8,Math.hypot(b.x-a.x,b.y-a.y)/2,Math.hypot(c2.x-b.x,c2.y-b.y)/2);
+          const ux=Math.sign(b.x-a.x),uy=Math.sign(b.y-a.y),vx=Math.sign(c2.x-b.x),vy=Math.sign(c2.y-b.y);
+          s+=` L${b.x-ux*r},${b.y-uy*r} Q${b.x},${b.y} ${b.x+vx*r},${b.y+vy*r}`}
+        else s+=` L${p[i].x},${p[i].y}`}
+      const path=el('path',{d:s,'marker-end':`url(#${err?'fle':'fl'})`},gg);
+      edgeEls.push({from:e[0],to:e[1],gg,path,err});
+    });
+    /* une étiquette trop loin du départ de la flèche est rapprochée de son arrivée */
+    (d.labels||[]).forEach(l=>{
+      const sec=(d.sections||[])[0];let x=l.x,y=l.y;
+      if(sec){const a=sec.startPoint,b=sec.endPoint,cx=l.x+l.width/2,cy=l.y+l.height/2;
+        if(Math.hypot(cx-a.x,cy-a.y)>200&&Math.hypot(cx-b.x,cy-b.y)>120){x=b.x+5;y=b.y-34}}
+      for(let k=0;k<6&&posees.some(r=>x<r.x+r.w+2&&x+l.width>r.x-2&&y<r.y+r.h&&y+l.height>r.y);k++)y-=20;
+      posees.push({x,y,w:l.width,h:l.height});
+      el('rect',{class:'lblbg',x,y,width:l.width,height:l.height,rx:4},gg);const t=el('text',{x:x+l.width/2,y:y+13,'text-anchor':'middle',class:'lbl'},gg);t.textContent=l.text});
+  });
+
+  /* nœuds */
+  const gn=el('g',{},svg);
+  nodes.forEach(n=>{
+    const d=pos[n.id];const x=d.x,y=d.y;d.cx=x+d.width/2;d.cy=y+d.height/2;
+    const cls=['node',n.type];if(n.err)cls.push('err');
+    const gg=el('g',{class:cls.join(' '),'data-id':n.id},gn);
+    let host=gg;
+    let href=null;
+    if(n.route)href=PROTO+'#'+n.route;
+    if(n.type==='renvoi')href='#'+n.vers+'/'+n.cible;
+    if(href){host=el('a',{href},gg);if(n.type!=='renvoi')host.setAttribute('target','_blank');}
+    const tip=el('title',{},host);
+    tip.textContent=n.titre+(n.sous?' : '+n.sous:'')+(n.type==='manque'?' (à ajouter)':'')+(n.route?' · ouvrir #'+n.route.split('?')[0]+' dans le prototype':'')+(n.type==='renvoi'?' · voir le logigramme « '+byId[n.vers].titre+' »':'');
+    if(n.type==='decision'){
+      el('polygon',{class:'box',points:`${d.cx},${y} ${x+d.width},${d.cy} ${d.cx},${y+d.height} ${x},${d.cy}`},host);
+    }else{
+      el('rect',{class:'box',x,y,width:d.width,height:d.height,rx:n.type==='renvoi'?28:10},host);
+    }
+    let ty=y,th=d.height;
+    if(n.type==='ecran'&&st.mini){
+      const im=el('image',{href:'miniatures/'+n.route.split('?')[0]+'.jpg',x:x+6,y:y+6,width:d.width-12,height:THUMB_H-10,preserveAspectRatio:'xMidYMin slice'},host);
+      el('rect',{class:'thumb',x:x+6,y:y+6,width:d.width-12,height:THUMB_H-10,fill:'none'},host);
+      ty=y+THUMB_H-6;th=TXT_H+6;
+    }
+    const fo=el('foreignObject',{x:n.type==='decision'?x+18:x,y:ty,width:n.type==='decision'?d.width-36:d.width,height:th},host);
+    let tag='';
+    if(n.type==='ecran')tag='#'+n.route.split('?')[0];
+    else if(n.type==='etat')tag='état de #'+n.route.split('?')[0];
+    else if(n.type==='manque')tag='à ajouter';
+    else if(n.type==='renvoi')tag='voir '+byId[n.vers].titre.split(' ')[0];
+    const div=document.createElement('div');div.setAttribute('xmlns','http://www.w3.org/1999/xhtml');div.className='fo';
+    div.innerHTML=(tag&&n.type!=='renvoi'?`<span class="tag">${esc(tag)}</span>`:'')+`<span class="t">${esc(n.titre)}</span>`+(n.sous?`<span class="s">${esc(n.sous)}</span>`:'')+(n.type==='renvoi'?`<span class="s">${n.brique} · ${esc(tag)} →</span>`:'');
+    fo.appendChild(div);
+    gg.addEventListener('mouseenter',()=>surligner(n.id,true));
+    gg.addEventListener('mouseleave',()=>surligner(n.id,false));
+  });
+
+  function surligner(id,on){
+    edgeEls.forEach(e=>{if(e.from===id||e.to===id){e.gg.classList.toggle('on',on);e.path.setAttribute('marker-end',`url(#${on&&!e.err?'flon':e.err?'fle':'fl'})`);const o=e.from===id?e.to:e.from;const ne=svg.querySelector(`.node[data-id="${o}"]`);if(ne)ne.classList.toggle('on',on)}});
+  }
+
+  /* panneau latéral */
+  document.getElementById('resume').textContent=c.resume;
+  const nE=c.noeuds.filter(n=>n.type==='ecran'||n.type==='etat').length;
+  const nM=c.noeuds.filter(n=>n.type==='manque').length;
+  const nErr=c.noeuds.filter(n=>n.err&&n.type!=='renvoi').length;
+  document.getElementById('chiffres').innerHTML=`<div><b>${nE}</b>existants</div><div><b>${nM}</b>à ajouter</div><div><b>${nErr}</b>erreurs, refus</div>`;
+  const ul=document.getElementById('briques');ul.innerHTML='';
+  const codes=[...new Set(c.noeuds.filter(n=>n.brique&&n.type!=='renvoi').map(n=>n.brique))];
+  codes.forEach(code=>{
+    const ns=c.noeuds.filter(n=>n.brique===code&&n.type!=='renvoi'&&n.type!=='decision');
+    const ex=ns.filter(n=>n.type!=='manque').length,ma=ns.length-ex;
+    const ail=[...(briquesPar[code]||[])].filter(x=>x!==c.id).map(i=>byId[i].titre);
+    const li=document.createElement('li');
+    li.innerHTML=`<button><b>${code==='AT'?'Attr.':code}</b><span>${esc(BRIQUES[code])}${ail.length?`<span class="partage">aussi dans : ${esc(ail.join(', '))}</span>`:''}</span><span class="cpt">${ex} · ${ma}</span></button>`;
+    li.firstChild.title=`${ex} écran(s) ou état(s) existant(s), ${ma} à ajouter`;
+    li.firstChild.addEventListener('click',()=>voir('cl-'+code));
+    ul.appendChild(li);
+  });
+
+  if(!st.focus&&st.haut){st.haut=false;const v=document.getElementById('vue');const a=pos['accueil-public']||pos[nodes[0].id];
+    v.scrollTo(Math.max(0,(a.x+a.width/2)*st.zoom-v.clientWidth/2),0)}
+  if(st.focus){const f=st.focus;st.focus=null;requestAnimationFrame(()=>{const ne=svg.querySelector(`.node[data-id="${f}"]`);if(ne){ne.classList.add('focus');centrer(ne);setTimeout(()=>ne.classList.remove('focus'),2500)}})}
+}
+
+function centrer(elm){const vue=document.getElementById('vue');const r=elm.getBoundingClientRect(),v=vue.getBoundingClientRect();vue.scrollBy({left:r.left+r.width/2-(v.left+v.width/2),top:r.top+r.height/2-(v.top+v.height/2),behavior:'smooth'})}
+function voir(id){const e=document.getElementById(id);if(!e)return;centrer(e);e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1800)}
+
+function zoom(z){
+  const vue=document.getElementById('vue');const svg=vue.querySelector('svg');if(!svg)return;
+  const cx=(vue.scrollLeft+vue.clientWidth/2)/st.zoom,cy=(vue.scrollTop+vue.clientHeight/2)/st.zoom;
+  st.zoom=Math.max(.15,Math.min(2,z));
+  svg.setAttribute('width',st.dims.w*st.zoom);svg.setAttribute('height',st.dims.h*st.zoom);
+  vue.scrollLeft=cx*st.zoom-vue.clientWidth/2;vue.scrollTop=cy*st.zoom-vue.clientHeight/2;
+}
+function ajuster(){const vue=document.getElementById('vue');zoom(Math.min(1,(vue.clientWidth-10)/st.dims.w,(vue.clientHeight-10)/st.dims.h));vue.scrollTo(0,0)}
+
+function aller(){
+  const h=decodeURIComponent(location.hash.slice(1));const [cid,focus]=h.split('/');
+  const id=byId[cid]?cid:LOGIGRAMMES[0].id;
+  if(id!==st.chart)st.haut=true;
+  st.chart=id;st.focus=focus||null;if(focus)st.zoom=1;
+  if(focus&&!st.manque){const n=byId[id].noeuds.find(n=>n.id===focus);if(n&&n.type==='manque'){st.manque=true;document.getElementById('opt-manque').checked=true}}
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));
+  document.title='Reconnaissance · logigramme · '+byId[id].titre;
+  render();
+}
+
+const nav=document.querySelector('nav.tabs');
+LOGIGRAMMES.forEach(c=>{const b=document.createElement('button');b.role='tab';b.dataset.id=c.id;b.textContent=c.titre;b.onclick=()=>{location.hash=c.id};nav.appendChild(b)});
+document.getElementById('opt-manque').onchange=e=>{st.manque=e.target.checked;render()};
+document.getElementById('opt-mini').onchange=e=>{st.mini=e.target.checked;render()};
+document.getElementById('z-plus').onclick=()=>zoom(st.zoom*1.25);
+document.getElementById('z-moins').onclick=()=>zoom(st.zoom/1.25);
+document.getElementById('z-ajuster').onclick=ajuster;
+window.addEventListener('hashchange',aller);
+const q=new URLSearchParams(location.search);
+if(q.get('mini')==='0'){st.mini=false;document.getElementById('opt-mini').checked=false}
+if(q.get('manque')==='0'){st.manque=false;document.getElementById('opt-manque').checked=false}
+if(q.get('zoom'))st.zoom=+q.get('zoom');
+aller();
+})();
+</script>
+</body>
+</html>
