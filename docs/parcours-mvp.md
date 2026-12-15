@@ -41,7 +41,7 @@ Ces neuf briques reviennent dans plusieurs parcours. Ce sont elles à isoler en 
 | Brique | Parcours qui la réutilisent |
 | --- | --- |
 | H6 Déposer une preuve | Revendiquer, répondre à une demande de complément, documenter un badge |
-| A2 Se connecter | Page d'accueil, invitation d'une personne déjà inscrite, lien d'une notification ou d'un e-mail |
+| A2 Se connecter | Page d'accueil, page publique d'un pod, invitation d'une personne déjà inscrite (« Déjà un compte ? »), lien d'une notification ou d'un e-mail |
 | A6 Accès refusé | Écran d'animation sans badge de rôle, pod privé, revue sans habilitation |
 | H13 Page publique du badge | Partager, demander un endossement, endosser, badge révoqué ou rendu privé |
 | H12 Endosser | Visiteur·se sans compte, membre connecté (formulaire prérempli) |

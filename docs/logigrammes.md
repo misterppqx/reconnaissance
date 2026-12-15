@@ -12,7 +12,7 @@ Chaque écran existant est une miniature cliquable qui ouvre le prototype au bon
 
 | Logigramme | Personnes | Briques | Existants | À ajouter | Erreurs et refus |
 | --- | --- | --- | --- | --- | --- |
-| [Entrer et circuler](https://misterppqx.github.io/reconnaissance/docs/logigrammes/#commun) | visite sans compte, Sacha (invité·e) | A1 à A9 | 12 | 16 | 12 |
+| [Entrer et circuler](https://misterppqx.github.io/reconnaissance/docs/logigrammes/#commun) | visite sans compte, Sacha (invité·e), Camille qui revient | A1 à A9 | 17 | 15 | 13 |
 | [Détenteur·rice de badge](https://misterppqx.github.io/reconnaissance/docs/logigrammes/#detenteur) | Camille (membre), Claude Petit (sans compte) | A1, H1 à H15 | 23 | 37 | 17 |
 | [Créateur·rice de pod ou de badge](https://misterppqx.github.io/reconnaissance/docs/logigrammes/#createur) | Alix (animation), Noé (gardien·ne), Dominique (évaluation) | A1, H2, C1 à C12, attributs | 20 | 25 | 11 |
 

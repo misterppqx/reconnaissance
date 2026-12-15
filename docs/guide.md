@@ -3,7 +3,7 @@
 Guide pour le développeur et l'UX designer qui reprennent le prototype. La plateforme s'appelle **Reconnaissance**. Elle repose sur ORCA (Open Recognition Community App).
 
 - Prototype en ligne : https://misterppqx.github.io/reconnaissance/ (commencer par `#index`)
-- Liste des 53 écrans : [README](../README.md)
+- Liste des 57 écrans : [README](../README.md)
 - Captures : [`docs/captures/`](captures/), prises sur le prototype (1440 × 900) avec `capture=1`
 
 ## 1. La plateforme
@@ -48,7 +48,7 @@ Le tiroir **Écrans** permet de passer d'une personne à l'autre. Le prototype d
 - **Import Figma** : chaque écran s'ouvre aussi à `#ecran?role=…&badge=…&claim=1&capture=1`. `role` fixe la personne simulée (invite, membre, eval, anim, gard, visiteur), `badge` le badge affiché, `claim=1` crée une revendication en cours, `capture=1` masque le tiroir, les messages flottants et les animations. Les 55 URL (51 écrans et 4 variantes) sont dans [`figma-urls.md`](figma-urls.md) et [`figma-urls.csv`](figma-urls.csv), pour le plugin html.to.design.
 - **Preuves** : dans le PoC, uniquement une URL typée (page, document, image, audio, vidéo, le type sert à l'affichage) ou un texte. Aucun fichier n'est stocké. Photo de profil, image de badge et import CSV ne sont pas des preuves.
 - **États d'erreur** (catalogue `#erreurs`) : invitation expirée, lien magique expiré (15 min, usage unique), code incorrect, adresse inconnue, preuve invalide ou vide, erreur réseau (brouillon conservé, Réessayer), commentaire manquant, badge révoqué, auto-endossement bloqué.
-- **Données** : hébergement en Europe, consentement explicite, export des données, quitter un pod, supprimer son compte (`#parametres`), localisation à la commune, connexion sans mot de passe.
+- **Données** : hébergement en Europe, consentement explicite, export des données, quitter un pod, supprimer son compte (`#parametres`), localisation à la commune, connexion sans mot de passe par défaut (lien magique ou code ; mot de passe facultatif pour les comptes existants, `#se-connecter`).
 
 ## 4. Pour l'UX designer
 
