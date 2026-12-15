@@ -23,5 +23,13 @@ const lignes = fs.readFileSync(path.join(racine, 'docs/figma-urls.csv'), 'utf8')
     await p.screenshot({path: path.join(racine, 'docs/logigrammes/miniatures', id + '.jpg'), type: 'jpeg', quality: 70});
     console.log(id);
   }
+  /* Vues d'un même écran avec une miniature propre (champ mini). */
+  for (const c of window.LOGIGRAMMES) for (const n of c.noeuds) if (n.mini) {
+    await p.goto('file://' + path.join(racine, 'index.html') + '#' + n.route + '&capture=1');
+    await p.reload();
+    await p.waitForTimeout(400);
+    await p.screenshot({path: path.join(racine, 'docs/logigrammes/miniatures', n.mini + '.jpg'), type: 'jpeg', quality: 70});
+    console.log(n.mini);
+  }
   await b.close();
 })();

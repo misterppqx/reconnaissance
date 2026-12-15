@@ -9,6 +9,7 @@
      renvoi  renvoi vers un autre logigramme, où la brique est détaillée
    err:true marque une erreur, un refus ou un accès sans droit (cadre rouge).
    route : adresse du prototype, avec ses paramètres (#ecran?role=…).
+   mini : nom de la miniature quand un même écran a une autre vue (par défaut, l'identifiant de l'écran).
    Une arête = [de, vers, libellé facultatif, 'err' facultatif]. */
 
 window.BRIQUES = {
@@ -42,7 +43,7 @@ window.LOGIGRAMMES = [
     {id: 'e-terme', type: 'entree', titre: 'Terme souligné', sous: 'pod, revendiquer, endosser…'},
 
     {id: 'accueil-public', type: 'ecran', brique: 'A1', titre: "Page d'accueil", sous: 'raison d’être, chiffres, activité, pods', route: 'accueil-public'},
-    {id: 'pod-public', type: 'manque', brique: 'A1', titre: "Page d'un pod sans compte", sous: 'mission, badges, activité'},
+    {id: 'pod-public', type: 'ecran', brique: 'A1', titre: "Page d'un pod sans compte", sous: 'mission, attributs, badges publiés', route: 'pod?role=visiteur', mini: 'pod-public'},
     {id: 'pod-demande', type: 'manque', brique: 'A1', titre: 'Demander une invitation', sous: 'rejoindre sans invitation : hors MVP'},
 
     {id: 'a2-email', type: 'manque', brique: 'A2', titre: 'Saisir son e-mail', sous: 'connexion sans invitation'},

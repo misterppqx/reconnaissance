@@ -227,7 +227,7 @@ async function render(){
     }
     let ty=y,th=d.height;
     if(n.type==='ecran'&&st.mini){
-      const im=el('image',{href:'miniatures/'+n.route.split('?')[0]+'.jpg',x:x+6,y:y+6,width:d.width-12,height:THUMB_H-10,preserveAspectRatio:'xMidYMin slice'},host);
+      const im=el('image',{href:'miniatures/'+(n.mini||n.route.split('?')[0])+'.jpg',x:x+6,y:y+6,width:d.width-12,height:THUMB_H-10,preserveAspectRatio:'xMidYMin slice'},host);
       el('rect',{class:'thumb',x:x+6,y:y+6,width:d.width-12,height:THUMB_H-10,fill:'none'},host);
       ty=y+THUMB_H-6;th=TXT_H+6;
     }

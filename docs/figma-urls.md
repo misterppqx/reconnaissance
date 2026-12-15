@@ -82,7 +82,8 @@ Ajoutés après l'identifiant de l'écran : `#ecran?role=…&badge=…&capture=1
 | V2 | **Page publique du badge (vue titulaire)** `#badge-public` | Portefeuille et partage | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#badge-public?role=membre&badge=membre&capture=1> |
 | V3 | **Endosser : blocage de son propre badge** `#endosser` | Portefeuille et partage | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#endosser?role=membre&badge=membre&capture=1> |
 | V4 | **Gérer un badge (vue gardien·ne)** `#badge-gere` | Créer et gérer un badge (rôle requis) | Gardien·ne du badge (Noé) | <https://misterppqx.github.io/reconnaissance/#badge-gere?role=gard&badge=couverts&capture=1> |
+| V5 | **Page du pod (vue sans compte)** `#pod` | Espace membre | Visiteur·se sans compte (Claude) | <https://misterppqx.github.io/reconnaissance/#pod?role=visiteur&capture=1> |
 
-Les lignes V1 à V3 sont des variantes du même écran vu par un autre rôle.
+Les lignes V1 à V5 sont des variantes du même écran vu par un autre rôle.
 
 L'index des écrans (`#index`) n'est pas listé : c'est un outil de navigation du prototype, pas un écran de la plateforme.

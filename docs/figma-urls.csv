@@ -55,3 +55,4 @@ V1,pod,Page du pod (vue animation),Espace membre,Animateur·rice (Alix),https://
 V2,badge-public,Page publique du badge (vue titulaire),Portefeuille et partage,Membre (Camille),https://misterppqx.github.io/reconnaissance/#badge-public?role=membre&badge=membre&capture=1
 V3,endosser,Endosser : blocage de son propre badge,Portefeuille et partage,Membre (Camille),https://misterppqx.github.io/reconnaissance/#endosser?role=membre&badge=membre&capture=1
 V4,badge-gere,Gérer un badge (vue gardien·ne),Créer et gérer un badge (rôle requis),Gardien·ne du badge (Noé),https://misterppqx.github.io/reconnaissance/#badge-gere?role=gard&badge=couverts&capture=1
+V5,pod,Page du pod (vue sans compte),Espace membre,Visiteur·se sans compte (Claude),https://misterppqx.github.io/reconnaissance/#pod?role=visiteur&capture=1
