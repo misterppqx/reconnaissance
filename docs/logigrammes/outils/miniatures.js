@@ -16,7 +16,7 @@ const lignes = fs.readFileSync(path.join(racine, 'docs/figma-urls.csv'), 'utf8')
   for (const l of lignes) {
     const hash = l.split(',').pop().split('/reconnaissance/')[1];
     const id = hash.slice(1).split('?')[0];
-    if (!utiles.has(id)) continue;
+    if (!utiles.has(id) || hash.includes('etat=')) continue;
     await p.goto('file://' + path.join(racine, 'index.html') + hash);
     await p.reload();
     await p.waitForTimeout(400);
