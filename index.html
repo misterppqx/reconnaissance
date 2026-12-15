@@ -297,7 +297,8 @@ const IC={
  tree:'<circle cx="12" cy="9" r="5.5" fill="#8fd19e"/><path d="M12 21v-8M9 21h6" stroke="#e0a82e" stroke-width="1.8" stroke-linecap="round"/>',
  flag:'<path d="M6 21V4" stroke="#fff" stroke-width="1.6"/><path d="M6 4h11l-2.5 4L17 12H6" fill="#e0a82e"/>',
  star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="#e0a82e"/>',
- plus:'<path d="M12 6v12M6 12h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+ plus:'<path d="M12 6v12M6 12h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+ handshake:'<g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8" stroke="#e0a82e"/><path d="m11 17 2 2a1 1 0 1 0 3-3m-2-2 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4m0-1 1 11h-2" stroke="#fff"/></g>'
 };
 let uid=0;
 function badge(b,size=200,opt={}){
@@ -1073,7 +1074,7 @@ def('accueil-public','Accueil public','Page d\'accueil (sans compte)','Brique A1
  return `<section class="hero" style="grid-template-columns:minmax(0,1fr) auto"><div class="stack" style="gap:14px"><div class="eyebrow">Plateforme de reconnaissance ouverte · repose sur ORCA</div><h1>Reconnaître ce que chacun·e fait, entre pairs</h1>
   <p style="max-width:620px">Reconnaissance relie des communautés de pratique. Leurs membres se reconnaissent mutuellement par des badges ouverts, appuyés sur des preuves, vérifiables par tout le monde et exportables en Open Badges.</p>
   <div class="row"><button class="btn p" data-go="creer-pod" style="background:var(--gold);border-color:var(--gold);color:#3b2700">Créer un pod</button><button class="btn" data-go="connexion">Se connecter</button><button class="btn" data-go="badge-public" style="background:transparent;color:#fff;border-color:#ffffff60">${ic('shield',16)} Vérifier un badge</button></div></div>
-  <div class="badgewrap" style="width:min(180px,40vw)">${badge(bd('couverts'),180)}</div></section>
+  <div class="badgewrap" style="width:min(180px,40vw)">${badge({n:'Plateforme Reconnaissance',top:'PLATEFORME',bot:'RECONNAISSANCE',ic:'handshake'},180)}</div></section>
  <section aria-label="La plateforme en chiffres" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 6px">${STATS.map(t=>tile(...t)).join('')}</section>
  <p class="tiny muted" style="margin-bottom:22px">Chiffres de toute la plateforme, mis à jour en continu. Chaque pod affiche les mêmes chiffres à son échelle.</p>
  <div class="grid2" style="align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
