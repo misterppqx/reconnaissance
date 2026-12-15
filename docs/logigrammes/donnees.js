@@ -3,7 +3,7 @@
    Types :
      ecran   écran qui existe dans le prototype (miniature cliquable)
      etat    état d'un écran existant (erreur affichée dans l'écran, variante) : lien vers l'écran
-     manque  écran ou état à ajouter (cadre en pointillé, sans lien)
+     manque  écran ou état à ajouter (cadre en pointillé, sans lien) ; il n'en reste plus dans le MVP
      decision  question qui sépare les branches (losange)
      entree  porte d'entrée (personne ou situation de départ)
      renvoi  renvoi vers un autre logigramme, où la brique est détaillée
@@ -44,13 +44,13 @@ window.LOGIGRAMMES = [
 
     {id: 'accueil-public', type: 'ecran', brique: 'A1', titre: "Page d'accueil", sous: 'raison d’être, chiffres, activité, pods', route: 'accueil-public'},
     {id: 'pod-public', type: 'ecran', brique: 'A1', titre: "Page d'un pod sans compte", sous: 'mission, attributs, badges publiés', route: 'pod-public?role=visiteur'},
-    {id: 'pod-demande', type: 'manque', brique: 'A1', titre: 'Demander une invitation', sous: 'rejoindre sans invitation : hors MVP'},
+    {id: 'pod-demande', type: 'ecran', brique: 'A1', titre: 'Demander une invitation', sous: 'message à l’animation du pod', route: 'demander-invitation?role=visiteur'},
 
     {id: 'se-connecter', type: 'ecran', brique: 'A2', titre: 'Se connecter', sous: 'compte existant, sans invitation', route: 'se-connecter'},
     {id: 'd-mode', type: 'decision', brique: 'A2', titre: 'Lien ou mot de passe ?'},
     {id: 'd-connu', type: 'decision', brique: 'A2', titre: 'Adresse connue ?'},
     {id: 'se-connecter-lien', type: 'ecran', brique: 'A2', titre: 'Lien de connexion envoyé', sous: 'message neutre, lien ou code', route: 'se-connecter-lien'},
-    {id: 'a2-inconnue', type: 'manque', err: true, brique: 'A2', titre: 'E-mail « pas de compte »', sous: 'même écran ; l’e-mail propose une invitation'},
+    {id: 'a2-inconnue', type: 'ecran', err: true, brique: 'A2', titre: 'E-mail « pas de compte »', sous: 'même écran ; l’e-mail propose une invitation', route: 'mail-sans-compte'},
     {id: 'd-mdp', type: 'decision', brique: 'A2', titre: 'Mot de passe correct ?'},
     {id: 'a2-mdp-err', type: 'etat', err: true, brique: 'A2', titre: 'Identifiants incorrects', sous: 'sans dire lequel', route: 'se-connecter'},
     {id: 'mot-de-passe-oublie', type: 'ecran', brique: 'A2', titre: 'Mot de passe oublié', sous: 'confirmation neutre', route: 'mot-de-passe-oublie'},
@@ -58,35 +58,35 @@ window.LOGIGRAMMES = [
     {id: 'verif-email', type: 'ecran', brique: 'A2', titre: 'Lien magique ou code', sous: 'un seul e-mail, les deux', route: 'verif-email?role=invite'},
     {id: 'd-code', type: 'decision', brique: 'A2', titre: 'Lien ou code valide ?'},
     {id: 'err-lien', type: 'ecran', err: true, brique: 'A2', titre: 'Lien magique expiré', sous: 'renvoyer un nouveau lien', route: 'err-lien'},
-    {id: 'a2-tentatives', type: 'manque', err: true, brique: 'A2', titre: 'Trop de tentatives', sous: 'attendre avant de réessayer'},
+    {id: 'a2-tentatives', type: 'ecran', err: true, brique: 'A2', titre: 'Trop de tentatives', sous: 'attendre avant de réessayer', route: 'trop-tentatives'},
 
-    {id: 'a3-compte', type: 'manque', brique: 'A3', titre: 'Créer un compte', sous: 'nom, e-mail, consentement'},
-    {id: 'a3-pris', type: 'manque', err: true, brique: 'A3', titre: 'Adresse déjà utilisée', sous: 'se connecter à la place'},
+    {id: 'a3-compte', type: 'ecran', brique: 'A3', titre: 'Créer un compte', sous: 'nom, e-mail, consentement', route: 'creer-compte'},
+    {id: 'a3-pris', type: 'ecran', err: true, brique: 'A3', titre: 'Adresse déjà utilisée', sous: 'se connecter à la place', route: 'creer-compte?etat=pris', mini: 'a3-pris'},
 
     {id: 'invitation', type: 'ecran', brique: 'A4', titre: '1. Invitation', sous: 'le badge Membre d’abord', route: 'invitation?role=invite'},
     {id: 'd-invit', type: 'decision', brique: 'A4', titre: 'Invitation valide ?'},
     {id: 'err-invitation', type: 'ecran', err: true, brique: 'A4', titre: 'Invitation expirée', sous: 'ou révoquée par l’animation', route: 'err-invitation'},
     {id: 'd-inscrit', type: 'decision', brique: 'A4', titre: 'Déjà inscrit·e ?'},
     {id: 'connexion', type: 'ecran', brique: 'A4', titre: '2. E-mail et consentement', sous: 'prérempli depuis l’invitation', route: 'connexion?role=invite'},
-    {id: 'a4-connecte', type: 'manque', brique: 'A4', titre: 'Invitation acceptée', sous: 'personne déjà connectée'},
-    {id: 'a4-membre', type: 'manque', err: true, brique: 'A4', titre: 'Déjà membre du pod', sous: 'ouvrir le pod'},
+    {id: 'a4-connecte', type: 'ecran', brique: 'A4', titre: 'Invitation acceptée', sous: 'personne déjà connectée', route: 'invitation-acceptee'},
+    {id: 'a4-membre', type: 'ecran', err: true, brique: 'A4', titre: 'Déjà membre du pod', sous: 'ouvrir le pod', route: 'deja-membre?role=membre'},
     {id: 'bienvenue', type: 'ecran', brique: 'A4', titre: 'Badge Membre reçu', sous: 'prochaine étape concrète', route: 'bienvenue?role=invite'},
-    {id: 'a4-badge', type: 'manque', brique: 'A4', titre: 'Invitation à revendiquer un badge précis', sous: 'pas seulement Membre'},
+    {id: 'a4-badge', type: 'ecran', brique: 'A4', titre: 'Invitation à revendiquer un badge précis', sous: 'pas seulement Membre', route: 'invitation-badge'},
 
     {id: 'refus', type: 'ecran', brique: 'A5', titre: 'Invitation déclinée', sous: 'retour à la personne qui invite', route: 'refus?role=invite'},
 
-    {id: 'a6-refuse', type: 'manque', err: true, brique: 'A6', titre: 'Accès refusé', sous: 'motif et action possible'},
-    {id: 'a6-invit', type: 'manque', brique: 'A6', titre: 'Demander une invitation', sous: 'pod privé'},
-    {id: 'a6-role', type: 'manque', brique: 'A6', titre: 'Demander le rôle', sous: 'à l’animation du pod'},
+    {id: 'a6-refuse', type: 'ecran', err: true, brique: 'A6', titre: 'Accès refusé', sous: 'motif et action possible', route: 'acces-refuse?role=membre'},
+    {id: 'a6-invit', type: 'ecran', brique: 'A6', titre: 'Demander une invitation', sous: 'pod privé', route: 'demander-invitation?role=membre', mini: 'a6-invit'},
+    {id: 'a6-role', type: 'ecran', brique: 'A6', titre: 'Demander le rôle', sous: 'à l’animation du pod', route: 'acces-refuse?role=membre&etat=role-demande', mini: 'a6-role'},
 
-    {id: 'a7-expiree', type: 'manque', err: true, brique: 'A7', titre: 'Session expirée', sous: 'brouillon conservé'},
-    {id: 'a7-deco', type: 'manque', brique: 'A7', titre: 'Se déconnecter', sous: 'retour à l’accueil'},
+    {id: 'a7-expiree', type: 'ecran', err: true, brique: 'A7', titre: 'Session expirée', sous: 'brouillon conservé', route: 'session-expiree'},
+    {id: 'a7-deco', type: 'ecran', brique: 'A7', titre: 'Se déconnecter', sous: 'retour à l’accueil', route: 'deconnexion'},
 
     {id: 'glossaire', type: 'ecran', brique: 'A8', titre: 'Glossaire', sous: 'termes conservés', route: 'glossaire?role=membre'},
 
     {id: 'introuvable', type: 'ecran', err: true, brique: 'A9', titre: 'Page introuvable', sous: 'retour à l’accueil', route: 'introuvable'},
-    {id: 'a9-500', type: 'manque', err: true, brique: 'A9', titre: 'Erreur serveur', sous: 'réessayer plus tard'},
-    {id: 'a9-maint', type: 'manque', err: true, brique: 'A9', titre: 'Maintenance', sous: 'heure de retour prévue'},
+    {id: 'a9-500', type: 'ecran', err: true, brique: 'A9', titre: 'Erreur serveur', sous: 'réessayer plus tard', route: 'erreur-serveur'},
+    {id: 'a9-maint', type: 'ecran', err: true, brique: 'A9', titre: 'Maintenance', sous: 'heure de retour prévue', route: 'maintenance'},
     {id: 'erreurs', type: 'ecran', err: true, brique: 'A9', titre: 'Catalogue des erreurs', sous: 'pour le développeur', route: 'erreurs?role=membre'},
 
     {id: 'r-badge-public', type: 'renvoi', vers: 'detenteur', cible: 'badge-public', brique: 'H13', titre: 'Page publique du badge'},
@@ -177,80 +177,80 @@ window.LOGIGRAMMES = [
     {id: 'r-refuse', type: 'renvoi', vers: 'commun', cible: 'a6-refuse', brique: 'A6', err: true, titre: 'Accès refusé'},
 
     {id: 'accueil', type: 'ecran', brique: 'H1', titre: 'Mon espace', sous: 'mes pods, actions en attente', route: 'accueil?role=membre'},
-    {id: 'h1-vide', type: 'manque', brique: 'H1', titre: 'Mon espace vide', sous: 'nouveau membre : par où commencer'},
-    {id: 'h1-multi', type: 'manque', brique: 'H1', titre: 'Membre de plusieurs pods', sous: 'choisir le pod'},
+    {id: 'h1-vide', type: 'ecran', brique: 'H1', titre: 'Mon espace vide', sous: 'nouveau membre : par où commencer', route: 'accueil?role=invite&etat=vide', mini: 'h1-vide'},
+    {id: 'h1-multi', type: 'ecran', brique: 'H1', titre: 'Membre de plusieurs pods', sous: 'choisir le pod', route: 'accueil?role=membre&etat=multi', mini: 'h1-multi'},
 
     {id: 'pod', type: 'ecran', brique: 'H2', titre: 'Page du pod', sous: 'nuage d’attributs, badges, membres', route: 'pod?role=membre'},
-    {id: 'h2-vide', type: 'manque', brique: 'H2', titre: 'Pod sans badge ni activité', sous: 'état vide'},
-    {id: 'h2-externe', type: 'manque', brique: 'H2', titre: 'Pod vu sans être membre', sous: 'public ou privé'},
+    {id: 'h2-vide', type: 'ecran', brique: 'H2', titre: 'Pod sans badge ni activité', sous: 'état vide', route: 'pod?role=membre&etat=vide', mini: 'h2-vide'},
+    {id: 'h2-externe', type: 'ecran', brique: 'H2', titre: 'Pod vu sans être membre', sous: 'public ou privé', route: 'pod?role=membre&etat=non-membre', mini: 'h2-externe'},
 
     {id: 'mot-cle', type: 'ecran', brique: 'H4', titre: 'Un attribut', sous: 'ses membres et ses badges', route: 'mot-cle?role=membre'},
     {id: 'mes-mots-cles', type: 'ecran', brique: 'H4', titre: 'Choisir mes attributs', sous: 'liste officielle + les miens', route: 'mes-mots-cles?role=membre'},
     {id: 'membre', type: 'ecran', brique: 'H4', titre: "Profil d'un membre", sous: 'badges, endossements, attributs', route: 'membre?role=membre'},
-    {id: 'h4-sans', type: 'manque', brique: 'H4', titre: 'Pod sans attribut officiel', sous: 'proposer les siens'},
-    {id: 'h4-doublon', type: 'manque', err: true, brique: 'H4', titre: 'Attribut déjà existant', sous: 'choisir l’officiel'},
+    {id: 'h4-sans', type: 'ecran', brique: 'H4', titre: 'Pod sans attribut officiel', sous: 'proposer les siens', route: 'mes-mots-cles?role=membre&etat=sans-officiel', mini: 'h4-sans'},
+    {id: 'h4-doublon', type: 'ecran', err: true, brique: 'H4', titre: 'Attribut déjà existant', sous: 'choisir l’officiel', route: 'mes-mots-cles?role=membre&etat=doublon', mini: 'h4-doublon'},
 
     {id: 'badge', type: 'ecran', brique: 'H3', titre: 'Fiche badge', sous: 'critères, accès, revue', route: 'badge?role=membre&badge=couverts'},
     {id: 'd-acces', type: 'decision', brique: 'H3', titre: 'Puis-je revendiquer ?'},
     {id: 'h3-prereq', type: 'etat', err: true, brique: 'H3', titre: 'Prérequis manquant', sous: 'voir le badge préalable', route: 'badge?role=membre&badge=agrofo'},
     {id: 'h3-invit', type: 'etat', err: true, brique: 'H3', titre: 'Sur invitation', sous: 'demander une invitation à revendiquer', route: 'badge?role=membre&badge=demo'},
-    {id: 'h3-detenu', type: 'manque', brique: 'H3', titre: 'Déjà détenu', sous: 'voir dans mes badges'},
-    {id: 'h3-encours', type: 'manque', brique: 'H3', titre: 'Revendication en cours', sous: 'voir le suivi'},
-    {id: 'h3-archive', type: 'manque', err: true, brique: 'H3', titre: 'Badge archivé', sous: 'plus revendicable'},
+    {id: 'h3-detenu', type: 'ecran', brique: 'H3', titre: 'Déjà détenu', sous: 'voir dans mes badges', route: 'badge?role=membre&etat=detenu', mini: 'h3-detenu'},
+    {id: 'h3-encours', type: 'ecran', brique: 'H3', titre: 'Revendication en cours', sous: 'voir le suivi', route: 'badge?role=membre&etat=en-cours', mini: 'h3-encours'},
+    {id: 'h3-archive', type: 'ecran', err: true, brique: 'H3', titre: 'Badge archivé', sous: 'plus revendicable', route: 'badge?role=membre&etat=archive', mini: 'h3-archive'},
 
     {id: 'revendiquer', type: 'ecran', brique: 'H5', titre: 'Revendiquer', sous: 'récit, preuves, pairs', route: 'revendiquer?role=membre&badge=couverts'},
     {id: 'h5-err', type: 'etat', err: true, brique: 'H5', titre: 'Erreur à l’envoi', sous: 'lien invalide, preuve vide, réseau', route: 'revendiquer?role=membre&badge=couverts'},
-    {id: 'h5-pair', type: 'manque', err: true, brique: 'H5', titre: 'Aucun pair habilité', sous: 'prévenir l’animation'},
-    {id: 'h5-brouillon', type: 'manque', brique: 'H5', titre: 'Brouillon repris', sous: 'enregistré automatiquement'},
-    {id: 'h5-annuler', type: 'manque', brique: 'H5', titre: 'Revendication annulée', sous: 'confirmation'},
+    {id: 'h5-pair', type: 'ecran', err: true, brique: 'H5', titre: 'Aucun pair habilité', sous: 'prévenir l’animation', route: 'revendiquer?role=membre&badge=couverts&etat=aucun-pair', mini: 'h5-pair'},
+    {id: 'h5-brouillon', type: 'ecran', brique: 'H5', titre: 'Brouillon repris', sous: 'enregistré automatiquement', route: 'revendiquer?role=membre&badge=couverts&etat=brouillon', mini: 'h5-brouillon'},
+    {id: 'h5-annuler', type: 'ecran', brique: 'H5', titre: 'Revendication annulée', sous: 'confirmation', route: 'revendication-annulee?role=membre'},
 
     {id: 'h6-preuve', type: 'etat', brique: 'H6', titre: 'Déposer une preuve', sous: 'lien typé ou texte, sans fichier', route: 'revendiquer?role=membre&badge=couverts'},
-    {id: 'h6-modif', type: 'manque', brique: 'H6', titre: 'Modifier ou retirer', sous: 'une preuve déposée'},
-    {id: 'h6-min', type: 'manque', err: true, brique: 'H6', titre: 'Pas assez de preuves', sous: 'nombre minimal non atteint'},
-    {id: 'h6-mort', type: 'manque', err: true, brique: 'H6', titre: 'Lien devenu inaccessible', sous: 'le remplacer'},
+    {id: 'h6-modif', type: 'ecran', brique: 'H6', titre: 'Modifier ou retirer', sous: 'une preuve déposée', route: 'documenter?role=membre&etat=modifier', mini: 'h6-modif'},
+    {id: 'h6-min', type: 'ecran', err: true, brique: 'H6', titre: 'Pas assez de preuves', sous: 'nombre minimal non atteint', route: 'revendiquer?role=membre&badge=couverts&etat=preuves-min', mini: 'h6-min'},
+    {id: 'h6-mort', type: 'ecran', err: true, brique: 'H6', titre: 'Lien devenu inaccessible', sous: 'le remplacer', route: 'documenter?role=membre&etat=lien-mort', mini: 'h6-mort'},
 
     {id: 'revendication-envoyee', type: 'ecran', brique: 'H7', titre: 'Suivre sa revendication', sous: 'envoyée, en revue n / N', route: 'revendication-envoyee?role=membre&badge=couverts&claim=1'},
     {id: 'd-decision', type: 'decision', brique: 'H7', titre: 'Décision de revue'},
     {id: 'h7-delivre', type: 'etat', brique: 'H7', titre: 'Badge délivré', sous: 'aussi sans revue', route: 'revendication-envoyee?role=membre&badge=couverts&claim=1'},
-    {id: 'h7-complement', type: 'manque', brique: 'H7', titre: 'Complément demandé', sous: 'ajouter des preuves, renvoyer'},
-    {id: 'h7-refus', type: 'manque', err: true, brique: 'H7', titre: 'Non validée', sous: 'commentaire : réviser ou abandonner'},
-    {id: 'h7-relance', type: 'manque', brique: 'H7', titre: 'Revue en attente', sous: 'relancer les pairs'},
+    {id: 'h7-complement', type: 'ecran', brique: 'H7', titre: 'Complément demandé', sous: 'ajouter des preuves, renvoyer', route: 'revendication-envoyee?role=membre&etat=complement', mini: 'h7-complement'},
+    {id: 'h7-refus', type: 'ecran', err: true, brique: 'H7', titre: 'Non validée', sous: 'commentaire : réviser ou abandonner', route: 'revendication-envoyee?role=membre&etat=refus', mini: 'h7-refus'},
+    {id: 'h7-relance', type: 'ecran', brique: 'H7', titre: 'Revue en attente', sous: 'relancer les pairs', route: 'revendication-envoyee?role=membre&etat=attente', mini: 'h7-relance'},
 
     {id: 'mes-badges', type: 'ecran', brique: 'H8', titre: 'Mes badges', sous: 'reçus, en revue, validés, endossements', route: 'mes-badges?role=membre'},
-    {id: 'h8-vide', type: 'manque', brique: 'H8', titre: 'Aucun badge', sous: 'état vide'},
-    {id: 'h8-revoque', type: 'manque', err: true, brique: 'H8', titre: 'Badge révoqué ou expiré', sous: 'vu par la ou le titulaire'},
+    {id: 'h8-vide', type: 'ecran', brique: 'H8', titre: 'Aucun badge', sous: 'état vide', route: 'mes-badges?role=membre&etat=vide', mini: 'h8-vide'},
+    {id: 'h8-revoque', type: 'ecran', err: true, brique: 'H8', titre: 'Badge révoqué ou expiré', sous: 'vu par la ou le titulaire', route: 'mes-badges?role=membre&etat=revoque', mini: 'h8-revoque'},
 
     {id: 'documenter', type: 'ecran', brique: 'H9', titre: 'Documenter mon badge', sous: 'récit, journal de preuves', route: 'documenter?role=membre&badge=membre'},
-    {id: 'h9-prive', type: 'manque', brique: 'H9', titre: 'Aucun élément public', sous: 'page publique minimale'},
+    {id: 'h9-prive', type: 'ecran', brique: 'H9', titre: 'Aucun élément public', sous: 'page publique minimale', route: 'documenter?role=membre&etat=prive', mini: 'h9-prive'},
 
     {id: 'partage', type: 'ecran', brique: 'H10', titre: 'Partager et exporter', sous: 'Open Badges 3.0, URL, LinkedIn', route: 'partage?role=membre&badge=membre'},
-    {id: 'h10-export', type: 'manque', err: true, brique: 'H10', titre: 'Export échoué', sous: 'portefeuille injoignable'},
-    {id: 'h10-prive', type: 'manque', brique: 'H10', titre: 'Rendre le badge privé', sous: 'page publique masquée'},
+    {id: 'h10-export', type: 'ecran', err: true, brique: 'H10', titre: 'Export échoué', sous: 'portefeuille injoignable', route: 'partage?role=membre&badge=membre&etat=export-echoue', mini: 'h10-export'},
+    {id: 'h10-prive', type: 'ecran', brique: 'H10', titre: 'Rendre le badge privé', sous: 'page publique masquée', route: 'partage?role=membre&badge=membre&etat=prive', mini: 'h10-prive'},
 
-    {id: 'h11-form', type: 'manque', brique: 'H11', titre: 'Demander un endossement', sous: 'destinataire, message'},
-    {id: 'h11-ok', type: 'manque', brique: 'H11', titre: 'Demande envoyée', sous: 'confirmation'},
-    {id: 'h11-suivi', type: 'manque', brique: 'H11', titre: 'Suivi des demandes', sous: 'relancer'},
+    {id: 'h11-form', type: 'ecran', brique: 'H11', titre: 'Demander un endossement', sous: 'destinataire, message', route: 'demander-endossement?role=membre&badge=membre'},
+    {id: 'h11-ok', type: 'ecran', brique: 'H11', titre: 'Demande envoyée', sous: 'confirmation', route: 'endossement-demande?role=membre'},
+    {id: 'h11-suivi', type: 'ecran', brique: 'H11', titre: 'Suivi des demandes', sous: 'relancer', route: 'endossements-demandes?role=membre'},
 
     {id: 'badge-public', type: 'ecran', brique: 'H13', titre: 'Page publique du badge', sous: 'vérification, preuves, endossements', route: 'badge-public?role=visiteur&badge=membre'},
     {id: 'badge-revoque', type: 'ecran', err: true, brique: 'H13', titre: 'Badge révoqué', sous: 'page publique', route: 'badge-revoque?role=visiteur&badge=membre'},
-    {id: 'h13-expire', type: 'manque', err: true, brique: 'H13', titre: 'Badge expiré', sous: 'page publique'},
-    {id: 'h13-prive', type: 'manque', err: true, brique: 'H13', titre: 'Badge rendu privé', sous: 'page masquée'},
-    {id: 'h13-verif', type: 'manque', err: true, brique: 'H13', titre: 'Vérification échouée', sous: 'signature invalide'},
+    {id: 'h13-expire', type: 'ecran', err: true, brique: 'H13', titre: 'Badge expiré', sous: 'page publique', route: 'badge-public?role=visiteur&etat=expire', mini: 'h13-expire'},
+    {id: 'h13-prive', type: 'ecran', err: true, brique: 'H13', titre: 'Badge rendu privé', sous: 'page masquée', route: 'badge-public?role=visiteur&etat=prive', mini: 'h13-prive'},
+    {id: 'h13-verif', type: 'ecran', err: true, brique: 'H13', titre: 'Vérification échouée', sous: 'signature invalide', route: 'badge-public?role=visiteur&etat=verif-echouee', mini: 'h13-verif'},
 
     {id: 'endosser', type: 'ecran', brique: 'H12', titre: 'Endosser', sous: 'témoignage, sans compte', route: 'endosser?role=visiteur&badge=membre'},
     {id: 'h12-bloque', type: 'etat', err: true, brique: 'H12', titre: 'Titulaire bloqué·e', sous: 'on ne s’endosse pas soi-même', route: 'endosser?role=membre&badge=membre'},
-    {id: 'h12-membre', type: 'manque', brique: 'H12', titre: 'Formulaire prérempli', sous: 'membre connecté·e'},
-    {id: 'h12-confirm', type: 'manque', brique: 'H12', titre: 'Confirmer par e-mail', sous: 'avant publication'},
-    {id: 'h12-expire', type: 'manque', err: true, brique: 'H12', titre: 'Lien de confirmation expiré', sous: 'en renvoyer un'},
-    {id: 'h12-masquer', type: 'manque', brique: 'H12', titre: 'Masquer un endossement', sous: 'choix de la ou du titulaire'},
+    {id: 'h12-membre', type: 'ecran', brique: 'H12', titre: 'Formulaire prérempli', sous: 'membre connecté·e', route: 'endosser?role=eval&badge=membre&etat=membre', mini: 'h12-membre'},
+    {id: 'h12-confirm', type: 'ecran', brique: 'H12', titre: 'Confirmer par e-mail', sous: 'avant publication', route: 'endossement-confirmer?role=visiteur'},
+    {id: 'h12-expire', type: 'ecran', err: true, brique: 'H12', titre: 'Lien de confirmation expiré', sous: 'en renvoyer un', route: 'err-confirmation?role=visiteur'},
+    {id: 'h12-masquer', type: 'ecran', brique: 'H12', titre: 'Masquer un endossement', sous: 'choix de la ou du titulaire', route: 'badge-public?role=membre&badge=membre&etat=masquer', mini: 'h12-masquer'},
 
     {id: 'notifications', type: 'ecran', brique: 'H14', titre: 'Notifications', sous: 'invitations, décisions, endossements', route: 'notifications?role=membre'},
-    {id: 'h14-vide', type: 'manque', brique: 'H14', titre: 'Aucune notification', sous: 'état vide'},
+    {id: 'h14-vide', type: 'ecran', brique: 'H14', titre: 'Aucune notification', sous: 'état vide', route: 'notifications?role=membre&etat=vide', mini: 'h14-vide'},
 
     {id: 'parametres', type: 'ecran', brique: 'H15', titre: 'Paramètres et données', sous: 'profil, RGPD, quitter, supprimer', route: 'parametres?role=membre'},
-    {id: 'h15-quitter', type: 'manque', brique: 'H15', titre: 'Quitter un pod', sous: 'confirmation'},
-    {id: 'h15-suppr', type: 'manque', brique: 'H15', titre: 'Supprimer le compte', sous: 'confirmation'},
-    {id: 'h15-export', type: 'manque', brique: 'H15', titre: 'Export des données prêt', sous: 'lien de téléchargement'}
+    {id: 'h15-quitter', type: 'ecran', brique: 'H15', titre: 'Quitter un pod', sous: 'confirmation', route: 'parametres?role=membre&etat=quitter', mini: 'h15-quitter'},
+    {id: 'h15-suppr', type: 'ecran', brique: 'H15', titre: 'Supprimer le compte', sous: 'confirmation', route: 'parametres?role=membre&etat=supprimer', mini: 'h15-suppr'},
+    {id: 'h15-export', type: 'ecran', brique: 'H15', titre: 'Export des données prêt', sous: 'lien de téléchargement', route: 'parametres?role=membre&etat=export', mini: 'h15-export'}
   ],
   aretes: [
     ['e-site', 'accueil-public'],
@@ -365,38 +365,38 @@ window.LOGIGRAMMES = [
     {id: 'r-public', type: 'renvoi', vers: 'detenteur', cible: 'badge-revoque', brique: 'H13', titre: 'Page publique : badge révoqué'},
 
     {id: 'creer-pod', type: 'ecran', brique: 'C1', titre: 'Créer un pod', sous: 'nom, mission, attributs, catégories, rôles, invitations', route: 'creer-pod?role=anim'},
-    {id: 'c1-nom', type: 'manque', err: true, brique: 'C1', titre: 'Nom déjà pris', sous: 'en choisir un autre'},
-    {id: 'c1-brouillon', type: 'manque', brique: 'C1', titre: 'Brouillon repris', sous: 'reprendre l’assistant'},
-    {id: 'c1-ok', type: 'manque', brique: 'C1', titre: 'Pod créé', sous: 'créer le premier badge'},
+    {id: 'c1-nom', type: 'ecran', err: true, brique: 'C1', titre: 'Nom déjà pris', sous: 'en choisir un autre', route: 'creer-pod?role=anim&etat=nom-pris', mini: 'c1-nom'},
+    {id: 'c1-brouillon', type: 'ecran', brique: 'C1', titre: 'Brouillon repris', sous: 'reprendre l’assistant', route: 'creer-pod?role=anim&etat=brouillon', mini: 'c1-brouillon'},
+    {id: 'c1-ok', type: 'ecran', brique: 'C1', titre: 'Pod créé', sous: 'créer le premier badge', route: 'pod-cree?role=anim'},
 
     {id: 'pod', type: 'ecran', brique: 'H2', titre: 'Page du pod', sous: 'actions d’animation visibles', route: 'pod?role=anim'},
     {id: 'd-role', type: 'decision', brique: 'H2', titre: 'Badge de rôle ?'},
 
-    {id: 'c2-edit', type: 'manque', brique: 'C2', titre: 'Modifier le pod', sous: 'mission, règles, catégories, visibilité'},
-    {id: 'c2-ok', type: 'manque', brique: 'C2', titre: 'Modifications enregistrées', sous: 'confirmation'},
+    {id: 'c2-edit', type: 'ecran', brique: 'C2', titre: 'Modifier le pod', sous: 'mission, règles, catégories, visibilité', route: 'pod-parametres?role=anim'},
+    {id: 'c2-ok', type: 'ecran', brique: 'C2', titre: 'Modifications enregistrées', sous: 'confirmation', route: 'pod-parametres?role=anim&etat=ok', mini: 'c2-ok'},
 
     {id: 'mots-cles-gestion', type: 'ecran', brique: 'AT', titre: 'Gérer les attributs', sous: 'créer, rendre officiel', route: 'mots-cles-gestion?role=anim'},
 
     {id: 'inviter', type: 'ecran', brique: 'C3', titre: 'Inviter', sous: 'personnelle, badge facultatif', route: 'inviter?role=anim'},
-    {id: 'c3-membre', type: 'manque', err: true, brique: 'C3', titre: 'Adresse déjà membre', sous: 'rien à envoyer'},
-    {id: 'c3-attente', type: 'manque', brique: 'C3', titre: 'Invitation en attente', sous: 'relancer ou révoquer'},
+    {id: 'c3-membre', type: 'ecran', err: true, brique: 'C3', titre: 'Adresse déjà membre', sous: 'rien à envoyer', route: 'inviter?role=anim&etat=deja-membre', mini: 'c3-membre'},
+    {id: 'c3-attente', type: 'ecran', brique: 'C3', titre: 'Invitation en attente', sous: 'relancer ou révoquer', route: 'inviter?role=anim&etat=en-attente', mini: 'c3-attente'},
 
     {id: 'campagne', type: 'ecran', brique: 'C4', titre: 'Campagne CSV', sous: 'vérifier, envoyer, suivre', route: 'campagne?role=anim'},
     {id: 'd-csv', type: 'decision', brique: 'C4', titre: 'Fichier valide ?'},
-    {id: 'c4-illisible', type: 'manque', err: true, brique: 'C4', titre: 'Fichier illisible', sous: 'ou colonnes manquantes'},
-    {id: 'c4-500', type: 'manque', err: true, brique: 'C4', titre: 'Plus de 500 lignes', sous: 'découper le fichier'},
-    {id: 'c4-vide', type: 'manque', err: true, brique: 'C4', titre: 'Aucune ligne valide', sous: 'corriger le fichier'},
+    {id: 'c4-illisible', type: 'ecran', err: true, brique: 'C4', titre: 'Fichier illisible', sous: 'ou colonnes manquantes', route: 'campagne?role=anim&etat=illisible', mini: 'c4-illisible'},
+    {id: 'c4-500', type: 'ecran', err: true, brique: 'C4', titre: 'Plus de 500 lignes', sous: 'découper le fichier', route: 'campagne?role=anim&etat=trop-de-lignes', mini: 'c4-500'},
+    {id: 'c4-vide', type: 'ecran', err: true, brique: 'C4', titre: 'Aucune ligne valide', sous: 'corriger le fichier', route: 'campagne?role=anim&etat=aucune-ligne', mini: 'c4-vide'},
 
     {id: 'membres', type: 'ecran', brique: 'C5', titre: 'Membres et rôles', sous: 'attribuer un rôle', route: 'membres?role=anim'},
-    {id: 'c5-role', type: 'manque', brique: 'C5', titre: 'Retirer un rôle', sous: 'confirmation'},
-    {id: 'c5-membre', type: 'manque', brique: 'C5', titre: 'Retirer un membre', sous: 'confirmation'},
-    {id: 'c5-dernier', type: 'manque', err: true, brique: 'C5', titre: 'Dernier·e animateur·rice', sous: 'désigner quelqu’un avant de partir'},
+    {id: 'c5-role', type: 'ecran', brique: 'C5', titre: 'Retirer un rôle', sous: 'confirmation', route: 'membres?role=anim&etat=retirer-role', mini: 'c5-role'},
+    {id: 'c5-membre', type: 'ecran', brique: 'C5', titre: 'Retirer un membre', sous: 'confirmation', route: 'membres?role=anim&etat=retirer-membre', mini: 'c5-membre'},
+    {id: 'c5-dernier', type: 'ecran', err: true, brique: 'C5', titre: 'Dernier·e animateur·rice', sous: 'désigner quelqu’un avant de partir', route: 'membres?role=anim&etat=dernier-anim', mini: 'c5-dernier'},
 
     {id: 'badges-bibliotheque', type: 'ecran', brique: 'C6', titre: 'Bibliothèque des badges', sous: 'par catégorie et statut', route: 'badges-bibliotheque?role=anim'},
-    {id: 'c6-vide', type: 'manque', brique: 'C6', titre: 'Pod sans badge', sous: 'créer le premier'},
+    {id: 'c6-vide', type: 'ecran', brique: 'C6', titre: 'Pod sans badge', sous: 'créer le premier', route: 'badges-bibliotheque?role=anim&etat=vide', mini: 'c6-vide'},
 
     {id: 'badge-rapide', type: 'ecran', brique: 'C7', titre: 'Créer vite ou dupliquer', sous: 'nom, catégorie, critères', route: 'badge-rapide?role=anim'},
-    {id: 'c7-err', type: 'manque', err: true, brique: 'C7', titre: 'Champ manquant', sous: 'ou nom en doublon'},
+    {id: 'c7-err', type: 'ecran', err: true, brique: 'C7', titre: 'Champ manquant', sous: 'ou nom en doublon', route: 'badge-rapide?role=anim&etat=erreur', mini: 'c7-err'},
 
     {id: 'creer-badge', type: 'ecran', brique: 'C8', titre: '1. Identité', sous: 'nom, catégorie, critères', route: 'creer-badge?role=anim'},
     {id: 'cb-visuel', type: 'ecran', brique: 'C8', titre: '2. Visuel', sous: 'généré ou importé', route: 'cb-visuel?role=anim'},
@@ -406,23 +406,23 @@ window.LOGIGRAMMES = [
     {id: 'd-cat', type: 'decision', brique: 'C8', titre: 'Catégorie Rôles ?'},
     {id: 'cb-droits', type: 'ecran', brique: 'C8', titre: '6. Droits liés', sous: 'créer, inviter, examiner', route: 'cb-droits?role=anim'},
     {id: 'cb-recap', type: 'ecran', brique: 'C8', titre: '7. Récapitulatif', sous: 'brouillon ou publier', route: 'cb-recap?role=anim'},
-    {id: 'c8-err', type: 'manque', err: true, brique: 'C8', titre: 'Erreur de validation', sous: 'à chaque étape'},
-    {id: 'c8-quitter', type: 'manque', brique: 'C8', titre: 'Quitter sans enregistrer ?', sous: 'confirmation'},
-    {id: 'c8-revue', type: 'manque', err: true, brique: 'C8', titre: 'Revue impossible', sous: 'aucun pair habilité'},
+    {id: 'c8-err', type: 'ecran', err: true, brique: 'C8', titre: 'Erreur de validation', sous: 'à chaque étape', route: 'creer-badge?role=anim&etat=erreur', mini: 'c8-err'},
+    {id: 'c8-quitter', type: 'ecran', brique: 'C8', titre: 'Quitter sans enregistrer ?', sous: 'confirmation', route: 'creer-badge?role=anim&etat=quitter', mini: 'c8-quitter'},
+    {id: 'c8-revue', type: 'ecran', err: true, brique: 'C8', titre: 'Revue impossible', sous: 'aucun pair habilité', route: 'cb-revue?role=anim&etat=aucun-pair', mini: 'c8-revue'},
 
     {id: 'badge-gere', type: 'ecran', brique: 'C9', titre: 'Gérer un badge publié', sous: 'modifier, archiver, détenteurs', route: 'badge-gere?role=anim&badge=couverts'},
-    {id: 'c9-avert', type: 'manque', brique: 'C9', titre: 'Badge déjà délivré', sous: 'avertissement avant modification'},
-    {id: 'c9-archive', type: 'manque', brique: 'C9', titre: 'Archiver', sous: 'confirmation'},
+    {id: 'c9-avert', type: 'ecran', brique: 'C9', titre: 'Badge déjà délivré', sous: 'avertissement avant modification', route: 'badge-gere?role=anim&badge=couverts&etat=modifier', mini: 'c9-avert'},
+    {id: 'c9-archive', type: 'ecran', brique: 'C9', titre: 'Archiver', sous: 'confirmation', route: 'badge-gere?role=anim&badge=couverts&etat=archiver', mini: 'c9-archive'},
 
-    {id: 'c10-motif', type: 'manque', brique: 'C10', titre: 'Révoquer', sous: 'choisir la personne, motif'},
-    {id: 'c10-confirm', type: 'manque', brique: 'C10', titre: 'Confirmer la révocation', sous: 'irréversible'},
-    {id: 'c10-notif', type: 'manque', brique: 'C10', titre: 'Personne prévenue', sous: 'notification et e-mail'},
+    {id: 'c10-motif', type: 'ecran', brique: 'C10', titre: 'Révoquer', sous: 'choisir la personne, motif', route: 'revoquer?role=anim&badge=couverts'},
+    {id: 'c10-confirm', type: 'ecran', brique: 'C10', titre: 'Confirmer la révocation', sous: 'irréversible', route: 'revoquer?role=anim&badge=couverts&etat=confirmer', mini: 'c10-confirm'},
+    {id: 'c10-notif', type: 'ecran', brique: 'C10', titre: 'Personne prévenue', sous: 'notification et e-mail', route: 'revocation-faite?role=anim&badge=couverts'},
 
     {id: 'revues', type: 'ecran', brique: 'C11', titre: 'File des revues', sous: 'à examiner, traitées', route: 'revues?role=eval'},
     {id: 'revue', type: 'ecran', brique: 'C11', titre: 'Examiner', sous: 'preuves, critères, décision', route: 'revue?role=eval'},
     {id: 'd-revue', type: 'decision', brique: 'C11', titre: 'Décision'},
-    {id: 'c11-traitee', type: 'manque', err: true, brique: 'C11', titre: 'Déjà traitée', sous: 'par une autre personne'},
-    {id: 'c11-conflit', type: 'manque', err: true, brique: 'C11', titre: 'Conflit d’intérêt', sous: 'personne proche : se retirer'},
+    {id: 'c11-traitee', type: 'ecran', err: true, brique: 'C11', titre: 'Déjà traitée', sous: 'par une autre personne', route: 'revue?role=eval&etat=traitee', mini: 'c11-traitee'},
+    {id: 'c11-conflit', type: 'ecran', err: true, brique: 'C11', titre: 'Conflit d’intérêt', sous: 'personne proche : se retirer', route: 'revue?role=eval&etat=conflit', mini: 'c11-conflit'},
 
     {id: 'badge-annonce', type: 'ecran', brique: 'C12', titre: 'Écrire aux personnes concernées', sous: 'détenteurs, en revue', route: 'badge-annonce?role=gard&badge=couverts'}
   ],
