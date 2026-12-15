@@ -168,6 +168,7 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 | # | Écran | Adresse | Description |
 |---|---|---|---|
 | 52 | Page d'accueil (sans compte) | `#accueil-public` | Brique A1, page par défaut du prototype. Ce que voit une personne non connectée : raison d'être, chiffres de la plateforme en bandeau (membres, pods, badges délivrés, revendications en cours, endossements), activité récente, carte des pods publics, réalisations (badges de projets), pods à découvrir, fonctionnement en 4 étapes. Seuls les badges et endossements rendus publics apparaissent. Une personne connectée est renvoyée vers Mon espace. |
+| 57 | Page publique du pod (sans compte) | `#pod-public` | Brique A1. Ce que voit une personne non connectée qui ouvre le lien d'un pod (depuis l'accueil public ou un lien partagé) : mission, nombre de membres et de badges, nuage des attributs (un clic invite à se connecter), badges publiés et règles, avec « Se connecter » et « Demander une invitation ». Membres, carte et activité restent réservés aux membres. Toujours en vue publique, même connecté·e (un lien mène alors à la page membre `#pod`). |
 
 ### Se connecter (compte existant)
 
@@ -182,7 +183,7 @@ Le numéro est celui du tiroir « Écrans » et de l'index du prototype.
 
 | # | Écran | Adresse | Description |
 |---|---|---|---|
-| 57 | Index des écrans | `#index` | Vue d'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations. |
+| 58 | Index des écrans | `#index` | Vue d'ensemble pour le développeur : tous les écrans, leurs actions et leurs destinations. |
 
 ## Licence
 

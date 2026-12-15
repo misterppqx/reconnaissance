@@ -22,7 +22,7 @@ Ajoutés après l'identifiant de l'écran : `#ecran?role=…&badge=…&capture=1
 | `claim` | `1` | Crée une revendication en cours pour le badge choisi (écran de suivi) |
 | `capture` | `1` | Masque le bouton et le tiroir « Écrans », les messages flottants et les animations |
 
-## Les 56 écrans
+## Les 57 écrans
 
 | N° | Écran | Groupe | Rôle | URL |
 |---|---|---|---|---|
@@ -82,12 +82,12 @@ Ajoutés après l'identifiant de l'écran : `#ecran?role=…&badge=…&capture=1
 | 54 | **Lien de connexion envoyé** `#se-connecter-lien` | Se connecter (compte existant) | Visiteur·se sans compte | <https://misterppqx.github.io/reconnaissance/#se-connecter-lien?role=visiteur&capture=1> |
 | 55 | **Mot de passe oublié** `#mot-de-passe-oublie` | Se connecter (compte existant) | Visiteur·se sans compte | <https://misterppqx.github.io/reconnaissance/#mot-de-passe-oublie?role=visiteur&capture=1> |
 | 56 | **Nouveau mot de passe** `#nouveau-mot-de-passe` | Se connecter (compte existant) | Visiteur·se sans compte | <https://misterppqx.github.io/reconnaissance/#nouveau-mot-de-passe?role=visiteur&capture=1> |
+| 57 | **Page publique du pod (sans compte)** `#pod-public` | Accueil public | Visiteur·se sans compte | <https://misterppqx.github.io/reconnaissance/#pod-public?role=visiteur&capture=1> |
 | V1 | **Page du pod (vue animation)** `#pod` | Espace membre | Animateur·rice (Alix) | <https://misterppqx.github.io/reconnaissance/#pod?role=anim&capture=1> |
 | V2 | **Page publique du badge (vue titulaire)** `#badge-public` | Portefeuille et partage | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#badge-public?role=membre&badge=membre&capture=1> |
 | V3 | **Endosser : blocage de son propre badge** `#endosser` | Portefeuille et partage | Membre (Camille) | <https://misterppqx.github.io/reconnaissance/#endosser?role=membre&badge=membre&capture=1> |
 | V4 | **Gérer un badge (vue gardien·ne)** `#badge-gere` | Créer et gérer un badge (rôle requis) | Gardien·ne du badge (Noé) | <https://misterppqx.github.io/reconnaissance/#badge-gere?role=gard&badge=couverts&capture=1> |
-| V5 | **Page du pod (vue sans compte)** `#pod` | Espace membre | Visiteur·se sans compte (Claude) | <https://misterppqx.github.io/reconnaissance/#pod?role=visiteur&capture=1> |
 
-Les lignes V1 à V5 sont des variantes du même écran vu par un autre rôle.
+Les lignes V1 à V4 sont des variantes du même écran vu par un autre rôle.
 
 L'index des écrans (`#index`) n'est pas listé : c'est un outil de navigation du prototype, pas un écran de la plateforme.

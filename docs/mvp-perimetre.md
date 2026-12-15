@@ -38,7 +38,7 @@ L'endossement (H11, H12) et le dépôt de preuves (H6) sont inclus, comme demand
 | Brique | Ce qu'elle fait | Écrans existants | Branches à ajouter | Décision |
 | --- | --- | --- | --- | --- |
 | H1 Mon espace | Tableau de bord : mes pods, actions en attente, activité | `#accueil` | État vide (nouveau membre) ; membre de plusieurs pods | MVP |
-| H2 Page du pod | Badges par catégorie, membres, mission et règles, activité | `#pod` (vue sans compte incluse) | Vue d'une personne connectée non membre (pod public ou privé) ; pod sans badge ni activité | MVP |
+| H2 Page du pod | Badges par catégorie, membres, mission et règles, activité | `#pod`, vue sans compte `#pod-public` | Vue d'une personne connectée non membre (pod public ou privé) ; pod sans badge ni activité | MVP |
 | H3 Fiche badge | Critères, conditions d'accès et de revue, détenteurs | `#badge` (accès libre, sur invitation, prérequis manquant) | Déjà détenu ; revendication en cours ; badge archivé ; demander une invitation à revendiquer | MVP |
 | H4 Choisir ses attributs | Attributs (centres d'intérêt, CPS et soft skills, outils) choisis dans la liste officielle du pod, plus ses propres attributs proposés librement ; pas un badge (les positionnements « j'explore, je pratique… » sont supprimés) | `#mes-mots-cles`, `#mot-cle` | Pod sans attribut officiel ; attribut proposé qui existe déjà | MVP |
 | H5 Revendiquer un badge | Récit, preuves, choix des pairs, envoi | `#revendiquer` (lien invalide, preuve vide, erreur réseau) | Brouillon enregistré puis repris ; aucun pair habilité disponible ; annuler une revendication | MVP |

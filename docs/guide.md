@@ -3,7 +3,7 @@
 Guide pour le développeur et l'UX designer qui reprennent le prototype. La plateforme s'appelle **Reconnaissance**. Elle repose sur ORCA (Open Recognition Community App).
 
 - Prototype en ligne : https://misterppqx.github.io/reconnaissance/ (commencer par `#index`)
-- Liste des 57 écrans : [README](../README.md)
+- Liste des 58 écrans : [README](../README.md)
 - Captures : [`docs/captures/`](captures/), prises sur le prototype (1440 × 900) avec `capture=1`
 
 ## 1. La plateforme

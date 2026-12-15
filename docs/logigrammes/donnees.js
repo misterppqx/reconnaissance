@@ -43,7 +43,7 @@ window.LOGIGRAMMES = [
     {id: 'e-terme', type: 'entree', titre: 'Terme souligné', sous: 'pod, revendiquer, endosser…'},
 
     {id: 'accueil-public', type: 'ecran', brique: 'A1', titre: "Page d'accueil", sous: 'raison d’être, chiffres, activité, pods', route: 'accueil-public'},
-    {id: 'pod-public', type: 'ecran', brique: 'A1', titre: "Page d'un pod sans compte", sous: 'mission, attributs, badges publiés', route: 'pod?role=visiteur', mini: 'pod-public'},
+    {id: 'pod-public', type: 'ecran', brique: 'A1', titre: "Page d'un pod sans compte", sous: 'mission, attributs, badges publiés', route: 'pod-public?role=visiteur'},
     {id: 'pod-demande', type: 'manque', brique: 'A1', titre: 'Demander une invitation', sous: 'rejoindre sans invitation : hors MVP'},
 
     {id: 'se-connecter', type: 'ecran', brique: 'A2', titre: 'Se connecter', sous: 'compte existant, sans invitation', route: 'se-connecter'},
