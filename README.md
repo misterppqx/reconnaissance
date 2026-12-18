@@ -42,6 +42,7 @@ Exemple : https://misterppqx.github.io/reconnaissance/#revue?role=eval&capture=1
 - Guide de présentation (plateforme, parcours par rôle, notes pour le développeur et l'UX designer) : [`docs/guide.md`](docs/guide.md), avec des captures dans [`docs/captures/`](docs/captures/).
 - Périmètre du MVP (36 briques fonctionnelles et leurs écrans, branches comprises) : [`docs/mvp-perimetre.md`](docs/mvp-perimetre.md). Carte des parcours par profil, avec les schémas : [`docs/parcours-mvp.md`](docs/parcours-mvp.md).
 - Logigrammes des écrans par profil, organisés par briques, avec miniatures cliquables : [version interactive](https://misterppqx.github.io/reconnaissance/docs/logigrammes/) et [`docs/logigrammes.md`](docs/logigrammes.md).
+- Badge Pod Master (reconnaître qui sait créer un pod, accompagner les membres et transmettre) : [`docs/badge-pod-master.md`](docs/badge-pod-master.md).
 - Import des écrans dans Figma (plugin html.to.design) : liste des URL par écran et procédure dans [`docs/figma-urls.md`](docs/figma-urls.md), version tableur [`docs/figma-urls.csv`](docs/figma-urls.csv).
 
 ### Principes du PoC
