@@ -14,7 +14,7 @@ C'est la boucle de transmission de Reconnaissance : chaque Pod Master fait naît
 |---|---|
 | Nom | Pod Master |
 | Catégorie | Rôles (badge de rôle, il confère des droits) |
-| Émetteur | Pod « Pod Masters », réseau Reconnaissance. Ce n'est pas le badge d'un pod en particulier : il vaut dans tous les pods. |
+| Émetteur | Reconnaissance (la plateforme). C'est un badge, et seulement un badge : il n'y a pas de pod « Pod Masters ». Il n'appartient à aucun pod en particulier et vaut dans tous les pods. |
 | Description | Sait créer un pod qui vit, accompagne les membres à s'en servir et aide d'autres personnes à devenir Pod Master à leur tour. |
 | Visuel | Badge rond navy et or, « POD » en haut, « MASTER » en bas, une étoile au centre. |
 | Attributs mobilisés | Pédagogie, Mentorat, Communication, Écoute active (CPS) |
@@ -58,7 +58,7 @@ Membre → Contributeur·rice → Animateur·rice de communauté (dans son pod) 
 
 ## Dans le prototype
 
-- Fiche du badge `#badge?badge=podmaster` : émetteur « Pod Masters · réseau Reconnaissance », critères, droits, attributs.
+- Fiche du badge `#badge?badge=podmaster` : émetteur « Réseau Reconnaissance », critères, droits, attributs.
 - Assistant de création de pod (`#creer-pod`, étape 1) : encart « Première fois ? Un·e Pod Master peut vous accompagner ».
 - Pod créé (`#pod-cree`) : ligne « Accompagnement » vers le badge.
 - Glossaire : entrée « Pod Master ».
@@ -68,4 +68,5 @@ Membre → Contributeur·rice → Animateur·rice de communauté (dans son pod) 
 1. Le nom : « Pod Master » (anglais, court) ou une version française (« Maître·sse de pod », « Passeur·se de pods ») ?
 2. Les seuils (3 mois, 10 membres, 3 badges, 3 membres accompagnés) sont-ils les bons ?
 3. Faut-il une durée de validité (par exemple 2 ans, renouvelée en accompagnant une nouvelle personne) ?
-4. Le pod « Pod Masters » est-il un pod à part entière ou un MetaPod qui relie les pods de ses membres ?
+
+Tranché : Pod Master est un badge, pas un pod (Gro, 18 déc. 2026).
